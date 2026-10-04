@@ -1,0 +1,83 @@
+name: Deploy Hugo site to GitHub Pages
+
+# Builds the site and publishes it to GitHub Pages at https://claudecommunity.at/
+# on every push to main, or by hand from the Actions tab.
+#
+# Before the first run: Settings > Pages > Source: "GitHub Actions", and the
+# custom domain claudecommunity.at (see README.md, "Going live").
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# No permissions by default; each job requests only what it needs.
+permissions: {}
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # read-only; nothing is written back
+    env:
+      HUGO_VERSION: 0.165.0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Hugo CLI
+        run: |
+          wget -O "$RUNNER_TEMP/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+          hugo version
+
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      # make check builds with --gc --minify --cleanDestinationDir, fails on any
+      # Hugo warning, deprecation or error, then runs scripts/linkcheck.py over
+      # public/. A broken build or a dead internal link never reaches Pages.
+      - name: Build and check
+        env:
+          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
+          HUGO_ENVIRONMENT: production
+          TZ: Europe/Vienna
+        run: make check
+
+      # The Impressum and Imprint show visible "TODO" lines until the open
+      # legal details are filled in. Never publish a page that still has one.
+      - name: Refuse to publish TODO placeholders
+        run: make placeholders
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./public
+
+  deploy:
+    name: Deploy to Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write # publish the built artifact to the Pages environment
+      id-token: write # short-lived OIDC token for deploy-pages; no stored secret
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

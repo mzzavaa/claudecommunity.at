@@ -1,0 +1,15 @@
+{{- define "main" }}
+{{- /* The 72ch measure sits on the inner .prose, so the text column starts at
+     the same left edge as the header instead of being centred. */}}
+<article class="section page">
+  <div class="container">
+    <div class="prose">
+      <h1>{{ .Title }}</h1>
+      {{- with .Params.updated }}
+      <p class="page-meta">{{ . }}</p>
+      {{- end }}
+      {{ .Content }}
+    </div>
+  </div>
+</article>
+{{- end }}

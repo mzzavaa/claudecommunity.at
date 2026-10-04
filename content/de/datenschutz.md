@@ -1,0 +1,69 @@
+---
+title: "Datenschutz"
+translationKey: "privacy"
+description: "Datenschutzerklärung von claudecommunity.at: keine Cookies, keine Analyse-Tools, Hosting über GitHub Pages."
+updated: "Stand: 4. Oktober 2026"
+---
+
+## Verantwortliche
+
+Linda Mohamed\
+Grazerstrasse 15, 7551 Stegersbach, Österreich\
+E-Mail: [hello@lindamohamed.com](mailto:hello@lindamohamed.com)
+
+Die vollständigen Angaben finden Sie im [Impressum](/de/impressum/).
+
+## Geltungsbereich
+
+Diese Erklärung gilt für claudecommunity.at. Sie gilt nicht für verlinkte externe Seiten wie Luma, Microsoft Bookings, LinkedIn, Discord, Reddit, claude.com oder lindamohamed.com. Dafür gelten die jeweils eigenen Datenschutzerklärungen.
+
+## Das Wichtigste
+
+Diese Website setzt keine Cookies. Sie verwendet keine Analyse- und keine Tracking-Werkzeuge. Sie lädt keine Schriften, Skripte oder Bilder von fremden Servern. Die Schrift Lora liegt auf dieser Website selbst.
+
+## Besuch der Website: Hosting über GitHub Pages
+
+Die Website wird über GitHub Pages ausgeliefert, einen Dienst der GitHub, Inc. in den USA. Laut GitHub wird beim Aufruf einer GitHub-Pages-Website die IP-Adresse der Besucherin oder des Besuchers aus Sicherheitsgründen protokolliert und gespeichert, auch ohne Anmeldung bei GitHub ([GitHub Docs: Data collection](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection), Englisch).
+
+Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an der sicheren Auslieferung der Website.
+
+GitHub verarbeitet diese Daten nach dem [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) (Englisch). Laut dieser Erklärung nimmt GitHub am EU-US Data Privacy Framework teil und stützt Übermittlungen außerdem auf die Standardvertragsklauseln der Europäischen Kommission. US-Recht kann Behörden Zugriffsrechte einräumen, für die es im EU-Recht keine Entsprechung gibt, und die Durchsetzung Ihrer Rechte kann dort schwieriger sein.
+
+## Kontaktaufnahme per E-Mail
+
+Wenn Sie mir schreiben, etwa zu Sponsoring, Vorträgen oder Workshops, werden Name, E-Mail-Adresse und Inhalt Ihrer Nachricht verarbeitet, um Ihre Anfrage zu beantworten und eine daraus entstehende Zusammenarbeit abzuwickeln.
+
+Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO bei vertraglichen oder vorvertraglichen Anliegen, sonst Art. 6 Abs. 1 lit. f DSGVO.
+
+## Anmeldung zu Meetups über Luma
+
+Meetups werden auf Luma veröffentlicht, die Anmeldung erfolgt dort. Luma ist ein eigenständiger Dienst. Was Sie dort eingeben, verarbeitet Luma nach eigenen Bedingungen. Auf dieser Website findet lediglich der Klick auf den Link statt.
+
+## Terminbuchung
+
+Der Link „Kurze Frage (15 Min.)“ führt zu Microsoft Bookings, einem eigenständigen Dienst auf einer Microsoft-Domain. Was Sie dort eingeben, verarbeitet Microsoft nach eigenen Bedingungen. Auf dieser Website findet lediglich der Klick auf den Link statt.
+
+Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO, vorvertragliche Maßnahmen auf Ihre Anfrage.
+
+## Externe Links
+
+Diese Website verlinkt auf andere Websites, zum Beispiel claude.com, Discord, Reddit, LinkedIn und lindamohamed.com. Erst wenn Sie einen Link anklicken, lädt Ihr Browser die andere Website. Dort gilt die Datenschutzerklärung des jeweiligen Anbieters.
+
+## Speicherdauer
+
+Anfragen per E-Mail: so lange, wie es für die Kommunikation oder eine daraus entstehende Zusammenarbeit erforderlich ist.
+
+Serverprotokolle: nach den Vorgaben von GitHub, siehe GitHub General Privacy Statement.
+
+## Ihre Rechte
+
+Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie das Recht, einer Verarbeitung auf Grundlage berechtigter Interessen zu widersprechen.
+
+Für alle diese Anliegen genügt eine E-Mail an [hello@lindamohamed.com](mailto:hello@lindamohamed.com).
+
+Sie haben zudem das Recht auf Beschwerde bei der Aufsichtsbehörde:\
+Österreichische Datenschutzbehörde, Barichgasse 40-42, 1030 Wien, [dsb.gv.at](https://www.dsb.gv.at/)
+
+## Änderungen
+
+Diese Erklärung wird angepasst, wenn sich die Website oder die eingesetzten Dienste ändern. Das Datum oben zeigt immer die aktuelle Fassung.

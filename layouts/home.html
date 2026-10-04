@@ -1,0 +1,213 @@
+{{- define "main" }}
+{{- $p := .Params }}
+{{- $mail := $p.mail }}
+{{- /* params.brand_plates in hugo.toml: true shows the Vienna brand plates,
+     false gives a text-only hero and text-only format cards. */}}
+{{- $plates := site.Params.brand_plates }}
+
+{{- /* Hero ---------------------------------------------------------------- */}}
+{{- with $p.hero }}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-inner{{ if not $plates }} hero-inner-text{{ end }}">
+    <div class="hero-text">
+      {{- with .kicker }}
+      <p class="kicker">{{ . }}</p>
+      {{- end }}
+      <h1 id="hero-title">{{ $.Title }}</h1>
+      <p class="hero-chapter">{{ .chapter }}</p>
+      <p class="hero-lead">{{ .lead }}</p>
+      <p class="button-row">
+        {{- range .buttons }}
+        <a class="button {{ .style | default "button-primary" }}" href="{{ .href }}">{{ .label }}</a>
+        {{- end }}
+      </p>
+    </div>
+    {{- if $plates }}
+    <div class="hero-plate">
+      {{- partial "plate.html" (dict "slug" "vienna-city" "alt" .image_alt "sizes" "(max-width: 780px) 80vw, 460px" "eager" true) }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- /* What the Claude Community is ------------------------------------------ */}}
+{{- with $p.about }}
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container two-col">
+    <div class="prose">
+      <h2 id="about-title">{{ .heading }}</h2>
+      {{- range .paragraphs }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+      {{- with .involved_heading }}
+      <h3>{{ . }}</h3>
+      {{- end }}
+      {{- range .involved }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+      <h3>{{ .austria_heading }}</h3>
+      {{- range .austria_paragraphs }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+    <aside class="side-card" aria-label="{{ .side_label }}">
+      <h3>{{ .online_heading }}</h3>
+      <ul class="link-list">
+        {{- range .online }}
+        <li><a href="{{ .url }}">{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+      <h3>{{ .sources_heading }}</h3>
+      <ul class="link-list link-list-small">
+        {{- range .sources }}
+        <li><a href="{{ .url }}">{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+    </aside>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Formats ---------------------------------------------------------------- */}}
+{{- with $p.formats }}
+<section id="formats" class="section section-tint" aria-labelledby="formats-title">
+  <div class="container">
+    <div class="prose section-head">
+      <h2 id="formats-title">{{ .heading }}</h2>
+      <p>{{ .intro | markdownify }}</p>
+    </div>
+    <ul class="format-grid">
+      {{- range .items }}
+      <li class="format-card{{ if not $plates }} format-card-text{{ end }}">
+        {{- if $plates }}
+        {{- partial "plate.html" (dict "slug" (printf "vienna-%s" .slug) "alt" .image_alt "sizes" "(max-width: 780px) 72px, 340px") }}
+        {{- end }}
+        <div class="format-body">
+          <h3>{{ .name }}</h3>
+          <p>{{ .text | markdownify }}</p>
+          <p class="format-sources">{{ i18n "sources" }}:
+            {{- range $i, $s := .sources }}{{ if $i }},{{ end }} <a href="{{ $s.url }}">{{ $s.label }}</a>{{ end }}
+          </p>
+        </div>
+      </li>
+      {{- end }}
+      <li class="format-card format-card-note">
+        <p class="format-note-text">{{ .note }}</p>
+        <p class="button-row"><a class="button button-primary" href="#meetups">{{ .note_link }}</a></p>
+      </li>
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Meetups and registration (Luma switch: params.luma_url in hugo.toml) ----- */}}
+{{- with $p.meetups }}
+{{- $luma := site.Params.luma_url }}
+<section id="meetups" class="section" aria-labelledby="meetups-title">
+  <div class="container narrow">
+    <h2 id="meetups-title">{{ .heading }}</h2>
+    <p class="lead">{{ .text }}</p>
+    <div class="luma-box{{ if not $luma }} luma-box-soon{{ end }}">
+      {{- if $luma }}
+      <h3>{{ .live_title }}</h3>
+      <p>{{ .live_text }}</p>
+      <p class="button-row">
+        <a class="button button-primary" href="{{ $luma }}">{{ .register_label }}</a>
+      </p>
+      {{- else }}
+      <h3>{{ .soon_title }}</h3>
+      <p>{{ .soon_text }}</p>
+      <p class="button-row">
+        <a class="button button-primary" href="{{ partial "mailto.html" $mail.notify }}">{{ .notify_label }}</a>
+      </p>
+      {{- end }}
+    </div>
+    <p class="note">{{ .global_text }} <a href="{{ site.Params.luma_global_url }}">{{ .global_label }}</a></p>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Organiser -------------------------------------------------------------- */}}
+{{- with $p.organiser }}
+<section id="organiser" class="section section-tint" aria-labelledby="organiser-title">
+  <div class="container organiser">
+    <img class="organiser-photo" src="{{ "images/organiser/linda.jpg" | relURL }}" width="474" height="474" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
+    <div class="prose">
+      <h2 id="organiser-title">{{ .heading }}</h2>
+      <p class="organiser-name">{{ .name }}</p>
+      <p class="organiser-role">{{ .role }}</p>
+      <p>{{ .intro }}</p>
+      <ul class="fact-list">
+        {{- range .facts }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
+      <p>{{ .claude_text | markdownify }}</p>
+      <p class="button-row">
+        {{- range .links }}
+        <a class="button button-secondary" href="{{ .url }}">{{ .label }}</a>
+        {{- end }}
+      </p>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Sponsors wanted -------------------------------------------------------- */}}
+{{- with $p.sponsors }}
+<section id="sponsors" class="section section-ink" aria-labelledby="sponsors-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="sponsors-title">{{ .heading }}</h2>
+      <p class="lead">{{ .lead }}</p>
+    </div>
+    <div class="card-grid">
+      {{- range .blocks }}
+      <div class="card">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{- end }}
+    </div>
+    <p class="button-row">
+      <a class="button button-accent" href="{{ partial "mailto.html" $mail.sponsor }}">{{ .cta_label }}</a>
+      <a class="button button-outline-light" href="{{ site.Params.booking_15min }}">{{ .call_label }}</a>
+    </p>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Speakers and contributors wanted --------------------------------------- */}}
+{{- with $p.speakers }}
+<section id="speakers" class="section" aria-labelledby="speakers-title">
+  <div class="container narrow">
+    <h2 id="speakers-title">{{ .heading }}</h2>
+    <p class="lead">{{ .lead }}</p>
+    <p>{{ .text }}</p>
+    <p class="button-row">
+      <a class="button button-primary" href="{{ partial "mailto.html" $mail.talk }}">{{ .talk_label }}</a>
+      <a class="button button-primary" href="{{ partial "mailto.html" $mail.workshop }}">{{ .workshop_label }}</a>
+    </p>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Contact ---------------------------------------------------------------- */}}
+{{- with $p.contact }}
+<section id="contact" class="section section-tint" aria-labelledby="contact-title">
+  <div class="container narrow">
+    <h2 id="contact-title">{{ .heading }}</h2>
+    <p class="lead">{{ .text }}</p>
+    <p class="contact-email"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    <ul class="contact-list">
+      <li><a href="{{ partial "mailto.html" $mail.sponsor }}">{{ .sponsor_label }}</a></li>
+      <li><a href="{{ partial "mailto.html" $mail.talk }}">{{ .talk_label }}</a></li>
+      <li><a href="{{ partial "mailto.html" $mail.workshop }}">{{ .workshop_label }}</a></li>
+      <li><a href="{{ site.Params.booking_15min }}">{{ .booking_label }}</a></li>
+      <li><a href="{{ site.Params.linkedin }}">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
+{{- end }}
+{{- end }}

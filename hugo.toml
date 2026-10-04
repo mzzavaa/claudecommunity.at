@@ -1,0 +1,76 @@
+# claudecommunity.at: Claude Community Austria, Vienna chapter.
+# Hugo Extended 0.165.0. Layouts live in layouts/, no theme, no modules.
+
+baseURL = "https://claudecommunity.at/"
+title = "Claude Community Austria"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  # Luma switch. Leave empty while there is no Luma calendar or event page:
+  # the Meetups block then shows "Luma calendar coming soon" and a mailto to
+  # get notified. Paste the Luma URL here and the same block shows a
+  # "Register on Luma" button instead. Nothing else needs to change.
+  luma_url = ""
+
+  # Global Claude Community calendar on Luma (all cities).
+  luma_global_url = "https://luma.com/claudecommunity"
+
+  # Brand plates switch. true: the hero, the format cards, the Open Graph
+  # image and the Apple touch icon use the official "CLAUDE COMMUNITY" Vienna
+  # plates from the city-community-assets brand kit. false: a neutral version
+  # with no plates (text-only hero and format cards, neutral og image and touch
+  # icon from static/images/neutral/). Anthropic's trademark guidelines forbid
+  # implying affiliation without approval, so this stays true only once Linda
+  # confirms she may use the kit (README.md, "Still a placeholder").
+  brand_plates = true
+
+  email = "hello@lindamohamed.com"
+  booking_15min = "https://bookings.cloud.microsoft/book/Letstalk@lindamohamed.com/s/POplTzMhzk6R8is_QQprWA2/"
+  linkedin = "https://www.linkedin.com/in/linda-mohamed/"
+  organiser_site = "https://www.lindamohamed.com/"
+  organiser_site_at = "https://lindamohamed.at/"
+  # Set to true once https://lindamohamed.at/ is live. Until then the footer
+  # leaves the link out, so the site never ships a dead link.
+  organiser_site_at_live = false
+
+  # Open Graph images. The plate is square (1080x1080, Twitter "summary"),
+  # the neutral image is 1200x630 (Twitter "summary_large_image").
+  og_image = "images/brand/vienna-city-og.png"
+  og_image_neutral = "images/neutral/og.png"
+
+[languages]
+  [languages.en]
+    label = "English"
+    locale = "en"
+    weight = 1
+    contentDir = "content/en"
+    [languages.en.params]
+      ogLocale = "en_US"
+      [languages.en.params.notfound]
+        title = "Page not found"
+        text = "This page does not exist. The home page has everything about Claude Community Austria."
+        home = "Go to the home page"
+  [languages.de]
+    label = "Deutsch"
+    locale = "de-AT"
+    weight = 2
+    contentDir = "content/de"
+    [languages.de.params]
+      ogLocale = "de_AT"
+      [languages.de.params.notfound]
+        title = "Seite nicht gefunden"
+        text = "Diese Seite gibt es nicht. Auf der Startseite finden Sie alles zur Claude Community Austria."
+        home = "Zur Startseite"
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[sitemap]
+  changeFreq = "monthly"
+  priority = 0.5
+
+[minify.tdewolff.html]
+  keepWhitespace = false

@@ -1,0 +1,24 @@
+{{- $home := site.Home.RelPermalink }}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ $home }}">
+      <span class="brand-name">Claude Community Austria</span>
+      <span class="brand-chapter">{{ i18n "chapter_city" }}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="visually-hidden">{{ i18n "menu" }}</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="{{ i18n "nav_label" }}">
+      <ul>
+        <li><a href="{{ $home }}#about">{{ i18n "nav_about" }}</a></li>
+        <li><a href="{{ $home }}#formats">{{ i18n "nav_formats" }}</a></li>
+        <li><a href="{{ $home }}#meetups">{{ i18n "nav_meetups" }}</a></li>
+        <li><a href="{{ $home }}#sponsors">{{ i18n "nav_sponsors" }}</a></li>
+        <li><a href="{{ $home }}#speakers">{{ i18n "nav_speakers" }}</a></li>
+        <li><a href="{{ $home }}#contact">{{ i18n "nav_contact" }}</a></li>
+      </ul>
+      {{- partial "lang-switch.html" . }}
+    </nav>
+  </div>
+</header>

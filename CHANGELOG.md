@@ -1,0 +1,12 @@
+# claudecommunity.at
+
+## v1.0  Vienna-Chapter-Launch  ·  04.10.2026
+First build of the Claude Community Austria website, Vienna chapter, in English and German.
+- One-page home: what the Claude Community is (with sources), how to get involved (submit a build, the Ambassador program), the five formats with the Vienna plates, meetups and registration on Luma, organiser Linda Mohamed, sponsors wanted, speakers and workshop hosts wanted, contact.
+- Luma switch: `params.luma_url` in hugo.toml. Empty shows "Luma calendar coming soon" with a notify mailto; set shows "Register on Luma".
+- Brand plates switch: `params.brand_plates`. True uses the Vienna plates from the city-community-assets skill; false gives a text-only hero and format cards with a neutral og image and touch icon. Open decision for Linda before going live.
+- Impressum and Datenschutz in German, Imprint and Privacy in English. Operator details from the lindamohamed.com Impressum. Two TODO lines left for Linda (chamber membership and VAT number, basic orientation under § 25 MedienG); the deploy refuses to publish while they are there.
+- Bilingual 404 page with noindex. hreflang de-AT plus de for the German pages.
+- Responsive: layout breakpoint 780px, menu button from 960px, checked from 320 to 1400px.
+- Headings in self-hosted Lora (OFL), body in the system sans-serif stack. No cookies, no analytics, no third-party requests.
+- Tooling: Makefile (dev in memory, build, check with link checker, placeholders, assets, neutral-assets, audit, secrets, preflight), GitHub Pages deploy workflow, CI with build, link check and zizmor, Dependabot for actions.

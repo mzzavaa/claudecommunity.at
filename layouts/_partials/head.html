@@ -1,0 +1,85 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $siteTitle := site.Title }}
+{{- $is404 := eq .Kind "404" }}
+{{- $title := printf "%s · %s" .Title $siteTitle }}
+{{- if .IsHome }}{{ $title = printf "%s · %s" $siteTitle (i18n "chapter_city") }}{{ end }}
+{{- if $is404 }}{{ $title = printf "%s · %s" site.Params.notfound.title $siteTitle }}{{ end }}
+{{- $desc := .Description | default (i18n "site_description") }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{- if $is404 }}
+{{- /* GitHub Pages serves /404.html for every missing URL: keep it out of the index. */}}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- /* hreflang alternates: every language version of this page, plus x-default
+     (English). The German page is de-AT and also plain "de", so search engines
+     show it to German speakers outside Austria too. */}}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale | default .Language.Lang }}" href="{{ .Permalink }}">
+{{- if and (eq .Language.Lang "de") (ne .Language.Locale "de") }}
+<link rel="alternate" hreflang="de" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+{{- range .AllTranslations }}
+{{- if eq .Language.Lang "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}
+{{- end }}
+{{- end }}
+<meta name="theme-color" content="#D97757">
+<meta name="color-scheme" content="light">
+
+{{- /* Open Graph and Twitter. params.brand_plates picks the image: the City
+     plate is square (Twitter "summary"), the neutral image is 1200x630
+     (Twitter "summary_large_image"). */}}
+{{- $plates := site.Params.brand_plates }}
+{{- $og := absURL (cond $plates site.Params.og_image site.Params.og_image_neutral) }}
+{{- $ogAlt := cond $plates (i18n "og_image_alt") (i18n "og_image_alt_neutral") }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ $siteTitle }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+{{- if not $is404 }}
+<meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
+<meta property="og:image" content="{{ $og }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="{{ cond $plates 1080 1200 }}">
+<meta property="og:image:height" content="{{ cond $plates 1080 630 }}">
+<meta property="og:image:alt" content="{{ $ogAlt }}">
+<meta property="og:locale" content="{{ site.Language.Params.ogLocale }}">
+{{- range .Translations }}
+<meta property="og:locale:alternate" content="{{ .Language.Params.ogLocale }}">
+{{- end }}
+<meta name="twitter:card" content="{{ cond $plates "summary" "summary_large_image" }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $og }}">
+<meta name="twitter:image:alt" content="{{ $ogAlt }}">
+
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ cond $plates "images/brand/apple-touch-icon.png" "images/neutral/apple-touch-icon.png" | relURL }}">
+<link rel="preload" href="{{ "fonts/lora-variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- with resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+
+{{- if .IsHome }}
+{{- $jsonld := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" $siteTitle
+  "url" .Permalink
+  "inLanguage" (site.Language.Locale | default site.Language.Lang)
+  "description" $desc
+  "publisher" (dict
+    "@type" "Person"
+    "name" "Linda Mohamed"
+    "url" site.Params.organiser_site
+    "sameAs" (slice site.Params.linkedin)
+  )
+}}
+<script type="application/ld+json">{{ $jsonld | jsonify | safeJS }}</script>
+{{- end }}

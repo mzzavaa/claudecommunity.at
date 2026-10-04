@@ -1,0 +1,13 @@
+{{- /*
+  Builds a mailto: URL with a prefilled subject and body.
+  Call: partial "mailto.html" (dict "subject" "..." "body" "...")
+  urlquery encodes spaces as "+", which mail clients do not decode in mailto
+  links (RFC 6068), so they are turned into %20. A literal "+" is already %2B.
+  Line breaks in the body are sent as CRLF (%0D%0A), as RFC 6068 asks.
+*/ -}}
+{{- $url := printf "mailto:%s" site.Params.email -}}
+{{- $q := slice -}}
+{{- with .subject }}{{ $q = $q | append (printf "subject=%s" (replace (urlquery .) "+" "%20")) }}{{ end -}}
+{{- with .body }}{{ $q = $q | append (printf "body=%s" (replace (urlquery (replace (replace . "\r\n" "\n") "\n" "\r\n")) "+" "%20")) }}{{ end -}}
+{{- with $q }}{{ $url = printf "%s?%s" $url (delimit . "&") }}{{ end -}}
+{{- return $url -}}

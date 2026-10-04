@@ -1,0 +1,33 @@
+{{- define "main" }}
+{{- /*
+  GitHub Pages serves only /404.html, for every missing URL in every language.
+  So the page shows its own language first and then every other language,
+  each with a link to that language's home page. Strings: params.notfound
+  per language in hugo.toml.
+*/}}
+{{- $current := site.Language.Lang }}
+<section class="section page">
+  <div class="container">
+    <div class="prose">
+      {{- with site.Params.notfound }}
+      <h1>{{ .title }}</h1>
+      <p>{{ .text }}</p>
+      <p class="button-row"><a class="button button-primary" href="{{ site.Home.RelPermalink }}">{{ .home }}</a></p>
+      {{- end }}
+      {{- range hugo.Sites }}
+        {{- if ne .Language.Lang $current }}
+          {{- $locale := .Language.Locale | default .Language.Lang }}
+          {{- $home := .Home.RelPermalink }}
+          {{- with .Params.notfound }}
+      <div class="notfound-alt" lang="{{ $locale }}">
+        <h2>{{ .title }}</h2>
+        <p>{{ .text }}</p>
+        <p class="button-row"><a class="button button-secondary" href="{{ $home }}" hreflang="{{ $locale }}">{{ .home }}</a></p>
+      </div>
+          {{- end }}
+        {{- end }}
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

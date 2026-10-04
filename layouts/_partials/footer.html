@@ -1,0 +1,24 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-about">
+      <p class="footer-brand">Claude Community Austria</p>
+      <p>{{ i18n "footer_disclaimer" }}</p>
+    </div>
+    <nav class="footer-nav" aria-label="{{ i18n "footer_nav_label" }}">
+      <ul>
+        {{- with site.GetPage (i18n "imprint_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+        {{- with site.GetPage (i18n "privacy_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+        <li><a href="{{ site.Params.organiser_site }}">lindamohamed.com</a></li>
+        {{- /* Shown once params.organiser_site_at_live is true (hugo.toml). */}}
+        {{- if site.Params.organiser_site_at_live }}
+        <li><a href="{{ site.Params.organiser_site_at }}">lindamohamed.at</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <p class="footer-small">{{ i18n "footer_fonts" }} <a href="{{ "fonts/OFL.txt" | relURL }}">SIL Open Font License 1.1</a>. {{ i18n "footer_no_tracking" }}</p>
+  </div>
+</footer>

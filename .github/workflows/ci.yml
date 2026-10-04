@@ -1,0 +1,70 @@
+name: CI
+
+# Same build and link check as the deploy, without publishing anything,
+# plus a zizmor audit of the workflows themselves.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# No permissions by default; each job requests only what it needs.
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build and check links
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # read-only; this job only inspects the repository
+    env:
+      HUGO_VERSION: 0.165.0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Hugo CLI
+        run: |
+          wget -O "$RUNNER_TEMP/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+          hugo version
+
+      # Fails on any Hugo warning, deprecation or error, then checks every
+      # internal href/src (and #fragment) in public/.
+      - name: Build and check
+        env:
+          HUGO_ENVIRONMENT: production
+          TZ: Europe/Vienna
+        run: make check
+
+  zizmor:
+    name: Audit workflows with zizmor
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # read the workflow files
+      actions: read # zizmor online audits read workflow metadata
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # advanced-security: false prints findings in the log and fails the job
+      # on findings, so no security-events permission or SARIF upload is needed.
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@cc914d7f3750a2d13d75c7f184a1060aa0e9d482 # v0.6.4
+        with:
+          advanced-security: false
+          version: 1.30.1

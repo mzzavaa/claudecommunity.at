@@ -1,0 +1,157 @@
+# claudecommunity.at
+
+Website of **Claude Community Austria**, starting with the Vienna chapter. It is community-run and organised by Linda Mohamed. English at `/`, German at `/de/`.
+
+The site introduces the Claude Community and its event formats and shows where meetups are published (Luma). It introduces the organiser and asks for sponsors, speakers and workshop hosts.
+
+Hugo Extended 0.165.0, custom layouts in this repo, no theme, no Hugo modules, no npm. The only JavaScript is a small mobile menu toggle.
+
+## Make targets
+
+Run `make` to list them.
+
+| Target | What it does |
+|---|---|
+| `make dev` | Dev server with live reload on the first free port at or above 1314, bound to 127.0.0.1. Drafts included. Renders in memory, so `public/` keeps the last production build. For phone testing on your LAN: `make dev BIND=0.0.0.0` |
+| `make build` | Production build into `public/` (`hugo --gc --minify --cleanDestinationDir`) |
+| `make check` | Production build that fails on any Hugo warning, deprecation or error, then `make linkcheck` |
+| `make linkcheck` | `scripts/linkcheck.py`: every internal `href`, `src`, `srcset` and OG image in `public/` must resolve to a file, and every `#fragment` to an element id |
+| `make assets` | Regenerates the Vienna plates with the city-community-assets skill and writes the web versions (see "Brand assets") |
+| `make neutral-assets` | Regenerates the neutral Open Graph image and Apple touch icon in `static/images/neutral/` (used when `brand_plates = false`) |
+| `make placeholders` | Fails if a built page in `public/` still shows a `TODO` line. The deploy workflow runs it, so the open Impressum lines cannot go live |
+| `make audit` | zizmor over `.github/workflows/` (online audits when `gh` is logged in) |
+| `make secrets` | gitleaks over git history and the working tree |
+| `make preflight` | `check` + `audit` + `secrets`. Run before every push |
+| `make version` | Toolchain versions |
+| `make clean` | Removes `public/`, `resources/_gen/`, `.hugo_build.lock` |
+
+## How the content is organised
+
+```
+hugo.toml                  site config, languages, params (Luma switch, email, links)
+content/en/_index.md       English home page: all section copy lives in the front matter
+content/de/_index.md       German home page, same structure ("Sie" throughout)
+content/en/imprint.md      Imprint (translation)      content/de/impressum.md     Impressum (original)
+content/en/privacy.md      Privacy                    content/de/datenschutz.md   Datenschutz
+i18n/en.toml, i18n/de.toml UI strings (navigation, footer)
+layouts/                   baseof, home, page, 404, robots.txt, _partials/
+assets/css/main.css        all styles (layout breakpoint 780px, menu button from 960px)
+assets/js/nav.js           mobile menu toggle
+static/images/brand/       Vienna plates for the web (generated, see below)
+static/images/neutral/     neutral og image and touch icon (scripts/neutral-assets.py)
+static/images/organiser/   linda.jpg
+static/fonts/              Lora variable font (WOFF2) and its OFL licence
+static/CNAME               claudecommunity.at
+assets-src/vienna/         the six 1080x1080 PNGs straight from the generator
+scripts/                   linkcheck.py, brand-assets.sh, neutral-assets.py
+```
+
+Pages that are translations of each other share a `translationKey` in their front matter (`home`, `imprint`, `privacy`). Hugo uses it for the language switch in the header and for the `hreflang` alternates in the `<head>`.
+
+To change copy, edit the front matter in `content/<lang>/_index.md`. Every section has its own block (`hero`, `about`, `formats`, `meetups`, `organiser`, `sponsors`, `speakers`, `contact`). The prefilled email subjects and bodies are under `mail`.
+
+## Luma switch
+
+All meetups are published on Luma, and registration happens there. There is no Luma URL yet. In `hugo.toml`:
+
+```toml
+[params]
+  luma_url = ""
+```
+
+- Empty: the Meetups block shows "Luma calendar coming soon" (DE: "Luma-Kalender folgt in Kürze") and a "Notify me" mailto.
+- Set, for example `luma_url = "https://luma.com/..."`: the same block shows "Registration is open on Luma" and a "Register on Luma" button (DE: "Auf Luma anmelden"), on both languages.
+
+That one line is the only change needed.
+
+## Brand plates switch
+
+```toml
+[params]
+  brand_plates = true
+```
+
+- `true`: the hero, the five format cards, the Open Graph image and the Apple touch icon use the official "CLAUDE COMMUNITY" Vienna plates.
+- `false`: the hero and the format cards are text only, and the Open Graph image and touch icon come from `static/images/neutral/` (plain Lora lettering on terracotta, no plate, no arched mark).
+
+Use `true` only once Linda confirms she may use the brand kit (see "Wording on the relationship to Anthropic" below and "Still a placeholder").
+
+## Brand assets
+
+The plates come from the Claude Community city asset skill (`city-community-assets`). `make assets` runs:
+
+```
+uv run --with pillow python3 scripts/generate.py "Vienna" --out assets-src/vienna
+```
+
+inside the skill folder, then writes lossless WebP versions at 540 and 1080 px wide to `static/images/brand/`, plus a PNG of the City plate for Open Graph previews and a 180 px Apple touch icon. The plates are only resized, never cropped or recoloured. The script finds the skill under `~/.claude/skills`. Override with `SKILL_DIR=/path/to/city-community-assets make assets`. Needs `uv` and `cwebp` (`brew install webp`).
+
+The Anthropic Serif and Sans font files in the skill are licensed for the generator only. They are not part of this website. Headings use Lora (the skill's bundled OFL fallback, converted to WOFF2 without other changes), body text uses the system sans-serif stack.
+
+Colours: terracotta `#D97757` and ink `#141413` from the plates, the plate off-white `#FAF9F5`, white and neutral greys.
+
+## Privacy
+
+No cookies, no analytics, no trackers, no third-party fonts or scripts. The site makes no request to any other server until a visitor clicks an external link. GitHub Pages logs visitor IP addresses for security (see the Datenschutz page). If a video is ever embedded, use a click-to-load facade with youtube-nocookie.com and add it to the Datenschutz page.
+
+## Where the facts come from
+
+Every factual sentence on the site has a public source. Research date: 4 October 2026.
+
+| Claim on the site | Source |
+|---|---|
+| Claude is Anthropic's family of AI models | https://www.lindamohamed.com/claude-overview |
+| Hub page, events "hosted globally by Claude Community Ambassadors", 33 countries and 67 cities (live counter, as of 04.10.2026), Discord and r/ClaudeAI | https://claude.com/community |
+| Events "organized by local enthusiasts for everyone who loves building with Claude" | https://luma.com/claude-hv3a , https://luma.com/claude-fplq , https://luma.com/claude-jgiu |
+| The hub page links to one global calendar on Luma; five recurring formats appear as tags on it | https://claude.com/community , https://luma.com/claudecommunity (calendar tags) |
+| No event in Austria on the global calendar; nearest cities Budapest (about 215 km), Munich (about 355 km) and Nuremberg (about 410 km, events also in Fürth and Gräfenberg) | Luma API `calendar/get-items?calendar_api_id=cal-TOpA5LAFfuDeFpu` (future and past, 747 events), checked 04.10.2026. Next after those: Roncade near Treviso (about 420 km), Berlin (about 525 km). Straight-line distances from Vienna |
+| Submit your build: quote from the hub page, Typeform form, "It's a community spotlight, not a contest." | https://claude.com/community , https://form.typeform.com/to/VIUAjxNi , https://support.claude.com/en/articles/15485501-submit-your-build-how-it-works-and-what-you-re-agreeing-to |
+| Ambassador program: "Build and lead the Claude community in your city.", event funding, content, swag and promotion, monthly API credits, "No developer title required.", "Multiple ambassadors from the same city are welcome." | https://claude.com/community/ambassadors |
+| Anthropic does not publish a definition of each format | No Anthropic page defines them (research, 04.10.2026) |
+| Meetup | https://luma.com/claude-vb6t (Hamburg), https://luma.com/claude-7la4 (Munich) |
+| Workshop | https://luma.com/claude-uhyq (Nuremberg), https://luma.com/claude-jgiu (Mexico City) |
+| Conversation | https://luma.com/claude-326i (Oslo), https://luma.com/claude-ycsc (Zurich), https://luma.com/claude-ic8e (Munich) |
+| Impact Lab | https://luma.com/claude-ggvx (Melbourne), https://luma.com/claude-98gz (Nuremberg) |
+| Build Day | https://luma.com/claude-fplq (Detroit), https://claude.com/blog/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon |
+| Linda: Independent AI & Cloud Consultant and AWS Community Hero based in Vienna | https://www.lindamohamed.com/ |
+| AWS Community Hero since 2023 | AWS Heroes directory (entry `community-heroes#linda-mohamed`) |
+| 12+ years, AWS User Group Vienna since 2020 and 2,000+ members, AWS Women's User Group Vienna, speaking list, FH Burgenland from autumn 2026 | https://www.lindamohamed.com/about |
+| Chairwoman of Förderverein AWS Community DACH e.V.; co-organiser of the Austrian AWS user groups | aws-community-austria-website, `src/data/groups.ts` |
+| Claude overview and Claude Code workflow post | https://www.lindamohamed.com/claude-overview , https://www.lindamohamed.com/blog/claude-limits-workaround-notion-workflow |
+| Impressum details | https://www.lindamohamed.com/imprint |
+| GitHub Pages logs IP addresses; GitHub and the Data Privacy Framework | https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection , https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement |
+
+Wording on the relationship to Anthropic: the site says "community-run" and "This is not a website of Anthropic". It does not say "official" or "supported by Anthropic". Anthropic's trademark guidelines forbid implying sponsorship or affiliation unless Anthropic expressly authorises it (https://www.anthropic.com/legal/trademark-guidelines). Once Linda is a confirmed Claude Community Ambassador, the support line other cities use ("supported by Anthropic") can be added.
+
+## Going live
+
+1. **Create the public GitHub repository** `claudecommunity.at` under the `mzzavaa` account and push `main`. Public, because GitHub Pages on a private repository needs a paid GitHub plan.
+2. **Enable Pages:** Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+3. **Custom domain:** Settings > Pages > Custom domain: `claudecommunity.at`. With a custom GitHub Actions workflow, this setting is what keeps the domain; GitHub Pages ignores the CNAME file. `static/CNAME` is kept only as documentation.
+4. **Verify the domain for the account** (protects against domain takeover): GitHub profile Settings > Pages > Verified domains > Add a domain. GitHub shows a TXT record (`_github-pages-challenge-mzzavaa.claudecommunity.at`). Add it at the registrar, wait for DNS, click Verify.
+5. **DNS at the registrar:**
+
+   | Host | Type | Value |
+   |---|---|---|
+   | `@` | A | 185.199.108.153 |
+   | `@` | A | 185.199.109.153 |
+   | `@` | A | 185.199.110.153 |
+   | `@` | A | 185.199.111.153 |
+   | `@` | AAAA | 2606:50c0:8000::153 |
+   | `@` | AAAA | 2606:50c0:8001::153 |
+   | `@` | AAAA | 2606:50c0:8002::153 |
+   | `@` | AAAA | 2606:50c0:8003::153 |
+   | `www` | CNAME | mzzavaa.github.io |
+
+6. **Run the deploy:** push to `main` or start "Deploy Hugo site to GitHub Pages" from the Actions tab. The deploy stops with an error while any page still shows a `TODO` line (`make placeholders`), so fill in the Impressum first.
+7. **Enforce HTTPS:** Settings > Pages > Enforce HTTPS, once the certificate is issued (can take up to an hour after DNS resolves).
+8. Check `https://claudecommunity.at/`, `https://claudecommunity.at/de/` and `https://www.claudecommunity.at/` (redirects to the apex).
+
+## Still a placeholder
+
+- `params.luma_url` is empty: "Luma calendar coming soon" shows until a Luma URL exists.
+- Impressum and Imprint carry two visible **TODO** lines: chamber membership and VAT number (§ 5 ECG), and the basic orientation under § 25 (4) MedienG. Fill in or remove before going live. The deploy refuses to publish while they are there.
+- **Brand plates: open decision.** The site uses the official "CLAUDE COMMUNITY" Vienna plates (`brand_plates = true`). Nothing public shows that Linda is an approved Claude Community Ambassador, and Anthropic's trademark guidelines forbid implying affiliation without approval. If she is confirmed or has Anthropic's approval to use the kit, record that here. If not, set `brand_plates = false` before going live.
+- `params.organiser_site_at_live = false`: the footer leaves out the link to `https://lindamohamed.at/` until that site is live. Set it to `true` once it is.
+- Organiser photo: `linda.jpg` is 474 px (the 482 px source with 4 px trimmed off each edge). It shows at 300 CSS px on desktop, so on 2x screens it looks slightly soft. A 600 px or larger original of the same photo would fix that.
+- Anthropic support wording: not used until Linda's ambassador status is confirmed (see above).
