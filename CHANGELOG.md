@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v1.1  Vienna-Chapter-Launch  ·  05.10.2026
+- Organiser facts corrected (EN and DE): founding member, no longer
+  chairwoman, of Förderverein AWS Community DACH; founded and leads the AWS
+  Women's User Group Vienna; vice chairwoman of the netidee funding advisory
+  board; supports the Platform Engineering Vienna meetup. "Co-organiser of
+  the AWS User Groups in Austria" removed.
+
 ## v1.0  Vienna-Chapter-Launch  ·  04.10.2026
 First build of the Claude Community Austria website, Vienna chapter, in English and German.
 - One-page home: what the Claude Community is (with sources), how to get involved (submit a build, the Ambassador program), the five formats with the Vienna plates, meetups and registration on Luma, organiser Linda Mohamed, sponsors wanted, speakers and workshop hosts wanted, contact.

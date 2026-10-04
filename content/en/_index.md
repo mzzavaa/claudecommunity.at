@@ -150,9 +150,10 @@ organiser:
   facts:
     - "AWS Community Hero since 2023"
     - "Leader of the AWS User Group Vienna since 2020, grew it to more than 2,000 members"
-    - "Founded the AWS Women's User Group Vienna"
-    - "Co-organiser of the AWS User Groups in Austria"
-    - "Chairwoman of Förderverein AWS Community DACH e.V., the non-profit that organises AWS Community Day DACH"
+    - "Founded and leads the AWS Women's User Group Vienna"
+    - "Supports the Platform Engineering Vienna meetup"
+    - "Vice chairwoman of the funding advisory board of netidee, Austria's internet funding programme"
+    - "Founding member of Förderverein AWS Community DACH e.V., the non-profit that organises AWS Community Day DACH"
     - "Speaker at AWS re:Invent 2024 and 2025, AWS Summit Berlin and WeAreDevelopers"
     - "Teaches AI Solutions Engineering at FH Burgenland from autumn 2026"
   claude_text: "On Claude, she publishes a [Claude overview](https://www.lindamohamed.com/claude-overview) based on her FH Burgenland course slides and writes about [her Claude Code workflow](https://www.lindamohamed.com/blog/claude-limits-workaround-notion-workflow)."
