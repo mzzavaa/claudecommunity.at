@@ -1,29 +1,31 @@
 ---
 title: "Impressum"
 translationKey: "imprint"
-description: "Impressum von claudecommunity.at: Informationen und Offenlegung gemäß § 5 Abs. 1 ECG, § 25 MedienG, § 63 GewO und § 14 UGB."
+description: "Impressum von claudecommunity.at: Informationen und Offenlegung gemäß § 5 Abs. 1 ECG, § 25 MedienG und § 63 GewO."
 ---
 
-## Informationen und Offenlegung gemäß § 5 Abs. 1 ECG, § 25 MedienG, § 63 GewO und § 14 UGB
+## Informationen und Offenlegung gemäß § 5 Abs. 1 ECG, § 25 MedienG und § 63 GewO
 
-**Webseitenbetreiberin und Medieninhaberin:** Linda Mohamed
+**Medieninhaberin und Webseitenbetreiberin:** Linda Mohamed
 
-**Anschrift:**\
+**Standort der Gewerbeberechtigung und Anschrift:**\
 Grazerstrasse 15\
 7551 Stegersbach\
 Österreich
 
-**Gewerbeaufsichtsbehörde:** Bezirkshauptmannschaft Güssing
+**Unternehmensgegenstand:** Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik
 
 **E-Mail:** [hello@lindamohamed.com](mailto:hello@lindamohamed.com)
 
-**Anwendbare Rechtsvorschrift:** [www.ris.bka.gv.at](https://www.ris.bka.gv.at/)
+**Mitgliedschaft bei der Wirtschaftskammerorganisation:** Mitglied der WKÖ, Wirtschaftskammer Burgenland, Fachgruppe Unternehmensberatung, Buchhaltung und Informationstechnologie (UBIT)
 
-**Berufsbezeichnung:** IT Consultant (Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik)
+**Gewerbebehörde:** Bezirkshauptmannschaft Güssing
 
-**TODO (Linda):** Kammerzugehörigkeit und UID-Nummer ergänzen, falls vorhanden (§ 5 Abs. 1 ECG). Diese Angaben stehen nicht im Impressum von lindamohamed.com.
+**Anwendbare Rechtsvorschriften:** Gewerbeordnung, abrufbar unter [www.ris.bka.gv.at](https://www.ris.bka.gv.at/)
 
-**TODO (Linda bestätigen):** Grundlegende Richtung (§ 25 Abs. 4 MedienG). Vorschlag: Information über die Claude Community Austria, ihre Meetups in Wien und die Suche nach Sponsoren und Vortragenden.
+**Grundlegende Richtung des Mediums (§ 25 Abs. 4 MedienG):** Information über die Claude Community Austria, ihre Meetups in Wien und die Suche nach Sponsoren und Vortragenden.
+
+**TODO (Linda):** Zweiten direkten Kontaktweg neben der E-Mail ergänzen, in der Regel eine Telefonnummer (§ 5 Abs. 1 Z 3 ECG). UID-Nummer ergänzen, falls vorhanden. Fachgruppe im Firmen A-Z (firmen.wko.at) prüfen.
 
 ## Urheberrecht
 

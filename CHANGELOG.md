@@ -1,5 +1,13 @@
 # claudecommunity.at
 
+## v1.4  Vienna-Chapter-Launch  ·  11.11.2026
+- Impressum and Imprint rebuilt on the WKO brochure for sole traders not in
+  the Firmenbuch (Stand August 2025): Wirtschaftskammer membership,
+  Unternehmensgegenstand, Gewerbeordnung named as applicable law, basic
+  orientation under § 25 (4) MedienG. § 14 UGB dropped (Firmenbuch only).
+- One TODO left per language: second contact besides email, UID if any,
+  Fachgruppe check.
+
 ## v1.3  Vienna-Chapter-Launch  ·  11.11.2026
 - Meetup preparation guide added (EN `/prep-guide/`, DE `/de/vorbereitung/`),
   adapted from awscommunity.at: timeline, who handles what, what we need from

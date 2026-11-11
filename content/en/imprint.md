@@ -1,31 +1,33 @@
 ---
 title: "Imprint"
 translationKey: "imprint"
-description: "Imprint of claudecommunity.at: information and disclosure under § 5 (1) ECG, § 25 MedienG, § 63 GewO and § 14 UGB (Austria)."
+description: "Imprint of claudecommunity.at: information and disclosure under § 5 (1) ECG, § 25 MedienG and § 63 GewO (Austria)."
 ---
 
-## Information and disclosure under § 5 (1) ECG, § 25 MedienG, § 63 GewO and § 14 UGB
+## Information and disclosure under § 5 (1) ECG, § 25 MedienG and § 63 GewO
 
 The [German version](/de/impressum/) of this imprint is the original. This page is a translation.
 
-**Website operator and media owner:** Linda Mohamed
+**Media owner and website operator:** Linda Mohamed
 
-**Address:**\
+**Location of the trade licence and address:**\
 Grazerstrasse 15\
 7551 Stegersbach\
 Austria
 
-**Trade supervisory authority:** Bezirkshauptmannschaft Güssing
+**Business purpose:** Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik (services in automatic data processing and information technology)
 
 **Email:** [hello@lindamohamed.com](mailto:hello@lindamohamed.com)
 
-**Applicable law:** [www.ris.bka.gv.at](https://www.ris.bka.gv.at/)
+**Membership of the Austrian Economic Chambers:** Member of the WKÖ, Wirtschaftskammer Burgenland, Fachgruppe Unternehmensberatung, Buchhaltung und Informationstechnologie (UBIT)
 
-**Professional title:** IT Consultant (Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik: services in automatic data processing and information technology)
+**Trade authority:** Bezirkshauptmannschaft Güssing
 
-**TODO (Linda):** Add chamber membership and VAT number, if any (§ 5 (1) ECG). Neither is in the lindamohamed.com imprint.
+**Applicable law:** Gewerbeordnung (Austrian Trade Regulation Act), available at [www.ris.bka.gv.at](https://www.ris.bka.gv.at/)
 
-**TODO (Linda to confirm):** Basic orientation of the medium (§ 25 (4) MedienG). Proposal: information about Claude Community Austria, its meetups in Vienna and the search for sponsors and speakers.
+**Basic orientation of the medium (§ 25 (4) MedienG):** Information about Claude Community Austria, its meetups in Vienna and the search for sponsors and speakers.
+
+**TODO (Linda):** Add a second direct way to get in touch besides email, usually a phone number (§ 5 (1) 3 ECG). Add the VAT number (UID), if there is one. Check the Fachgruppe in the Firmen A-Z (firmen.wko.at).
 
 ## Copyright
 
