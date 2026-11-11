@@ -166,6 +166,7 @@ sponsors:
       text: "Does your company use Claude? Present your use case at a meetup and talk with the people in Vienna who build with Claude."
     - title: "Venue, food and drinks"
       text: "Host a meetup at your office, or cover food and drinks for one."
+  guide_text: "How a meetup is prepared, step by step:"
   cta_label: "Become a sponsor"
   call_label: "Quick question: book 15 minutes"
 

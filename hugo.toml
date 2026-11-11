@@ -13,7 +13,8 @@ disableKinds = ["taxonomy", "term", "rss"]
   # the Meetups block then shows "Luma calendar coming soon" and a mailto to
   # get notified. Paste the Luma URL here and the same block shows a
   # "Register on Luma" button instead. Nothing else needs to change.
-  luma_url = ""
+  # 11.11.2026: points at the global calendar until the Vienna event page exists.
+  luma_url = "https://luma.com/claudecommunity"
 
   # Global Claude Community calendar on Luma (all cities).
   luma_global_url = "https://luma.com/claudecommunity"

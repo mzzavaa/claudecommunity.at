@@ -8,7 +8,19 @@
       {{- with .Params.updated }}
       <p class="page-meta">{{ . }}</p>
       {{- end }}
+      {{- with .Params.lead }}
+      <p class="lead">{{ . }}</p>
+      {{- end }}
       {{ .Content }}
+      {{- /* Optional contact block from the front matter (prep guide). */}}
+      {{- with .Params.contact }}
+      <h2>{{ .heading }}</h2>
+      <p>{{ .text }}</p>
+      <p class="button-row">
+        <a class="button button-primary" href="{{ partial "mailto.html" (dict "subject" .subject) }}">{{ .email_label }}</a>
+        <a class="button button-secondary" href="{{ site.Params.booking_15min }}">{{ .booking_label }}</a>
+      </p>
+      {{- end }}
     </div>
   </div>
 </article>

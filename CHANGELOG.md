@@ -1,5 +1,14 @@
 # claudecommunity.at
 
+## v1.3  Vienna-Chapter-Launch  ·  11.11.2026
+- Meetup preparation guide added (EN `/prep-guide/`, DE `/de/vorbereitung/`),
+  adapted from awscommunity.at: timeline, who handles what, what we need from
+  the host, agenda, contact. Linked from the sponsors section and the footer.
+  The agenda times carry a TODO for Linda to confirm.
+- Luma switch now points at the global Claude Community calendar, so the
+  Meetups block shows "Register on Luma". The duplicate global calendar note
+  is hidden while the button already goes there.
+
 ## v1.2  Vienna-Chapter-Launch  ·  11.11.2026
 - Organiser photo replaced with Linda's official portrait, shown as a circle.
   Served at 300, 600 and 900 px as WebP with a JPEG fallback, converted to

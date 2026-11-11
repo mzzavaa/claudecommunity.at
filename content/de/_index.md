@@ -166,6 +166,7 @@ sponsors:
       text: "Nutzt Ihr Unternehmen Claude? Stellen Sie Ihren Anwendungsfall bei einem Meetup vor und kommen Sie mit den Menschen ins Gespräch, die in Wien mit Claude bauen."
     - title: "Location, Essen und Getränke"
       text: "Richten Sie ein Meetup in Ihren Räumlichkeiten aus oder übernehmen Sie Essen und Getränke für ein Meetup."
+  guide_text: "So wird ein Meetup vorbereitet, Schritt für Schritt:"
   cta_label: "Sponsor werden"
   call_label: "Kurze Frage: 15 Minuten buchen"
 

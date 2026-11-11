@@ -33,6 +33,7 @@ content/en/_index.md       English home page: all section copy lives in the fron
 content/de/_index.md       German home page, same structure ("Sie" throughout)
 content/en/imprint.md      Imprint (translation)      content/de/impressum.md     Impressum (original)
 content/en/privacy.md      Privacy                    content/de/datenschutz.md   Datenschutz
+content/en/prep-guide.md   Meetup preparation guide   content/de/vorbereitung.md  Leitfaden zur Meetup-Vorbereitung
 i18n/en.toml, i18n/de.toml UI strings (navigation, footer)
 layouts/                   baseof, home, page, 404, robots.txt, _partials/
 assets/css/main.css        all styles (layout breakpoint 780px, menu button from 960px)
@@ -46,13 +47,13 @@ assets-src/vienna/         the six 1080x1080 PNGs straight from the generator
 scripts/                   linkcheck.py, brand-assets.sh, neutral-assets.py
 ```
 
-Pages that are translations of each other share a `translationKey` in their front matter (`home`, `imprint`, `privacy`). Hugo uses it for the language switch in the header and for the `hreflang` alternates in the `<head>`.
+Pages that are translations of each other share a `translationKey` in their front matter (`home`, `imprint`, `privacy`, `prep-guide`). Hugo uses it for the language switch in the header and for the `hreflang` alternates in the `<head>`.
 
 To change copy, edit the front matter in `content/<lang>/_index.md`. Every section has its own block (`hero`, `about`, `formats`, `meetups`, `organiser`, `sponsors`, `speakers`, `contact`). The prefilled email subjects and bodies are under `mail`.
 
 ## Luma switch
 
-All meetups are published on Luma, and registration happens there. There is no Luma URL yet. In `hugo.toml`:
+All meetups are published on Luma, and registration happens there. Since 11.11.2026 the switch points at the global calendar (`https://luma.com/claudecommunity`) until the Vienna event page exists. Then paste the event or Vienna calendar URL instead. In `hugo.toml`:
 
 ```toml
 [params]
@@ -63,6 +64,10 @@ All meetups are published on Luma, and registration happens there. There is no L
 - Set, for example `luma_url = "https://luma.com/..."`: the same block shows "Registration is open on Luma" and a "Register on Luma" button (DE: "Auf Luma anmelden"), on both languages.
 
 That one line is the only change needed.
+
+## Meetup preparation guide
+
+`/prep-guide/` (EN) and `/de/vorbereitung/` (DE), adapted from the prep guide on awscommunity.at: timeline, who handles what, what we need from the host, agenda, contact. Linked from the sponsors section and the footer. It does not say who pays for food and drinks: that is agreed with each host. The contact block at the bottom comes from `contact` in the front matter (rendered by `layouts/page.html`).
 
 ## Brand plates switch
 
@@ -166,7 +171,8 @@ Wording on the relationship to Anthropic: the site says "community-run" and "Thi
 
 ## Still a placeholder
 
-- `params.luma_url` is empty: "Luma calendar coming soon" shows until a Luma URL exists.
+- `params.luma_url` points at the global calendar. Replace it with the Vienna event page once it exists.
+- Prep guide agenda: one visible **TODO** line on both language versions. The times are the ones from the AWS User Group Vienna meetups and need Linda's confirmation. The deploy refuses to publish while it is there.
 - Impressum and Imprint carry two visible **TODO** lines: chamber membership and VAT number (§ 5 ECG), and the basic orientation under § 25 (4) MedienG. Fill in or remove before going live. The deploy refuses to publish while they are there.
 - `params.organiser_site_at_live = false`: the footer leaves out the link to `https://lindamohamed.at/` until that site is live. Set it to `true` once it is.
 - Anthropic support wording ("supported by Anthropic"): not used until the Ambassador Agreement wording is checked (see above).

@@ -123,7 +123,10 @@
       </p>
       {{- end }}
     </div>
+    {{- /* Skip the pointer to the global calendar when the button already goes there. */}}
+    {{- if ne $luma site.Params.luma_global_url }}
     <p class="note">{{ .global_text }} <a href="{{ site.Params.luma_global_url }}">{{ .global_label }}</a></p>
+    {{- end }}
   </div>
 </section>
 {{- end }}
@@ -180,6 +183,9 @@
       <a class="button button-accent" href="{{ partial "mailto.html" $mail.sponsor }}">{{ .cta_label }}</a>
       <a class="button button-outline-light" href="{{ site.Params.booking_15min }}">{{ .call_label }}</a>
     </p>
+    {{- with site.GetPage (i18n "prep_guide_path") }}
+    <p class="note">{{ $.Params.sponsors.guide_text }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
+    {{- end }}
   </div>
 </section>
 {{- end }}
