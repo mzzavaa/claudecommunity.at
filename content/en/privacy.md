@@ -2,7 +2,7 @@
 title: "Privacy"
 translationKey: "privacy"
 description: "Privacy policy of claudecommunity.at: no analytics, no tracking, hosted on GitHub Pages."
-updated: "Last updated: 4 October 2026"
+updated: "Last updated: 11 November 2026"
 ---
 
 ## Who is responsible
@@ -25,6 +25,12 @@ This website sets no cookies. It uses no analytics and no tracking tools. It loa
 {{% voting on %}}
 This website uses no analytics and no tracking tools. It loads no fonts, scripts or images from other servers. The Lora font is hosted on this website. The one exception is the voting page: only if you agree there, it sets one cookie and sends your votes to the counting service (see [Voting on talks](#voting)).
 {{% /voting %}}
+
+## Light and dark mode
+
+The button with the moon or sun in the header switches between light and dark mode. Before you use it, the page follows the setting of your device. If you choose a mode that differs from it, your browser remembers the choice in its local storage under `cc-theme`, so the next page opens the same way. The entry holds only "light" or "dark", stays on your device and is never sent to this website or anyone else. Choosing your device's own mode again removes it. You can also delete it with your browser's site data.
+
+Legal basis: § 165 (3) TKG 2021. Storing the choice is strictly necessary for a function you asked for, so no consent is needed.
 
 ## Visiting the website: hosting on GitHub Pages
 

@@ -126,7 +126,7 @@ The Anthropic Serif and Sans font files in the skill are licensed for the genera
 
 Colours: terracotta `#D97757` and ink `#141413` from the plates, the plate off-white `#FAF9F5`, white and neutral greys.
 
-Dark mode follows the operating system (`prefers-color-scheme`). There is no toggle, because remembering a choice would mean storing something in the browser, which the privacy page rules out. Colours are theme tokens at the top of `assets/css/main.css` (`--bg`, `--fg`, `--surface`, `--line`, `--muted`, `--deep` and the button tokens); the hero stays terracotta with ink in both modes because the plates are drawn on terracotta.
+Dark mode follows the operating system (`prefers-color-scheme`) until the visitor uses the switch in the header (`assets/js/theme.js`). The choice is kept in localStorage (`cc-theme`) only while it differs from the system setting, and an inline script in `head.html` applies it before the page paints. That storage is strictly necessary for a function the visitor asked for (§ 165 (3) TKG), so it needs no consent; the privacy pages describe it. Without JavaScript the switch is hidden and the system setting applies. Colours are theme tokens at the top of `assets/css/main.css` (`--bg`, `--fg`, `--surface`, `--line`, `--muted`, `--deep` and the button tokens); the hero stays terracotta with ink in both modes because the plates are drawn on terracotta.
 
 Wide screens: from 1440px the column is 1320px and the base size 17px, from 1920px 1520px and 18px.
 

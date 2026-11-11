@@ -30,6 +30,10 @@
 {{- end }}
 <meta name="theme-color" content="#D97757">
 <meta name="color-scheme" content="light dark">
+{{- /* Apply a light/dark choice made with the header switch before the page
+     paints, so there is no flash. Kept in localStorage (cc-theme) only while
+     it differs from the system setting; see the privacy page. */}}
+<script>try{var t=localStorage.getItem("cc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
 {{- /* Open Graph and Twitter. params.brand_plates picks the image: the City
      plate is square (Twitter "summary"), the neutral image is 1200x630

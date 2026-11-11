@@ -4,6 +4,7 @@ og_image_alt = "Claude-Community-Grafik für Wien: ein handgezeichneter Globus u
 og_image_alt_neutral = "Text auf Terrakotta: Claude Community Austria, Vienna · Wien, claudecommunity.at."
 skip_to_content = "Zum Inhalt springen"
 menu = "Menü"
+theme_dark = "Dunkelmodus"
 nav_label = "Hauptnavigation"
 nav_about = "Über"
 nav_formats = "Formate"

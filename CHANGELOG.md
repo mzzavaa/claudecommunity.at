@@ -1,5 +1,14 @@
 # claudecommunity.at
 
+## v1.7  Vienna-Chapter-Launch  ·  11.11.2026
+- Light/dark switch in the header (moon and sun), on desktop next to the
+  language switch, on phones next to the menu button. Starts from the system
+  setting. A choice that differs from it is kept in localStorage
+  (`cc-theme`) and applied before the page paints; choosing the system's
+  mode again removes it. Hidden without JavaScript.
+- Privacy pages (EN and DE): section on light and dark mode, § 165 (3) TKG.
+  Both dated 11 November 2026.
+
 ## v1.6  Vienna-Chapter-Launch  ·  11.11.2026
 - Dark mode, following the operating system. Theme tokens in the CSS; the
   hero keeps terracotta and ink. No toggle, nothing stored in the browser.

@@ -4,6 +4,7 @@ og_image_alt = "Claude Community plate for Vienna: a hand-drawn globe under the 
 og_image_alt_neutral = "Text on terracotta: Claude Community Austria, Vienna · Wien, claudecommunity.at."
 skip_to_content = "Skip to content"
 menu = "Menu"
+theme_dark = "Dark mode"
 nav_label = "Main"
 nav_about = "About"
 nav_formats = "Formats"

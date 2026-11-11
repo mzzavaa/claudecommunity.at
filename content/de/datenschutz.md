@@ -2,7 +2,7 @@
 title: "Datenschutz"
 translationKey: "privacy"
 description: "Datenschutzerklärung von claudecommunity.at: keine Analyse- und Tracking-Werkzeuge, Hosting über GitHub Pages."
-updated: "Stand: 4. Oktober 2026"
+updated: "Stand: 11. November 2026"
 ---
 
 ## Verantwortliche
@@ -25,6 +25,12 @@ Diese Website setzt keine Cookies. Sie verwendet keine Analyse- und keine Tracki
 {{% voting on %}}
 Diese Website verwendet keine Analyse- und keine Tracking-Werkzeuge. Sie lädt keine Schriften, Skripte oder Bilder von fremden Servern. Die Schrift Lora liegt auf dieser Website selbst. Die einzige Ausnahme ist die Abstimmungsseite: Nur wenn Sie dort zustimmen, setzt sie ein Cookie und sendet Ihre Stimmen an den Zähldienst (siehe [Abstimmung über Vorträge](#abstimmung)).
 {{% /voting %}}
+
+## Hell- und Dunkelmodus
+
+Der Knopf mit Mond oder Sonne in der Kopfzeile wechselt zwischen hellem und dunklem Design. Bevor Sie ihn nutzen, folgt die Seite der Einstellung Ihres Geräts. Wählen Sie ein Design, das davon abweicht, merkt sich Ihr Browser die Wahl in seinem lokalen Speicher unter `cc-theme`, damit die nächste Seite gleich aussieht. Der Eintrag enthält nur „light“ oder „dark“, bleibt auf Ihrem Gerät und wird weder an diese Website noch an andere gesendet. Wählen Sie wieder das Design Ihres Geräts, wird er gelöscht. Sie können ihn auch über die Website-Daten Ihres Browsers löschen.
+
+Rechtsgrundlage: § 165 Abs. 3 TKG 2021. Das Speichern der Wahl ist für eine von Ihnen ausdrücklich gewünschte Funktion unbedingt erforderlich, eine Einwilligung ist daher nicht nötig.
 
 ## Besuch der Website: Hosting über GitHub Pages
 

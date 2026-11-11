@@ -52,7 +52,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #1C1B19;
     --fg: #F0EEE6;
     --surface: #262523;
@@ -67,6 +67,23 @@
     --on-deep-muted: #B0AEA6;
   }
 }
+/* The header switch sets data-theme on <html> (assets/js/theme.js). */
+:root[data-theme="dark"] {
+  --bg: #1C1B19;
+  --fg: #F0EEE6;
+  --surface: #262523;
+  --line: #3D3C38;
+  --muted: #B0AEA6;
+  --btn-bg: #F0EEE6;
+  --btn-fg: #141413;
+  --btn-hover: #D9D8D3;
+  --hover-tint: rgba(250, 249, 245, 0.1);
+  --deep: #111110;
+  --on-deep: #F0EEE6;
+  --on-deep-muted: #B0AEA6;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 
 /* Wider screens: a wider column and a slightly larger base size, so the page
    does not sit as a narrow strip in the middle of a large monitor. Everything
@@ -179,6 +196,27 @@ main:focus { outline: none; }
   gap: 24px;
   min-height: 68px;
 }
+.site-nav { order: 2; margin-left: auto; }
+.theme-toggle {
+  order: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; height: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  padding: 0;
+}
+.theme-toggle:hover { background: var(--hover-tint); }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle[aria-pressed="true"] .icon-sun { display: block; }
+.theme-toggle[aria-pressed="true"] .icon-moon { display: none; }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -511,7 +549,9 @@ main:focus { outline: none; }
 
   .header-inner { min-height: 60px; flex-wrap: wrap; gap: 12px; }
   .brand { min-width: 0; }
-  .nav-toggle { display: inline-block; margin-left: auto; flex-shrink: 0; }
+  .theme-toggle { order: 1; margin-left: auto; width: 44px; height: 44px; }
+  .nav-toggle { display: inline-block; order: 2; flex-shrink: 0; }
+  .site-nav { order: 3; margin-left: 0; }
   .nav-toggle[hidden] { display: none; }
   .site-nav {
     width: 100%;
