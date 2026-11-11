@@ -176,6 +176,7 @@ speakers:
   text: "We are looking for individual contributors who give a talk or run a hands-on workshop at a meetup in Vienna."
   sessionize_text: "Talks go through Sessionize: a 20 to 25 minute talk, a 10 minute lightning talk or a live demo, in English or German. First-time speakers are welcome."
   talk_label: "Submit a talk on Sessionize"
+  vote_text: "Help choose the next talks:"
   workshop_text: "Workshops are planned one by one. Send a short email."
   workshop_label: "Propose a workshop"
 

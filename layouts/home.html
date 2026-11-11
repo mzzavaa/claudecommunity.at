@@ -201,6 +201,11 @@
     <p class="button-row">
       <a class="button button-primary" href="{{ site.Params.sessionize_url }}">{{ .talk_label }}</a>
     </p>
+    {{- if site.Params.vote_api }}
+    {{- with site.GetPage (i18n "vote_path") }}
+    <p class="note">{{ $.Params.speakers.vote_text }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
+    {{- end }}
+    {{- end }}
     <p>{{ .workshop_text }}</p>
     <p class="button-row">
       <a class="button button-secondary" href="{{ partial "mailto.html" $mail.workshop }}">{{ .workshop_label }}</a>

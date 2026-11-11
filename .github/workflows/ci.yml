@@ -49,6 +49,12 @@ jobs:
           TZ: Europe/Vienna
         run: make check
 
+      # The voting Worker's tests use only Node's built-in test runner.
+      - name: Test the voting Worker
+        run: |
+          node --version
+          make worker-test
+
   zizmor:
     name: Audit workflows with zizmor
     runs-on: ubuntu-latest

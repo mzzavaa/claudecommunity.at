@@ -1,5 +1,18 @@
 # claudecommunity.at
 
+## v1.5  Vienna-Chapter-Launch  ·  11.11.2026
+- Community voting on Sessionize talks (EN `/vote/`, DE `/de/abstimmen/`),
+  off until `params.vote_api` is set. Title and abstract only, only with the
+  speaker's consent, no names. Cookie `cc_voter` only after the visitor
+  accepts; no request to the vote API before that.
+- Voting Worker for Cloudflare Workers + D1 in `worker/`, no dependencies,
+  six tests (`make worker-test`, also in CI and preflight). Stores a salted
+  hash of the random id, never the id or an IP address.
+- `make sessions` imports a Sessionize export and keeps only consented
+  sessions' id, title and abstract.
+- Privacy pages and footer switch with voting: the voting section, the
+  cookie note and a Cloudflare DPA TODO appear only once voting is on.
+
 ## v1.4  Vienna-Chapter-Launch  ·  11.11.2026
 - Impressum and Imprint rebuilt on the WKO brochure for sole traders not in
   the Firmenbuch (Stand August 2025): Wirtschaftskammer membership,

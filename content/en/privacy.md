@@ -1,7 +1,7 @@
 ---
 title: "Privacy"
 translationKey: "privacy"
-description: "Privacy policy of claudecommunity.at: no cookies, no analytics, hosted on GitHub Pages."
+description: "Privacy policy of claudecommunity.at: no analytics, no tracking, hosted on GitHub Pages."
 updated: "Last updated: 4 October 2026"
 ---
 
@@ -19,7 +19,12 @@ This policy covers claudecommunity.at. It does not cover other websites this sit
 
 ## In short
 
+{{% voting off %}}
 This website sets no cookies. It uses no analytics and no tracking tools. It loads no fonts, scripts or images from other servers. The Lora font is hosted on this website.
+{{% /voting %}}
+{{% voting on %}}
+This website uses no analytics and no tracking tools. It loads no fonts, scripts or images from other servers. The Lora font is hosted on this website. The one exception is the voting page: only if you agree there, it sets one cookie and sends your votes to the counting service (see [Voting on talks](#voting)).
+{{% /voting %}}
 
 ## Visiting the website: hosting on GitHub Pages
 
@@ -28,6 +33,22 @@ The website is served by GitHub Pages, a service of GitHub, Inc. in the United S
 Legal basis: Art. 6(1)(f) GDPR, legitimate interest in serving the website securely.
 
 GitHub processes this data under the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). According to that statement, GitHub participates in the EU-U.S. Data Privacy Framework and also relies on the European Commission's standard contractual clauses for transfers. US law may give authorities access rights that do not have an equivalent in EU law, and enforcing your rights there can be harder.
+
+{{% voting on %}}
+## Voting on talks {#voting}
+
+On the voting page you can vote on talks submitted on Sessionize. The page shows only the title and abstract, and only of talks whose speakers agreed to this on Sessionize. No speaker names are shown.
+
+Before you vote, the page asks for your consent. Only after you agree does it set a cookie named `cc_voter` that holds a random id. It is used for one thing: each talk gets one vote from your browser. It expires after 180 days, and you can remove it on the voting page at any time. Without your consent you can read the talks, but not vote. The rest of the website works the same either way.
+
+The votes are counted by a service run on Cloudflare Workers and Cloudflare D1, services of Cloudflare, Inc. in the United States. For each vote it stores the talk, a salted hash of your random id and the time. It does not store your IP address. To deliver the request, Cloudflare processes your IP address under its [privacy policy](https://www.cloudflare.com/privacypolicy/).
+
+Legal basis: your consent, Art. 6(1)(a) GDPR and § 165 (3) TKG 2021. You can withdraw it at any time by removing the cookie. Votes already counted stay in the count, but can no longer be linked to your browser.
+
+Retention: votes are deleted when the voting round is over, at the latest six months after it started.
+
+**TODO (Linda):** Accept Cloudflare's data processing addendum (DPA) in the Cloudflare dashboard and check the transfer basis it names before voting goes live.
+{{% /voting %}}
 
 ## Contacting me by email
 

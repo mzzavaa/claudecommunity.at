@@ -31,6 +31,11 @@ disableKinds = ["taxonomy", "term", "rss"]
   # Call for speakers (talks, lightning talks, live demos). Workshops go by email.
   sessionize_url = "https://sessionize.com/claude-community-vienna/"
 
+  # Community voting on Sessionize submissions (README.md, "Community voting").
+  # Empty: the voting page says voting opens soon, no cookie anywhere, the
+  # footer keeps "No cookies". Set to the Worker URL to switch voting on.
+  vote_api = ""
+
   email = "hello@lindamohamed.com"
   booking_15min = "https://bookings.cloud.microsoft/book/Letstalk@lindamohamed.com/s/POplTzMhzk6R8is_QQprWA2/"
   linkedin = "https://www.linkedin.com/in/linda-mohamed/"

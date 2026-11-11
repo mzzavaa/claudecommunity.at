@@ -1,0 +1,65 @@
+{{- define "main" }}
+{{- /* Community voting. Sessions come from data/sessions.json
+     (scripts/sessionize-import.py). Votes go to the Worker at
+     params.vote_api. Nothing talks to the Worker and no cookie is set until
+     the visitor accepts. Without vote_api the page shows a "soon" note. */}}
+{{- $d := hugo.Data.sessions }}
+{{- $api := site.Params.vote_api }}
+{{- $p := .Params }}
+<article class="section page">
+  <div class="container">
+    <div class="prose">
+      <h1>{{ .Title }}</h1>
+      {{- with $p.lead }}
+      <p class="lead">{{ . }}</p>
+      {{- end }}
+      {{ .Content }}
+
+      {{- if not (and $api $d.round (gt (len $d.sessions) 0)) }}
+      <div class="luma-box luma-box-soon">
+        <p>{{ $p.soon_text }}</p>
+        <p class="button-row"><a class="button button-primary" href="{{ site.Params.sessionize_url }}">{{ $p.sessionize_label }}</a></p>
+      </div>
+      {{- else }}
+      {{- /* The Worker checks votes against this published list. */}}
+      {{- $list := resources.FromString "vote/sessions.json" (jsonify $d) }}
+      <div id="vote" class="vote" data-api="{{ $api }}" data-round="{{ $d.round }}" data-open="{{ $d.open }}" data-list="{{ $list.RelPermalink }}">
+        {{- if not $d.open }}
+        <p class="vote-status">{{ $p.closed_text }}</p>
+        {{- end }}
+        <div class="luma-box vote-consent" id="vote-consent" hidden>
+          <h2>{{ $p.consent_heading }}</h2>
+          <p>{{ $p.consent_text | markdownify }}</p>
+          <p class="button-row">
+            <button type="button" class="button button-primary" data-vote-accept>{{ $p.accept_label }}</button>
+            <button type="button" class="button button-secondary" data-vote-decline>{{ $p.decline_label }}</button>
+          </p>
+        </div>
+        <p class="vote-status" id="vote-declined" hidden>{{ $p.declined_text }}</p>
+        <p class="vote-status" id="vote-error" role="alert" hidden>{{ $p.error_text }}</p>
+        <noscript><p class="vote-status">{{ $p.noscript_text }}</p></noscript>
+        <ul class="vote-list" id="vote-list">
+          {{- range $d.sessions }}
+          <li class="vote-item" data-id="{{ .id }}">
+            <h3>{{ .title }}</h3>
+            {{- with .abstract }}
+            <p class="vote-abstract">{{ . }}</p>
+            {{- end }}
+            <p class="vote-actions" hidden>
+              <button type="button" class="button button-secondary" data-vote>{{ $p.vote_label }}</button>
+              <span class="vote-count" aria-live="polite"></span>
+            </p>
+          </li>
+          {{- end }}
+        </ul>
+        <p class="note" id="vote-forget-row" hidden><button type="button" class="link-button" data-vote-forget>{{ $p.forget_label }}</button></p>
+        <script type="application/json" id="vote-strings">{{ dict "voted" $p.voted_label "one" $p.count_one "many" $p.count_many "declined" $p.declined_text | jsonify | safeJS }}</script>
+      </div>
+      {{- with resources.Get "js/vote.js" | minify | fingerprint }}
+      <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+      {{- end }}
+      {{- end }}
+    </div>
+  </div>
+</article>
+{{- end }}

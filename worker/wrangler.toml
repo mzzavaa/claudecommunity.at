@@ -1,0 +1,25 @@
+# Cloudflare Worker for community voting. Deploy steps: README.md, "Community voting".
+name = "claudecommunity-votes"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Served on https://claudecommunity-votes.<account>.workers.dev. The voter id
+# travels in the request body, not in a cookie for this host, so a separate
+# domain is fine. A custom domain (vote.claudecommunity.at) would need the
+# claudecommunity.at DNS zone on Cloudflare:
+#   routes = [{ pattern = "vote.claudecommunity.at", custom_domain = true }]
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGIN = "https://claudecommunity.at"
+SESSIONS_URL = "https://claudecommunity.at/vote/sessions.json"
+# VOTER_SALT is a secret: npx wrangler@4.154.0 secret put VOTER_SALT
+
+[[d1_databases]]
+binding = "DB"
+database_name = "claudecommunity-votes"
+# Paste the id that `wrangler d1 create claudecommunity-votes` prints.
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[observability]
+enabled = false

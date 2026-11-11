@@ -176,6 +176,7 @@ speakers:
   text: "Wir suchen Einzelpersonen, die bei einem Meetup in Wien einen Vortrag halten oder einen praktischen Workshop leiten."
   sessionize_text: "Vorträge reichen Sie über Sessionize ein: ein Vortrag mit 20 bis 25 Minuten, ein Lightning Talk mit 10 Minuten oder eine Live-Demo, auf Englisch oder Deutsch. Wer zum ersten Mal vorträgt, ist willkommen."
   talk_label: "Vortrag auf Sessionize einreichen"
+  vote_text: "Wählen Sie die nächsten Vorträge mit aus:"
   workshop_text: "Workshops planen wir einzeln. Schreiben Sie eine kurze E-Mail."
   workshop_label: "Workshop vorschlagen"
 

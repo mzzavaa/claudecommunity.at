@@ -65,6 +65,37 @@ All meetups are published on Luma, and registration happens there. Since 11.11.2
 
 That one line is the only change needed.
 
+## Community voting
+
+`/vote/` (EN) and `/de/abstimmen/` (DE) let visitors vote on talks submitted on Sessionize. Shown are only the title and abstract, and only of talks whose speakers ticked a consent box. Sessionize has no public voting and its API returns only accepted sessions, so the data comes from the organiser's Sessionize export.
+
+How it works:
+
+- `data/sessions.json` holds the round: id, open or closed, and per session only id, title and abstract. `make sessions FILE=export.xlsx ROUND=2027-01` writes it from the export (`scripts/sessionize-import.py`). It keeps only rows where the consent column is ticked and drops every other column, speaker names included. `CLOSED=1` closes the round.
+- Hugo publishes the same list at `/vote/sessions.json`. The Worker checks every vote against it.
+- Nothing contacts the Worker and no cookie is set until the visitor clicks "Accept and vote". Then the page stores `cc_voter`, a random id (180 days), and one vote per talk is accepted for that id. Talks are shown in a random order per visit.
+- The Worker (`worker/`, Cloudflare Workers + D1, no dependencies) stores round, session, a salted SHA-256 hash of the id and the time. No IP address.
+- Limit: anyone can vote again from a private window or after removing the cookie. Good enough to see what people want to hear, not for anything that must be exact. The page says that the organiser puts the programme together.
+- `params.vote_api` is the switch. Empty: the page says voting opens soon, the Datenschutz/Privacy voting section and the footer cookie note are hidden (`layouts/_shortcodes/voting.html`). Set: all of it appears, including a TODO line on the privacy pages that blocks the deploy until the Cloudflare DPA is accepted.
+
+Consent checkbox on Sessionize (Call for Speakers form, add a required or optional checkbox field):
+
+> EN: Show my session title and abstract, without my name, on claudecommunity.at for community voting.
+> DE: Titel und Kurzbeschreibung meines Beitrags, ohne meinen Namen, auf claudecommunity.at zur Abstimmung zeigen.
+
+The importer finds the column by the words "community voting" (`--consent-column` to change).
+
+Going live with voting (Linda's Cloudflare account):
+
+1. `cd worker && npx wrangler@4.154.0 login`
+2. `npx wrangler@4.154.0 d1 create claudecommunity-votes` and paste the printed id into `worker/wrangler.toml`
+3. `npx wrangler@4.154.0 d1 execute claudecommunity-votes --remote --file=schema.sql`
+4. `npx wrangler@4.154.0 secret put VOTER_SALT` (a long random string, e.g. `openssl rand -hex 32`)
+5. `npx wrangler@4.154.0 deploy`, then set `vote_api` in `hugo.toml` to the printed `https://claudecommunity-votes.<account>.workers.dev` URL
+6. Accept Cloudflare's DPA in the dashboard, remove the TODO line from both privacy pages, import the sessions, deploy the site
+
+After a round: `make sessions ... CLOSED=1`, and delete the round's votes within six months (`npx wrangler@4.154.0 d1 execute claudecommunity-votes --remote --command "DELETE FROM votes WHERE round = '2027-01'"`), as the privacy page says.
+
 ## Meetup preparation guide
 
 `/prep-guide/` (EN) and `/de/vorbereitung/` (DE), adapted from the prep guide on awscommunity.at: timeline, who handles what, what we need from the host, agenda, contact. Linked from the sponsors section and the footer. It does not say who pays for food and drinks: that is agreed with each host. The contact block at the bottom comes from `contact` in the front matter (rendered by `layouts/page.html`).

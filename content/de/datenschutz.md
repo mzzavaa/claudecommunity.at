@@ -1,7 +1,7 @@
 ---
 title: "Datenschutz"
 translationKey: "privacy"
-description: "Datenschutzerklärung von claudecommunity.at: keine Cookies, keine Analyse-Tools, Hosting über GitHub Pages."
+description: "Datenschutzerklärung von claudecommunity.at: keine Analyse- und Tracking-Werkzeuge, Hosting über GitHub Pages."
 updated: "Stand: 4. Oktober 2026"
 ---
 
@@ -19,7 +19,12 @@ Diese Erklärung gilt für claudecommunity.at. Sie gilt nicht für verlinkte ext
 
 ## Das Wichtigste
 
+{{% voting off %}}
 Diese Website setzt keine Cookies. Sie verwendet keine Analyse- und keine Tracking-Werkzeuge. Sie lädt keine Schriften, Skripte oder Bilder von fremden Servern. Die Schrift Lora liegt auf dieser Website selbst.
+{{% /voting %}}
+{{% voting on %}}
+Diese Website verwendet keine Analyse- und keine Tracking-Werkzeuge. Sie lädt keine Schriften, Skripte oder Bilder von fremden Servern. Die Schrift Lora liegt auf dieser Website selbst. Die einzige Ausnahme ist die Abstimmungsseite: Nur wenn Sie dort zustimmen, setzt sie ein Cookie und sendet Ihre Stimmen an den Zähldienst (siehe [Abstimmung über Vorträge](#abstimmung)).
+{{% /voting %}}
 
 ## Besuch der Website: Hosting über GitHub Pages
 
@@ -28,6 +33,22 @@ Die Website wird über GitHub Pages ausgeliefert, einen Dienst der GitHub, Inc. 
 Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an der sicheren Auslieferung der Website.
 
 GitHub verarbeitet diese Daten nach dem [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) (Englisch). Laut dieser Erklärung nimmt GitHub am EU-US Data Privacy Framework teil und stützt Übermittlungen außerdem auf die Standardvertragsklauseln der Europäischen Kommission. US-Recht kann Behörden Zugriffsrechte einräumen, für die es im EU-Recht keine Entsprechung gibt, und die Durchsetzung Ihrer Rechte kann dort schwieriger sein.
+
+{{% voting on %}}
+## Abstimmung über Vorträge {#abstimmung}
+
+Auf der Abstimmungsseite können Sie über Vorträge abstimmen, die auf Sessionize eingereicht wurden. Die Seite zeigt nur Titel und Kurzbeschreibung, und nur von Vorträgen, deren Vortragende auf Sessionize zugestimmt haben. Namen von Vortragenden werden nicht gezeigt.
+
+Bevor Sie abstimmen, fragt die Seite nach Ihrer Einwilligung. Erst wenn Sie zustimmen, setzt sie ein Cookie namens `cc_voter` mit einer zufälligen Kennung. Es dient nur einem Zweck: Jeder Vortrag bekommt von Ihrem Browser eine Stimme. Es läuft nach 180 Tagen ab, und Sie können es auf der Abstimmungsseite jederzeit löschen. Ohne Einwilligung können Sie die Vorträge lesen, aber nicht abstimmen. Die übrige Website funktioniert in beiden Fällen gleich.
+
+Die Stimmen zählt ein Dienst auf Cloudflare Workers und Cloudflare D1, Diensten der Cloudflare, Inc. in den USA. Je Stimme speichert er den Vortrag, einen gesalzenen Hashwert Ihrer zufälligen Kennung und den Zeitpunkt. Ihre IP-Adresse speichert er nicht. Um die Anfrage zuzustellen, verarbeitet Cloudflare Ihre IP-Adresse nach seiner [Datenschutzerklärung](https://www.cloudflare.com/privacypolicy/) (Englisch).
+
+Rechtsgrundlage: Ihre Einwilligung, Art. 6 Abs. 1 lit. a DSGVO und § 165 Abs. 3 TKG 2021. Sie können sie jederzeit widerrufen, indem Sie das Cookie löschen. Bereits gezählte Stimmen bleiben in der Zählung, lassen sich Ihrem Browser aber nicht mehr zuordnen.
+
+Speicherdauer: Die Stimmen werden gelöscht, wenn die Abstimmungsrunde vorbei ist, spätestens sechs Monate nach ihrem Beginn.
+
+**TODO (Linda):** Im Cloudflare-Dashboard den Auftragsverarbeitungsvertrag (Data Processing Addendum) annehmen und die darin genannte Übermittlungsgrundlage prüfen, bevor die Abstimmung startet.
+{{% /voting %}}
 
 ## Kontaktaufnahme per E-Mail
 

@@ -1,0 +1,6 @@
+{{- /* Shows its content only while community voting is on ("on") or off ("off"),
+     i.e. while params.vote_api in hugo.toml is set or empty. Use with the
+     markdown notation so headings keep their ids:
+       {{% voting on %}} ... {{% /voting %}} */ -}}
+{{- $on := ne (site.Params.vote_api | default "") "" -}}
+{{- if eq $on (eq (.Get 0) "on") }}{{ .Inner }}{{ end -}}

@@ -22,6 +22,6 @@
         {{- end }}
       </ul>
     </nav>
-    <p class="footer-small">{{ i18n "footer_fonts" }} <a href="{{ "fonts/OFL.txt" | relURL }}">SIL Open Font License 1.1</a>. {{ i18n "footer_no_tracking" }}</p>
+    <p class="footer-small">{{ i18n "footer_fonts" }} <a href="{{ "fonts/OFL.txt" | relURL }}">SIL Open Font License 1.1</a>. {{ i18n (cond (ne (site.Params.vote_api | default "") "") "footer_no_tracking_vote" "footer_no_tracking") }}</p>
   </div>
 </footer>

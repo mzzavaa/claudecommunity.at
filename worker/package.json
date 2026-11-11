@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Voting API for claudecommunity.at. No dependencies; tests run on node --test."
+}

@@ -59,6 +59,13 @@ assets: ## Regenerate the Vienna brand plates and their web versions (needs the 
 neutral-assets: ## Regenerate the neutral og image and touch icon used when params.brand_plates = false (needs uv)
 	@uv run --quiet --with pillow $(PYTHON) scripts/neutral-assets.py
 
+sessions: ## Import a Sessionize export for voting: make sessions FILE=export.xlsx ROUND=2027-01 [CLOSED=1]
+	@test -n "$(FILE)" -a -n "$(ROUND)" || { echo "usage: make sessions FILE=export.xlsx ROUND=2027-01 [CLOSED=1]"; exit 1; }
+	uv run --with openpyxl python3 scripts/sessionize-import.py "$(FILE)" --round "$(ROUND)" $(if $(CLOSED),--closed,)
+
+worker-test: ## Run the voting Worker tests (Node built-in test runner, no dependencies)
+	node --test worker/test/index.test.mjs
+
 audit: ## Security-audit every GitHub Actions workflow with zizmor
 	@tok=$$(gh auth token 2>/dev/null); \
 	if [ -n "$$tok" ]; then GH_TOKEN="$$tok" zizmor .github/workflows/; \
@@ -71,7 +78,7 @@ secrets: ## Scan for leaked secrets with gitleaks (git history + working tree)
 	@echo ">> scanning working tree (uncommitted + untracked)..."; gitleaks detect --source . --no-git --redact --no-banner
 	@echo ">> no leaks found"
 
-preflight: check audit secrets ## Full pre-push gate: clean build + linkcheck + zizmor + gitleaks
+preflight: check worker-test audit secrets ## Full pre-push gate: clean build + linkcheck + zizmor + gitleaks
 	@echo ">> preflight passed: build clean, links resolve, workflows audited, no secrets"
 
 version: ## Show the toolchain versions this repo expects
