@@ -1,0 +1,6 @@
+{{- /* true for http(s) links to another site. Those open in a new tab
+     (target="_blank"; browsers apply noopener to it). Links on this site,
+     #anchors and mailto: stay in the same tab. */ -}}
+{{- $u := string . -}}
+{{- $abs := or (hasPrefix $u "https://") (hasPrefix $u "http://") -}}
+{{- return (and $abs (not (hasPrefix $u site.BaseURL))) -}}

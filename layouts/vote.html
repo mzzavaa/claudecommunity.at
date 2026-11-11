@@ -18,7 +18,7 @@
       {{- if not (and $api $d.round (gt (len $d.sessions) 0)) }}
       <div class="luma-box luma-box-soon">
         <p>{{ $p.soon_text }}</p>
-        <p class="button-row"><a class="button button-primary" href="{{ site.Params.sessionize_url }}">{{ $p.sessionize_label }}</a></p>
+        <p class="button-row"><a class="button button-primary" href="{{ site.Params.sessionize_url }}"{{ if partial "is-external.html" site.Params.sessionize_url }} target="_blank"{{ end }}>{{ $p.sessionize_label }}</a></p>
       </div>
       {{- else }}
       {{- /* The Worker checks votes against this published list. */}}

@@ -18,13 +18,13 @@
       <p class="hero-lead">{{ .lead }}</p>
       <p class="button-row">
         {{- range .buttons }}
-        <a class="button {{ .style | default "button-primary" }}" href="{{ .href }}">{{ .label }}</a>
+        <a class="button {{ .style | default "button-primary" }}" href="{{ .href }}"{{ if partial "is-external.html" .href }} target="_blank"{{ end }}>{{ .label }}</a>
         {{- end }}
       </p>
     </div>
     {{- if $plates }}
     <div class="hero-plate">
-      {{- partial "plate.html" (dict "slug" "vienna-city" "alt" .image_alt "sizes" "(max-width: 780px) 80vw, 460px" "eager" true) }}
+      {{- partial "plate.html" (dict "slug" "vienna-city" "alt" .image_alt "sizes" "(max-width: 780px) 80vw, (min-width: 1920px) 620px, (min-width: 1440px) 540px, 460px" "eager" true) }}
     </div>
     {{- end }}
   </div>
@@ -55,13 +55,13 @@
       <h3>{{ .online_heading }}</h3>
       <ul class="link-list">
         {{- range .online }}
-        <li><a href="{{ .url }}">{{ .label }}</a></li>
+        <li><a href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a></li>
         {{- end }}
       </ul>
       <h3>{{ .sources_heading }}</h3>
       <ul class="link-list link-list-small">
         {{- range .sources }}
-        <li><a href="{{ .url }}">{{ .label }}</a></li>
+        <li><a href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a></li>
         {{- end }}
       </ul>
     </aside>
@@ -87,7 +87,7 @@
           <h3>{{ .name }}</h3>
           <p>{{ .text | markdownify }}</p>
           <p class="format-sources">{{ i18n "sources" }}:
-            {{- range $i, $s := .sources }}{{ if $i }},{{ end }} <a href="{{ $s.url }}">{{ $s.label }}</a>{{ end }}
+            {{- range $i, $s := .sources }}{{ if $i }},{{ end }} <a href="{{ $s.url }}"{{ if partial "is-external.html" $s.url }} target="_blank"{{ end }}>{{ $s.label }}</a>{{ end }}
           </p>
         </div>
       </li>
@@ -113,7 +113,7 @@
       <h3>{{ .live_title }}</h3>
       <p>{{ .live_text }}</p>
       <p class="button-row">
-        <a class="button button-primary" href="{{ $luma }}">{{ .register_label }}</a>
+        <a class="button button-primary" href="{{ $luma }}"{{ if partial "is-external.html" $luma }} target="_blank"{{ end }}>{{ .register_label }}</a>
       </p>
       {{- else }}
       <h3>{{ .soon_title }}</h3>
@@ -125,7 +125,7 @@
     </div>
     {{- /* Skip the pointer to the global calendar when the button already goes there. */}}
     {{- if ne $luma site.Params.luma_global_url }}
-    <p class="note">{{ .global_text }} <a href="{{ site.Params.luma_global_url }}">{{ .global_label }}</a></p>
+    <p class="note">{{ .global_text }} <a href="{{ site.Params.luma_global_url }}"{{ if partial "is-external.html" site.Params.luma_global_url }} target="_blank"{{ end }}>{{ .global_label }}</a></p>
     {{- end }}
   </div>
 </section>
@@ -155,7 +155,7 @@
       <p>{{ .claude_text | markdownify }}</p>
       <p class="button-row">
         {{- range .links }}
-        <a class="button button-secondary" href="{{ .url }}">{{ .label }}</a>
+        <a class="button button-secondary" href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a>
         {{- end }}
       </p>
     </div>
@@ -181,7 +181,7 @@
     </div>
     <p class="button-row">
       <a class="button button-accent" href="{{ partial "mailto.html" $mail.sponsor }}">{{ .cta_label }}</a>
-      <a class="button button-outline-light" href="{{ site.Params.booking_15min }}">{{ .call_label }}</a>
+      <a class="button button-outline-light" href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .call_label }}</a>
     </p>
     {{- with site.GetPage (i18n "prep_guide_path") }}
     <p class="note">{{ $.Params.sponsors.guide_text }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
@@ -199,7 +199,7 @@
     <p>{{ .text }}</p>
     <p>{{ .sessionize_text }}</p>
     <p class="button-row">
-      <a class="button button-primary" href="{{ site.Params.sessionize_url }}">{{ .talk_label }}</a>
+      <a class="button button-primary" href="{{ site.Params.sessionize_url }}"{{ if partial "is-external.html" site.Params.sessionize_url }} target="_blank"{{ end }}>{{ .talk_label }}</a>
     </p>
     {{- if site.Params.vote_api }}
     {{- with site.GetPage (i18n "vote_path") }}
@@ -223,10 +223,10 @@
     <p class="contact-email"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
     <ul class="contact-list">
       <li><a href="{{ partial "mailto.html" $mail.sponsor }}">{{ .sponsor_label }}</a></li>
-      <li><a href="{{ site.Params.sessionize_url }}">{{ .talk_label }}</a></li>
+      <li><a href="{{ site.Params.sessionize_url }}"{{ if partial "is-external.html" site.Params.sessionize_url }} target="_blank"{{ end }}>{{ .talk_label }}</a></li>
       <li><a href="{{ partial "mailto.html" $mail.workshop }}">{{ .workshop_label }}</a></li>
-      <li><a href="{{ site.Params.booking_15min }}">{{ .booking_label }}</a></li>
-      <li><a href="{{ site.Params.linkedin }}">LinkedIn</a></li>
+      <li><a href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .booking_label }}</a></li>
+      <li><a href="{{ site.Params.linkedin }}"{{ if partial "is-external.html" site.Params.linkedin }} target="_blank"{{ end }}>LinkedIn</a></li>
     </ul>
   </div>
 </section>

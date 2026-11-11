@@ -1,5 +1,14 @@
 # claudecommunity.at
 
+## v1.6  Vienna-Chapter-Launch  ·  11.11.2026
+- Dark mode, following the operating system. Theme tokens in the CSS; the
+  hero keeps terracotta and ink. No toggle, nothing stored in the browser.
+- Wider layout on large screens: 1320px column and 17px base from 1440px,
+  1520px and 18px from 1920px. Hero plate grows with it.
+- Links to other sites open in a new tab, announced to screen readers.
+- All 72 external links checked: publicly reachable without a login. The
+  Build Day article moved to claude.com/resources/articles/, link updated.
+
 ## v1.5  Vienna-Chapter-Launch  ·  11.11.2026
 - Community voting on Sessionize talks (EN `/vote/`, DE `/de/abstimmen/`),
   off until `params.vote_api` is set. Title and abstract only, only with the

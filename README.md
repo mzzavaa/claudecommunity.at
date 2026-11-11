@@ -126,6 +126,12 @@ The Anthropic Serif and Sans font files in the skill are licensed for the genera
 
 Colours: terracotta `#D97757` and ink `#141413` from the plates, the plate off-white `#FAF9F5`, white and neutral greys.
 
+Dark mode follows the operating system (`prefers-color-scheme`). There is no toggle, because remembering a choice would mean storing something in the browser, which the privacy page rules out. Colours are theme tokens at the top of `assets/css/main.css` (`--bg`, `--fg`, `--surface`, `--line`, `--muted`, `--deep` and the button tokens); the hero stays terracotta with ink in both modes because the plates are drawn on terracotta.
+
+Wide screens: from 1440px the column is 1320px and the base size 17px, from 1920px 1520px and 18px.
+
+Links to other sites open in a new tab (`layouts/_partials/is-external.html`, used by the templates and by the markdown link hook `layouts/_markup/render-link.html`). Screen readers hear "(opens in a new tab)" / "(öffnet in einem neuen Tab)" from a CSS rule. Links on this site and mailto: links stay in the same tab.
+
 ## Organiser photo
 
 Linda's official portrait, the one she uses everywhere. The 3107 px original is not in the repo. The web versions in `static/images/organiser/` are 300, 600 and 900 px (1x to 3x at the 300 CSS px it shows at), WebP with a JPEG fallback. They are converted from Display P3 to sRGB, and all metadata is stripped. To replace the photo, from a square original:
@@ -162,7 +168,7 @@ Every factual sentence on the site has a public source. Research date: 4 October
 | Workshop | https://luma.com/claude-uhyq (Nuremberg), https://luma.com/claude-jgiu (Mexico City) |
 | Conversation | https://luma.com/claude-326i (Oslo), https://luma.com/claude-ycsc (Zurich), https://luma.com/claude-ic8e (Munich) |
 | Impact Lab | https://luma.com/claude-ggvx (Melbourne), https://luma.com/claude-98gz (Nuremberg) |
-| Build Day | https://luma.com/claude-fplq (Detroit), https://claude.com/blog/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon |
+| Build Day | https://luma.com/claude-fplq (Detroit), https://claude.com/resources/articles/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon |
 | Linda: Independent AI & Cloud Consultant and AWS Community Hero based in Vienna | https://www.lindamohamed.com/ |
 | Linda is a Claude Community Ambassador | Linda's own statement, 11.11.2026. No public page names her yet (web search, 11.11.2026), so the site links to the program page https://claude.com/community/ambassadors. Its FAQ: "Can I talk about being an Ambassador publicly? Yes!" |
 | 13+ years of experience | Linda's own statement, 11.11.2026 (lindamohamed.com/about still says 12+) |

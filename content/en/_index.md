@@ -121,7 +121,7 @@ formats:
         - label: "Detroit"
           url: "https://luma.com/claude-fplq"
         - label: "Anthropic blog"
-          url: "https://claude.com/blog/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon"
+          url: "https://claude.com/resources/articles/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon"
 
 meetups:
   heading: "Meetups and registration"

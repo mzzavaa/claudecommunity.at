@@ -15,10 +15,10 @@
         {{- with site.GetPage (i18n "privacy_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
-        <li><a href="{{ site.Params.organiser_site }}">lindamohamed.com</a></li>
+        <li><a href="{{ site.Params.organiser_site }}"{{ if partial "is-external.html" site.Params.organiser_site }} target="_blank"{{ end }}>lindamohamed.com</a></li>
         {{- /* Shown once params.organiser_site_at_live is true (hugo.toml). */}}
         {{- if site.Params.organiser_site_at_live }}
-        <li><a href="{{ site.Params.organiser_site_at }}">lindamohamed.at</a></li>
+        <li><a href="{{ site.Params.organiser_site_at }}"{{ if partial "is-external.html" site.Params.organiser_site_at }} target="_blank"{{ end }}>lindamohamed.at</a></li>
         {{- end }}
       </ul>
     </nav>
