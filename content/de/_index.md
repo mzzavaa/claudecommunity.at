@@ -16,12 +16,6 @@ mail:
       Unternehmen:
       Wofür Sie Claude einsetzen:
       Was Sie sponsern möchten (Vortrag zum Anwendungsfall, Location, Essen und Getränke):
-  talk:
-    subject: "Vortrag: Claude Community Wien"
-    body: |
-      Titel:
-      Kurze Beschreibung:
-      Über Sie:
   workshop:
     subject: "Workshop: Claude Community Wien"
     body: |
@@ -32,7 +26,7 @@ mail:
 
 hero:
   chapter: "Erster Standort: Wien"
-  lead: "Eine Community für Menschen, die mit Claude bauen oder es lernen möchten. Organisiert in Wien von Linda Mohamed."
+  lead: "Eine Community für Menschen, die mit Claude bauen oder es lernen möchten. Organisiert in Wien von Linda Mohamed, Claude Community Ambassador."
   image_alt: "Claude-Community-Grafik für Wien: ein handgezeichneter Globus unter dem gebogenen Schriftzug Claude Community, darunter Vienna."
   buttons:
     - label: "Meetups und Anmeldung"
@@ -56,7 +50,7 @@ about:
   austria_heading: "Claude Community Austria"
   austria_paragraphs:
     - "Am 4. Oktober 2026 listete der weltweite Kalender kein Event in Österreich. Die nächstgelegenen Städte mit Claude Community Events sind Budapest, München und Nürnberg."
-    - "Claude Community Austria startet in Wien. Sie ist community-geführt und wird von Linda Mohamed organisiert."
+    - "Claude Community Austria startet in Wien. Sie ist community-geführt und wird von Linda Mohamed organisiert, einer [Claude Community Ambassador](https://claude.com/community/ambassadors)."
   side_label: "Links und Quellen"
   online_heading: "Online dabei sein"
   online:
@@ -144,10 +138,11 @@ meetups:
 organiser:
   heading: "Organisatorin"
   name: "Linda Mohamed"
-  role: "Selbständige AI & Cloud Consultant und AWS Community Hero in Wien."
+  role: "Claude Community Ambassador, selbständige AI & Cloud Consultant und AWS Community Hero in Wien."
   photo_alt: "Porträt von Linda Mohamed"
-  intro: "Linda hat mehr als 12 Jahre Erfahrung in Softwareentwicklung, Product Ownership, Automatisierung, Cloud-Plattformen und Enterprise Consulting."
+  intro: "Linda hat mehr als 13 Jahre Erfahrung in Softwareentwicklung, Product Ownership, Automatisierung, Cloud-Plattformen und Enterprise Consulting."
   facts:
+    - "[Claude Community Ambassador](https://claude.com/community/ambassadors) für Wien"
     - "AWS Community Hero seit 2023"
     - "Leiterin der AWS User Group Vienna seit 2020, auf mehr als 2.000 Mitglieder ausgebaut"
     - "Hat die AWS Women's User Group Vienna gegründet und leitet sie"
@@ -178,14 +173,16 @@ speakers:
   heading: "Vortragende und Workshop-Leitung gesucht"
   lead: "Sie bauen mit Claude? Teilen Sie, was Sie dabei gelernt haben."
   text: "Wir suchen Einzelpersonen, die bei einem Meetup in Wien einen Vortrag halten oder einen praktischen Workshop leiten."
-  talk_label: "Vortrag vorschlagen"
+  sessionize_text: "Vorträge reichen Sie über Sessionize ein: ein Vortrag mit 20 bis 25 Minuten, ein Lightning Talk mit 10 Minuten oder eine Live-Demo, auf Englisch oder Deutsch. Wer zum ersten Mal vorträgt, ist willkommen."
+  talk_label: "Vortrag auf Sessionize einreichen"
+  workshop_text: "Workshops planen wir einzeln. Schreiben Sie eine kurze E-Mail."
   workshop_label: "Workshop vorschlagen"
 
 contact:
   heading: "Kontakt"
   text: "Schreiben Sie eine E-Mail oder buchen Sie einen 15-minütigen Termin mit Linda."
   sponsor_label: "E-Mail zum Sponsoring"
-  talk_label: "Vortrag per E-Mail vorschlagen"
+  talk_label: "Vortrag auf Sessionize einreichen"
   workshop_label: "Workshop per E-Mail vorschlagen"
   booking_label: "Kurze Frage (15 Min.)"
 ---

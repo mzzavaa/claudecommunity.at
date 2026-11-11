@@ -1,5 +1,19 @@
 # claudecommunity.at
 
+## v1.2  Vienna-Chapter-Launch  ·  11.11.2026
+- Organiser photo replaced with Linda's official portrait, shown as a circle.
+  Served at 300, 600 and 900 px as WebP with a JPEG fallback, converted to
+  sRGB, metadata stripped. The old 474 px `linda.jpg` is removed.
+- Linda named as Claude Community Ambassador (EN and DE): hero, Claude
+  Community Austria paragraph, role line and first fact, linked to the
+  Ambassador program page. Brand plates decision recorded as settled.
+- Experience corrected to more than 13 years.
+- Talks now go through Sessionize (`params.sessionize_url`), with the formats
+  and languages from the call for speakers. Workshops stay on email. The
+  unused talk email template is removed.
+- Hugo 0.165.0 to 0.169.0 (CI, deploy, Makefile, docs). zizmor-action
+  v0.6.4 to v0.8.1 (SHA-pinned), zizmor 1.30.1 to 1.32.0.
+
 ## v1.1  Vienna-Chapter-Launch  ·  05.10.2026
 - Organiser facts corrected (EN and DE): founding member, no longer
   chairwoman, of Förderverein AWS Community DACH; founded and leads the AWS

@@ -16,12 +16,6 @@ mail:
       Company:
       How you use Claude:
       What you would like to sponsor (use case talk, venue, food and drinks):
-  talk:
-    subject: "Talk: Claude Community Vienna"
-    body: |
-      Title:
-      Short abstract:
-      About you:
   workshop:
     subject: "Workshop: Claude Community Vienna"
     body: |
@@ -32,7 +26,7 @@ mail:
 
 hero:
   chapter: "First chapter: Vienna"
-  lead: "A community for people who build with Claude or want to learn how. Organised in Vienna by Linda Mohamed."
+  lead: "A community for people who build with Claude or want to learn how. Organised in Vienna by Linda Mohamed, Claude Community Ambassador."
   image_alt: "Claude Community plate for Vienna: a hand-drawn globe under the arched words Claude Community, with Vienna below."
   buttons:
     - label: "Meetups and registration"
@@ -56,7 +50,7 @@ about:
   austria_heading: "Claude Community Austria"
   austria_paragraphs:
     - "On 4 October 2026, the global calendar listed no event in Austria. The nearest cities with Claude Community Events are Budapest, Munich and Nuremberg."
-    - "Claude Community Austria starts in Vienna. It is community-run and organised by Linda Mohamed."
+    - "Claude Community Austria starts in Vienna. It is community-run and organised by Linda Mohamed, a [Claude Community Ambassador](https://claude.com/community/ambassadors)."
   side_label: "Links and sources"
   online_heading: "Join online"
   online:
@@ -144,10 +138,11 @@ meetups:
 organiser:
   heading: "Organiser"
   name: "Linda Mohamed"
-  role: "Independent AI & Cloud Consultant and AWS Community Hero, based in Vienna."
+  role: "Claude Community Ambassador, Independent AI & Cloud Consultant and AWS Community Hero, based in Vienna."
   photo_alt: "Portrait of Linda Mohamed"
-  intro: "Linda has more than 12 years of experience across software development, product ownership, automation, cloud platforms and enterprise consulting."
+  intro: "Linda has more than 13 years of experience across software development, product ownership, automation, cloud platforms and enterprise consulting."
   facts:
+    - "[Claude Community Ambassador](https://claude.com/community/ambassadors) for Vienna"
     - "AWS Community Hero since 2023"
     - "Leader of the AWS User Group Vienna since 2020, grew it to more than 2,000 members"
     - "Founded and leads the AWS Women's User Group Vienna"
@@ -178,14 +173,16 @@ speakers:
   heading: "Speakers and workshop hosts wanted"
   lead: "Do you build with Claude? Share what you learned."
   text: "We are looking for individual contributors who give a talk or run a hands-on workshop at a meetup in Vienna."
-  talk_label: "Propose a talk"
+  sessionize_text: "Talks go through Sessionize: a 20 to 25 minute talk, a 10 minute lightning talk or a live demo, in English or German. First-time speakers are welcome."
+  talk_label: "Submit a talk on Sessionize"
+  workshop_text: "Workshops are planned one by one. Send a short email."
   workshop_label: "Propose a workshop"
 
 contact:
   heading: "Contact"
   text: "Write an email or book a 15-minute call with Linda."
   sponsor_label: "Email about sponsoring"
-  talk_label: "Email a talk proposal"
+  talk_label: "Submit a talk on Sessionize"
   workshop_label: "Email a workshop proposal"
   booking_label: "Quick question (15 min)"
 ---

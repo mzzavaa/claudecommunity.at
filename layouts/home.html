@@ -132,7 +132,13 @@
 {{- with $p.organiser }}
 <section id="organiser" class="section section-tint" aria-labelledby="organiser-title">
   <div class="container organiser">
-    <img class="organiser-photo" src="{{ "images/organiser/linda.jpg" | relURL }}" width="474" height="474" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
+    {{- /* Shown at 300 CSS px (200 on phones): 300/600/900 cover 1x to 3x. */}}
+    {{- $photo := "images/organiser/linda-mohamed-%d.%s" }}
+    {{- $sizes := "(max-width: 780px) 200px, 300px" }}
+    <picture>
+      <source type="image/webp" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "webp" | relURL }} {{ $w }}w{{ end }}">
+      <img class="organiser-photo" src="{{ printf $photo 600 "jpg" | relURL }}" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "jpg" | relURL }} {{ $w }}w{{ end }}" width="600" height="600" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
+    </picture>
     <div class="prose">
       <h2 id="organiser-title">{{ .heading }}</h2>
       <p class="organiser-name">{{ .name }}</p>
@@ -185,9 +191,13 @@
     <h2 id="speakers-title">{{ .heading }}</h2>
     <p class="lead">{{ .lead }}</p>
     <p>{{ .text }}</p>
+    <p>{{ .sessionize_text }}</p>
     <p class="button-row">
-      <a class="button button-primary" href="{{ partial "mailto.html" $mail.talk }}">{{ .talk_label }}</a>
-      <a class="button button-primary" href="{{ partial "mailto.html" $mail.workshop }}">{{ .workshop_label }}</a>
+      <a class="button button-primary" href="{{ site.Params.sessionize_url }}">{{ .talk_label }}</a>
+    </p>
+    <p>{{ .workshop_text }}</p>
+    <p class="button-row">
+      <a class="button button-secondary" href="{{ partial "mailto.html" $mail.workshop }}">{{ .workshop_label }}</a>
     </p>
   </div>
 </section>
@@ -202,7 +212,7 @@
     <p class="contact-email"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
     <ul class="contact-list">
       <li><a href="{{ partial "mailto.html" $mail.sponsor }}">{{ .sponsor_label }}</a></li>
-      <li><a href="{{ partial "mailto.html" $mail.talk }}">{{ .talk_label }}</a></li>
+      <li><a href="{{ site.Params.sessionize_url }}">{{ .talk_label }}</a></li>
       <li><a href="{{ partial "mailto.html" $mail.workshop }}">{{ .workshop_label }}</a></li>
       <li><a href="{{ site.Params.booking_15min }}">{{ .booking_label }}</a></li>
       <li><a href="{{ site.Params.linkedin }}">LinkedIn</a></li>

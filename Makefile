@@ -3,7 +3,7 @@
 # Claude Community Austria, Vienna chapter. Hugo site, custom layouts,
 # no theme, no Hugo modules, no npm.
 #
-# Requires Hugo Extended 0.165.0 (must match HUGO_VERSION in
+# Requires Hugo Extended 0.169.0 (must match HUGO_VERSION in
 # .github/workflows/deploy.yml and ci.yml) and Python 3.
 # Install / update:  brew install hugo
 #

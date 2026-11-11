@@ -376,7 +376,7 @@ main:focus { outline: none; }
 }
 .organiser-photo {
   width: 100%;
-  border-radius: var(--radius);
+  border-radius: 50%;
   border: 6px solid var(--terracotta);
 }
 .organiser-name {

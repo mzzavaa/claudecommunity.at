@@ -1,5 +1,5 @@
 # claudecommunity.at: Claude Community Austria, Vienna chapter.
-# Hugo Extended 0.165.0. Layouts live in layouts/, no theme, no modules.
+# Hugo Extended 0.169.0. Layouts live in layouts/, no theme, no modules.
 
 baseURL = "https://claudecommunity.at/"
 title = "Claude Community Austria"
@@ -26,6 +26,9 @@ disableKinds = ["taxonomy", "term", "rss"]
   # implying affiliation without approval, so this stays true only once Linda
   # confirms she may use the kit (README.md, "Still a placeholder").
   brand_plates = true
+
+  # Call for speakers (talks, lightning talks, live demos). Workshops go by email.
+  sessionize_url = "https://sessionize.com/claude-community-vienna/"
 
   email = "hello@lindamohamed.com"
   booking_15min = "https://bookings.cloud.microsoft/book/Letstalk@lindamohamed.com/s/POplTzMhzk6R8is_QQprWA2/"

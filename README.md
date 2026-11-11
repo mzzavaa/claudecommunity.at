@@ -4,7 +4,7 @@ Website of **Claude Community Austria**, starting with the Vienna chapter. It is
 
 The site introduces the Claude Community and its event formats and shows where meetups are published (Luma). It introduces the organiser and asks for sponsors, speakers and workshop hosts.
 
-Hugo Extended 0.165.0, custom layouts in this repo, no theme, no Hugo modules, no npm. The only JavaScript is a small mobile menu toggle.
+Hugo Extended 0.169.0, custom layouts in this repo, no theme, no Hugo modules, no npm. The only JavaScript is a small mobile menu toggle.
 
 ## Make targets
 
@@ -39,7 +39,7 @@ assets/css/main.css        all styles (layout breakpoint 780px, menu button from
 assets/js/nav.js           mobile menu toggle
 static/images/brand/       Vienna plates for the web (generated, see below)
 static/images/neutral/     neutral og image and touch icon (scripts/neutral-assets.py)
-static/images/organiser/   linda.jpg
+static/images/organiser/   organiser photo, linda-mohamed-{300,600,900}.{webp,jpg}
 static/fonts/              Lora variable font (WOFF2) and its OFL licence
 static/CNAME               claudecommunity.at
 assets-src/vienna/         the six 1080x1080 PNGs straight from the generator
@@ -74,7 +74,7 @@ That one line is the only change needed.
 - `true`: the hero, the five format cards, the Open Graph image and the Apple touch icon use the official "CLAUDE COMMUNITY" Vienna plates.
 - `false`: the hero and the format cards are text only, and the Open Graph image and touch icon come from `static/images/neutral/` (plain Lora lettering on terracotta, no plate, no arched mark).
 
-Use `true` only once Linda confirms she may use the brand kit (see "Wording on the relationship to Anthropic" below and "Still a placeholder").
+Linda confirmed on 11.11.2026 that she is a Claude Community Ambassador, so the plates stay on (see "Wording on the relationship to Anthropic" below).
 
 ## Brand assets
 
@@ -89,6 +89,20 @@ inside the skill folder, then writes lossless WebP versions at 540 and 1080 px w
 The Anthropic Serif and Sans font files in the skill are licensed for the generator only. They are not part of this website. Headings use Lora (the skill's bundled OFL fallback, converted to WOFF2 without other changes), body text uses the system sans-serif stack.
 
 Colours: terracotta `#D97757` and ink `#141413` from the plates, the plate off-white `#FAF9F5`, white and neutral greys.
+
+## Organiser photo
+
+Linda's official portrait, the one she uses everywhere. The 3107 px original is not in the repo. The web versions in `static/images/organiser/` are 300, 600 and 900 px (1x to 3x at the 300 CSS px it shows at), WebP with a JPEG fallback. They are converted from Display P3 to sRGB, and all metadata is stripped. To replace the photo, from a square original:
+
+```
+sips -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" original.png --out srgb.png
+for w in 300 600 900; do
+  sips -Z $w srgb.png --out $w.png
+  sips -s format jpeg -s formatOptions 82 $w.png --out static/images/organiser/linda-mohamed-$w.jpg
+  cwebp -q 80 -metadata none $w.png -o static/images/organiser/linda-mohamed-$w.webp
+done
+exiftool -overwrite_original -all= static/images/organiser/linda-mohamed-*.jpg
+```
 
 ## Privacy
 
@@ -114,14 +128,17 @@ Every factual sentence on the site has a public source. Research date: 4 October
 | Impact Lab | https://luma.com/claude-ggvx (Melbourne), https://luma.com/claude-98gz (Nuremberg) |
 | Build Day | https://luma.com/claude-fplq (Detroit), https://claude.com/blog/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon |
 | Linda: Independent AI & Cloud Consultant and AWS Community Hero based in Vienna | https://www.lindamohamed.com/ |
+| Linda is a Claude Community Ambassador | Linda's own statement, 11.11.2026. No public page names her yet (web search, 11.11.2026), so the site links to the program page https://claude.com/community/ambassadors. Its FAQ: "Can I talk about being an Ambassador publicly? Yes!" |
+| 13+ years of experience | Linda's own statement, 11.11.2026 (lindamohamed.com/about still says 12+) |
+| Call for speakers on Sessionize: 20 to 25 minute talk, 10 minute lightning talk or live demo, English or German, first-time speakers welcome | https://sessionize.com/claude-community-vienna/ (checked 11.11.2026). No workshop format there, so workshops stay on email |
 | AWS Community Hero since 2023 | AWS Heroes directory (entry `community-heroes#linda-mohamed`) |
-| 12+ years, AWS User Group Vienna since 2020 and 2,000+ members, AWS Women's User Group Vienna, speaking list, FH Burgenland from autumn 2026 | https://www.lindamohamed.com/about |
+| AWS User Group Vienna since 2020 and 2,000+ members, AWS Women's User Group Vienna, speaking list, FH Burgenland from autumn 2026 | https://www.lindamohamed.com/about |
 | Chairwoman of Förderverein AWS Community DACH e.V.; co-organiser of the Austrian AWS user groups | aws-community-austria-website, `src/data/groups.ts` |
 | Claude overview and Claude Code workflow post | https://www.lindamohamed.com/claude-overview , https://www.lindamohamed.com/blog/claude-limits-workaround-notion-workflow |
 | Impressum details | https://www.lindamohamed.com/imprint |
 | GitHub Pages logs IP addresses; GitHub and the Data Privacy Framework | https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection , https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement |
 
-Wording on the relationship to Anthropic: the site says "community-run" and "This is not a website of Anthropic". It does not say "official" or "supported by Anthropic". Anthropic's trademark guidelines forbid implying sponsorship or affiliation unless Anthropic expressly authorises it (https://www.anthropic.com/legal/trademark-guidelines). Once Linda is a confirmed Claude Community Ambassador, the support line other cities use ("supported by Anthropic") can be added.
+Wording on the relationship to Anthropic: the site says "community-run" and "This is not a website of Anthropic". It does not say "official" or "supported by Anthropic". Anthropic's trademark guidelines forbid implying sponsorship or affiliation unless Anthropic expressly authorises it (https://www.anthropic.com/legal/trademark-guidelines). Linda confirmed on 11.11.2026 that she is a Claude Community Ambassador, and the site now says so. It still does not say "supported by Anthropic" or "official": check the Ambassador Agreement for the approved wording before adding either.
 
 ## Going live
 
@@ -151,7 +168,5 @@ Wording on the relationship to Anthropic: the site says "community-run" and "Thi
 
 - `params.luma_url` is empty: "Luma calendar coming soon" shows until a Luma URL exists.
 - Impressum and Imprint carry two visible **TODO** lines: chamber membership and VAT number (§ 5 ECG), and the basic orientation under § 25 (4) MedienG. Fill in or remove before going live. The deploy refuses to publish while they are there.
-- **Brand plates: open decision.** The site uses the official "CLAUDE COMMUNITY" Vienna plates (`brand_plates = true`). Nothing public shows that Linda is an approved Claude Community Ambassador, and Anthropic's trademark guidelines forbid implying affiliation without approval. If she is confirmed or has Anthropic's approval to use the kit, record that here. If not, set `brand_plates = false` before going live.
 - `params.organiser_site_at_live = false`: the footer leaves out the link to `https://lindamohamed.at/` until that site is live. Set it to `true` once it is.
-- Organiser photo: `linda.jpg` is 474 px (the 482 px source with 4 px trimmed off each edge). It shows at 300 CSS px on desktop, so on 2x screens it looks slightly soft. A 600 px or larger original of the same photo would fix that.
-- Anthropic support wording: not used until Linda's ambassador status is confirmed (see above).
+- Anthropic support wording ("supported by Anthropic"): not used until the Ambassador Agreement wording is checked (see above).
