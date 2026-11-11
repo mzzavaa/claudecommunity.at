@@ -2,7 +2,7 @@
 # Home page copy (English). Every factual sentence is backed by a public
 # source; the sources are listed in README.md under "Where the facts come from".
 title: "Claude Community Austria"
-description: "Community-run Claude meetups in Austria, starting in Vienna. Organised by Linda Mohamed. Sponsors, speakers and workshop hosts wanted."
+description: "Community-run Claude meetups in Austria, starting in Vienna. Organised by Linda Mohamed. Locations, speakers and workshops wanted."
 translationKey: "home"
 
 # Prefilled emails. Subjects and bodies are used by the buttons below.
@@ -10,19 +10,8 @@ mail:
   notify:
     subject: "Notify me: Claude Community Vienna"
     body: "Please let me know when the first Claude Community meetup in Vienna opens for registration."
-  sponsor:
-    subject: "Sponsoring: Claude Community Vienna"
-    body: |
-      Company:
-      How you use Claude:
-      What you would like to sponsor (use case talk, venue, food and drinks):
-  workshop:
-    subject: "Workshop: Claude Community Vienna"
-    body: |
-      Title:
-      Who it is for:
-      What participants need to bring:
-      About you:
+  question:
+    subject: "Question: Claude Community Vienna"
 
 hero:
   chapter: "First chapter: Vienna"
@@ -32,8 +21,8 @@ hero:
     - label: "Meetups and registration"
       href: "#meetups"
       style: "button-primary"
-    - label: "Sponsor or speak"
-      href: "#sponsors"
+    - label: "Host or speak"
+      href: "#hosting"
       style: "button-secondary"
 
 about:
@@ -158,33 +147,29 @@ organiser:
     - label: "LinkedIn"
       url: "https://www.linkedin.com/in/linda-mohamed/"
 
-sponsors:
-  heading: "Sponsors wanted"
-  lead: "We are looking for sponsors for the meetups in Vienna."
+hosting:
+  heading: "Host a meetup with us"
+  lead: "We are always looking for locations in Vienna. If you would like to host a meetup at your location, let us know."
   blocks:
+    - title: "Your location"
+      text: "Host a meetup at your office or event space. We plan the details with you in a call."
     - title: "Your Claude use case on stage"
-      text: "Does your company use Claude? Present your use case at a meetup and talk with the people in Vienna who build with Claude."
-    - title: "Venue, food and drinks"
-      text: "Host a meetup at your office, or cover food and drinks for one."
+      text: "Does your company use Claude? Show how in a short slot at the meetup, without a sales pitch."
   guide_text: "How a meetup is prepared, step by step:"
-  cta_label: "Become a sponsor"
-  call_label: "Quick question: book 15 minutes"
+  call_label: "Book a call about hosting"
+  question_label: "Questions? Write an email"
 
 speakers:
   heading: "Speakers and workshop hosts wanted"
   lead: "Do you build with Claude? Share what you learned."
   text: "We are looking for individual contributors who give a talk or run a hands-on workshop at a meetup in Vienna."
-  sessionize_text: "Talks go through Sessionize: a 20 to 25 minute talk, a 10 minute lightning talk or a live demo, in English or German. First-time speakers are welcome."
-  talk_label: "Submit a talk on Sessionize"
+  sessionize_text: "Talks and workshops go through Sessionize. A talk can be 20 to 25 minutes, a 10 minute lightning talk or a live demo, in English or German. First-time speakers are welcome."
+  talk_label: "Submit a talk or workshop on Sessionize"
   vote_text: "Help choose the next talks:"
-  workshop_text: "Workshops are planned one by one. Send a short email."
-  workshop_label: "Propose a workshop"
 
 contact:
   heading: "Contact"
-  text: "Write an email or book a 15-minute call with Linda."
-  sponsor_label: "Email about sponsoring"
-  talk_label: "Submit a talk on Sessionize"
-  workshop_label: "Email a workshop proposal"
-  booking_label: "Quick question (15 min)"
+  text: "Questions go by email. To host or co-host a meetup, book a call with Linda. Talks and workshops go through Sessionize."
+  booking_label: "Book a call about hosting"
+  talk_label: "Submit a talk or workshop on Sessionize"
 ---

@@ -58,7 +58,7 @@ Retention: votes are deleted when the voting round is over, at the latest six mo
 
 ## Contacting me by email
 
-If you write to me, for example about sponsoring, talks or workshops, your name, email address and the content of your message are processed to answer you and to manage any resulting work.
+If you write to me, for example with a question or about hosting a meetup, your name, email address and the content of your message are processed to answer you and to manage any resulting work.
 
 Legal basis: Art. 6(1)(b) GDPR where it concerns a contract or pre-contractual steps, otherwise Art. 6(1)(f) GDPR.
 

@@ -25,7 +25,7 @@ Austria
 
 **Applicable law:** Gewerbeordnung (Austrian Trade Regulation Act), available at [www.ris.bka.gv.at](https://www.ris.bka.gv.at/)
 
-**Basic orientation of the medium (§ 25 (4) MedienG):** Information about Claude Community Austria, its meetups in Vienna and the search for sponsors and speakers.
+**Basic orientation of the medium (§ 25 (4) MedienG):** Information about Claude Community Austria, its meetups in Vienna and the search for locations and speakers.
 
 **TODO (Linda):** Add a second direct way to get in touch besides email, usually a phone number (§ 5 (1) 3 ECG). Add the VAT number (UID), if there is one. Check the Fachgruppe in the Firmen A-Z (firmen.wko.at).
 

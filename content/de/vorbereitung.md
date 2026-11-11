@@ -1,17 +1,17 @@
 ---
 title: "Leitfaden zur Meetup-Vorbereitung"
 translationKey: "prep-guide"
-description: "So wird ein Claude Community Meetup in Wien vorbereitet: Zeitplan, Aufgabenverteilung, Ablauf und Bewerbung. Für Gastgeber, Sponsoren und Vortragende."
-lead: "Für Gastgeber, Sponsoren und Vortragende: wer was wann erledigt."
+description: "So wird ein Claude Community Meetup in Wien vorbereitet: Zeitplan, Aufgabenverteilung, Ablauf und Bewerbung. Für Gastgeber und Vortragende."
+lead: "Für Gastgeber und Vortragende: wer was wann erledigt."
 contact:
   heading: "Fragen?"
-  text: "Schreiben Sie eine E-Mail oder buchen Sie einen 15-minütigen Termin mit Linda."
-  email_label: "E-Mail zum Gastgeben"
-  booking_label: "15 Minuten buchen"
-  subject: "Gastgeber: Claude Community Wien"
+  text: "Um das Gastgeben zu planen, buchen Sie einen Termin mit Linda. Für Fragen schreiben Sie eine E-Mail."
+  email_label: "Frage per E-Mail stellen"
+  booking_label: "Termin zum Gastgeben buchen"
+  subject: "Frage: Claude Community Wien"
 ---
 
-Danke, dass Sie die Claude Community Vienna unterstützen. Vortragende reichen ihre Beiträge auf [Sessionize](https://sessionize.com/claude-community-vienna/) ein. Die Meetups werden auf [Luma](https://luma.com/claudecommunity) veröffentlicht, dort erfolgt auch die Anmeldung.
+Danke, dass Sie die Claude Community Vienna unterstützen. Vortragende reichen ihre Vorträge und Workshops auf [Sessionize](https://sessionize.com/claude-community-vienna/) ein. Die Meetups werden auf [Luma](https://luma.com/claudecommunity) veröffentlicht, dort erfolgt auch die Anmeldung.
 
 ## Der Zeitplan
 
@@ -41,9 +41,9 @@ Den Ablauf finden Sie unten.
 
 - Ein Raum für das Meetup, mit Fotos, damit wir prüfen können, ob er passt
 - Essen und Getränke, wie vorab mit uns vereinbart
-- Das Event mit Ihrem Team und Ihrem Netzwerk teilen
+- Die Luma-Seite und unsere Grafiken mit Ihrem Team und Ihrem Netzwerk teilen. Bitte erstellen Sie keine eigenen Grafiken mit dem Namen oder Logo von Claude.
 - Jemand aus Ihrem Unternehmen ist beim Meetup als Gastgeber vor Ort
-- Optional: ein kurzer Slot, in dem Sie Ihr Unternehmen vorstellen und zeigen, wie Sie Claude einsetzen
+- Optional: ein kurzer Slot, in dem Sie zeigen, wie Ihr Unternehmen Claude einsetzt, ohne Verkaufspräsentation
 
 ### Claude Community Vienna
 
@@ -69,4 +69,4 @@ Den Ablauf finden Sie unten.
 - **18:20 bis 19:30:** Vorträge, Lightning Talks und Live-Demos
 - **Ab 19:30:** Networking
 
-Die Vorstellung des Gastgebers ist Ihr Slot, um Ihr Unternehmen zu präsentieren. Alle Vortragenden geben auf Sessionize an, ob sie auf Englisch oder Deutsch vortragen.
+Die Vorstellung des Gastgebers ist Ihr Slot, um zu zeigen, wie Ihr Unternehmen Claude einsetzt. Alle Vortragenden geben auf Sessionize an, ob sie auf Englisch oder Deutsch vortragen.

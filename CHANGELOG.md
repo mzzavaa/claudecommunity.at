@@ -1,5 +1,18 @@
 # claudecommunity.at
 
+## v1.8  Vienna-Chapter-Launch  ·  11.11.2026
+- Contact paths: email for questions, a call for hosting or co-hosting, and
+  Sessionize for talks and workshops. The sponsoring and workshop email
+  templates are gone; one prefilled question email remains.
+- "Sponsors wanted" is now "Host a meetup with us" (DE "Richten Sie ein
+  Meetup mit uns aus"), anchor `#hosting`, nav "Hosting"/"Gastgeben": a
+  standing call for locations and a use case slot without a sales pitch.
+  Only what other cities' public Luma pages show; no word on who pays.
+- Prep guide: hosts share the Luma page and our graphics and do not make
+  their own with the Claude name or logo (Anthropic trademark guidelines).
+- Site descriptions, imprint basic orientation and the privacy note on
+  emails follow the new wording.
+
 ## v1.7  Vienna-Chapter-Launch  ·  11.11.2026
 - Light/dark switch in the header (moon and sun), on desktop next to the
   language switch, on phones next to the menu button. Starts from the system

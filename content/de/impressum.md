@@ -23,7 +23,7 @@ Grazerstrasse 15\
 
 **Anwendbare Rechtsvorschriften:** Gewerbeordnung, abrufbar unter [www.ris.bka.gv.at](https://www.ris.bka.gv.at/)
 
-**Grundlegende Richtung des Mediums (§ 25 Abs. 4 MedienG):** Information über die Claude Community Austria, ihre Meetups in Wien und die Suche nach Sponsoren und Vortragenden.
+**Grundlegende Richtung des Mediums (§ 25 Abs. 4 MedienG):** Information über die Claude Community Austria, ihre Meetups in Wien und die Suche nach Locations und Vortragenden.
 
 **TODO (Linda):** Zweiten direkten Kontaktweg neben der E-Mail ergänzen, in der Regel eine Telefonnummer (§ 5 Abs. 1 Z 3 ECG). UID-Nummer ergänzen, falls vorhanden. Fachgruppe im Firmen A-Z (firmen.wko.at) prüfen.
 

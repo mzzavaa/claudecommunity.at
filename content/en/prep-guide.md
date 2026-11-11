@@ -1,17 +1,17 @@
 ---
 title: "Meetup preparation guide"
 translationKey: "prep-guide"
-description: "How a Claude Community meetup in Vienna is prepared: the timeline, who handles what, the agenda and the promotion. For hosts, sponsors and speakers."
-lead: "For hosts, sponsors and speakers: who does what, and when."
+description: "How a Claude Community meetup in Vienna is prepared: the timeline, who handles what, the agenda and the promotion. For hosts and speakers."
+lead: "For hosts and speakers: who does what, and when."
 contact:
   heading: "Questions?"
-  text: "Write an email or book a 15-minute call with Linda."
-  email_label: "Email about hosting"
-  booking_label: "Book 15 minutes"
-  subject: "Hosting: Claude Community Vienna"
+  text: "To plan hosting, book a call with Linda. For questions, write an email."
+  email_label: "Ask a question by email"
+  booking_label: "Book a call about hosting"
+  subject: "Question: Claude Community Vienna"
 ---
 
-Thank you for supporting Claude Community Vienna. Speakers submit their sessions on [Sessionize](https://sessionize.com/claude-community-vienna/). Meetups are published on [Luma](https://luma.com/claudecommunity), and registration happens there.
+Thank you for supporting Claude Community Vienna. Speakers submit their talks and workshops on [Sessionize](https://sessionize.com/claude-community-vienna/). Meetups are published on [Luma](https://luma.com/claudecommunity), and registration happens there.
 
 ## The timeline
 
@@ -41,9 +41,9 @@ See the agenda below.
 
 - A room for the meetup, with photos of it so we can check that it fits
 - Food and drinks, as agreed with us beforehand
-- Sharing the event with your team and your network
+- Sharing the Luma page and our event graphics with your team and your network. Please do not create your own graphics with the Claude name or logo.
 - Someone from your company at the meetup as host
-- Optional: a short slot to present your company and how you use Claude
+- Optional: a short slot to show how your company uses Claude, without a sales pitch
 
 ### Claude Community Vienna
 
@@ -69,4 +69,4 @@ See the agenda below.
 - **18:20 to 19:30:** talks, lightning talks and live demos
 - **From 19:30:** networking
 
-The host introduction is your slot to present your company. Each speaker says on Sessionize whether they present in English or German.
+The host introduction is your slot to show how your company uses Claude. Each speaker says on Sessionize whether they present in English or German.

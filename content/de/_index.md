@@ -2,7 +2,7 @@
 # Startseite (Deutsch). Jede Sachaussage ist durch eine öffentliche Quelle
 # belegt; die Quellen stehen in README.md unter "Where the facts come from".
 title: "Claude Community Austria"
-description: "Community-geführte Claude-Meetups in Österreich, Start in Wien. Organisiert von Linda Mohamed. Sponsoren, Vortragende und Workshop-Leitung gesucht."
+description: "Community-geführte Claude-Meetups in Österreich, Start in Wien. Organisiert von Linda Mohamed. Locations, Vortragende und Workshops gesucht."
 translationKey: "home"
 
 # Vorausgefüllte E-Mails für die Schaltflächen unten.
@@ -10,19 +10,8 @@ mail:
   notify:
     subject: "Benachrichtigung: Claude Community Wien"
     body: "Bitte informieren Sie mich, sobald die Anmeldung zum ersten Claude Community Meetup in Wien offen ist."
-  sponsor:
-    subject: "Sponsoring: Claude Community Wien"
-    body: |
-      Unternehmen:
-      Wofür Sie Claude einsetzen:
-      Was Sie sponsern möchten (Vortrag zum Anwendungsfall, Location, Essen und Getränke):
-  workshop:
-    subject: "Workshop: Claude Community Wien"
-    body: |
-      Titel:
-      Für wen:
-      Was Teilnehmende mitbringen müssen:
-      Über Sie:
+  question:
+    subject: "Frage: Claude Community Wien"
 
 hero:
   chapter: "Erster Standort: Wien"
@@ -32,8 +21,8 @@ hero:
     - label: "Meetups und Anmeldung"
       href: "#meetups"
       style: "button-primary"
-    - label: "Sponsern oder vortragen"
-      href: "#sponsors"
+    - label: "Gastgeben oder vortragen"
+      href: "#hosting"
       style: "button-secondary"
 
 about:
@@ -158,33 +147,29 @@ organiser:
     - label: "LinkedIn"
       url: "https://www.linkedin.com/in/linda-mohamed/"
 
-sponsors:
-  heading: "Sponsoren gesucht"
-  lead: "Für die Meetups in Wien suchen wir Sponsoren."
+hosting:
+  heading: "Richten Sie ein Meetup mit uns aus"
+  lead: "Wir suchen laufend Locations in Wien. Wenn Sie ein Meetup in Ihren Räumen ausrichten möchten, sagen Sie uns Bescheid."
   blocks:
+    - title: "Ihre Location"
+      text: "Richten Sie ein Meetup in Ihrem Büro oder Ihrer Eventfläche aus. Die Details planen wir mit Ihnen in einem Termin."
     - title: "Ihr Claude-Anwendungsfall auf der Bühne"
-      text: "Nutzt Ihr Unternehmen Claude? Stellen Sie Ihren Anwendungsfall bei einem Meetup vor und kommen Sie mit den Menschen ins Gespräch, die in Wien mit Claude bauen."
-    - title: "Location, Essen und Getränke"
-      text: "Richten Sie ein Meetup in Ihren Räumlichkeiten aus oder übernehmen Sie Essen und Getränke für ein Meetup."
+      text: "Nutzt Ihr Unternehmen Claude? Zeigen Sie in einem kurzen Slot beim Meetup, wie, ohne Verkaufspräsentation."
   guide_text: "So wird ein Meetup vorbereitet, Schritt für Schritt:"
-  cta_label: "Sponsor werden"
-  call_label: "Kurze Frage: 15 Minuten buchen"
+  call_label: "Termin zum Gastgeben buchen"
+  question_label: "Fragen? Schreiben Sie eine E-Mail"
 
 speakers:
   heading: "Vortragende und Workshop-Leitung gesucht"
   lead: "Sie bauen mit Claude? Teilen Sie, was Sie dabei gelernt haben."
   text: "Wir suchen Einzelpersonen, die bei einem Meetup in Wien einen Vortrag halten oder einen praktischen Workshop leiten."
-  sessionize_text: "Vorträge reichen Sie über Sessionize ein: ein Vortrag mit 20 bis 25 Minuten, ein Lightning Talk mit 10 Minuten oder eine Live-Demo, auf Englisch oder Deutsch. Wer zum ersten Mal vorträgt, ist willkommen."
-  talk_label: "Vortrag auf Sessionize einreichen"
+  sessionize_text: "Vorträge und Workshops reichen Sie über Sessionize ein. Ein Vortrag kann 20 bis 25 Minuten dauern, ein Lightning Talk 10 Minuten, oder Sie zeigen eine Live-Demo, auf Englisch oder Deutsch. Wer zum ersten Mal vorträgt, ist willkommen."
+  talk_label: "Vortrag oder Workshop auf Sessionize einreichen"
   vote_text: "Wählen Sie die nächsten Vorträge mit aus:"
-  workshop_text: "Workshops planen wir einzeln. Schreiben Sie eine kurze E-Mail."
-  workshop_label: "Workshop vorschlagen"
 
 contact:
   heading: "Kontakt"
-  text: "Schreiben Sie eine E-Mail oder buchen Sie einen 15-minütigen Termin mit Linda."
-  sponsor_label: "E-Mail zum Sponsoring"
-  talk_label: "Vortrag auf Sessionize einreichen"
-  workshop_label: "Workshop per E-Mail vorschlagen"
-  booking_label: "Kurze Frage (15 Min.)"
+  text: "Fragen per E-Mail. Wenn Sie ein Meetup ausrichten oder mitveranstalten möchten, buchen Sie einen Termin mit Linda. Vorträge und Workshops laufen über Sessionize."
+  booking_label: "Termin zum Gastgeben buchen"
+  talk_label: "Vortrag oder Workshop auf Sessionize einreichen"
 ---

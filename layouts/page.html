@@ -17,8 +17,8 @@
       <h2>{{ .heading }}</h2>
       <p>{{ .text }}</p>
       <p class="button-row">
-        <a class="button button-primary" href="{{ partial "mailto.html" (dict "subject" .subject) }}">{{ .email_label }}</a>
-        <a class="button button-secondary" href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .booking_label }}</a>
+        <a class="button button-primary" href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .booking_label }}</a>
+        <a class="button button-secondary" href="{{ partial "mailto.html" (dict "subject" .subject) }}">{{ .email_label }}</a>
       </p>
       {{- end }}
     </div>

@@ -163,12 +163,12 @@
 </section>
 {{- end }}
 
-{{- /* Sponsors wanted -------------------------------------------------------- */}}
-{{- with $p.sponsors }}
-<section id="sponsors" class="section section-ink" aria-labelledby="sponsors-title">
+{{- /* Host a meetup with us ---------------------------------------------------- */}}
+{{- with $p.hosting }}
+<section id="hosting" class="section section-ink" aria-labelledby="hosting-title">
   <div class="container">
     <div class="section-head">
-      <h2 id="sponsors-title">{{ .heading }}</h2>
+      <h2 id="hosting-title">{{ .heading }}</h2>
       <p class="lead">{{ .lead }}</p>
     </div>
     <div class="card-grid">
@@ -180,11 +180,12 @@
       {{- end }}
     </div>
     <p class="button-row">
-      <a class="button button-accent" href="{{ partial "mailto.html" $mail.sponsor }}">{{ .cta_label }}</a>
-      <a class="button button-outline-light" href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .call_label }}</a>
+      {{- /* Hosting and co-hosting: a call. Questions: email. */}}
+      <a class="button button-accent" href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .call_label }}</a>
+      <a class="button button-outline-light" href="{{ partial "mailto.html" $mail.question }}">{{ .question_label }}</a>
     </p>
     {{- with site.GetPage (i18n "prep_guide_path") }}
-    <p class="note">{{ $.Params.sponsors.guide_text }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
+    <p class="note">{{ $.Params.hosting.guide_text }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
     {{- end }}
   </div>
 </section>
@@ -206,10 +207,6 @@
     <p class="note">{{ $.Params.speakers.vote_text }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
     {{- end }}
     {{- end }}
-    <p>{{ .workshop_text }}</p>
-    <p class="button-row">
-      <a class="button button-secondary" href="{{ partial "mailto.html" $mail.workshop }}">{{ .workshop_label }}</a>
-    </p>
   </div>
 </section>
 {{- end }}
@@ -220,12 +217,10 @@
   <div class="container narrow">
     <h2 id="contact-title">{{ .heading }}</h2>
     <p class="lead">{{ .text }}</p>
-    <p class="contact-email"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+    <p class="contact-email"><a href="{{ partial "mailto.html" $mail.question }}">{{ site.Params.email }}</a></p>
     <ul class="contact-list">
-      <li><a href="{{ partial "mailto.html" $mail.sponsor }}">{{ .sponsor_label }}</a></li>
-      <li><a href="{{ site.Params.sessionize_url }}"{{ if partial "is-external.html" site.Params.sessionize_url }} target="_blank"{{ end }}>{{ .talk_label }}</a></li>
-      <li><a href="{{ partial "mailto.html" $mail.workshop }}">{{ .workshop_label }}</a></li>
       <li><a href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .booking_label }}</a></li>
+      <li><a href="{{ site.Params.sessionize_url }}"{{ if partial "is-external.html" site.Params.sessionize_url }} target="_blank"{{ end }}>{{ .talk_label }}</a></li>
       <li><a href="{{ site.Params.linkedin }}"{{ if partial "is-external.html" site.Params.linkedin }} target="_blank"{{ end }}>LinkedIn</a></li>
     </ul>
   </div>

@@ -2,7 +2,7 @@
 
 Website of **Claude Community Austria**, starting with the Vienna chapter. It is community-run and organised by Linda Mohamed. English at `/`, German at `/de/`.
 
-The site introduces the Claude Community and its event formats and shows where meetups are published (Luma). It introduces the organiser and asks for sponsors, speakers and workshop hosts.
+The site introduces the Claude Community and its event formats and shows where meetups are published (Luma). It introduces the organiser and asks for locations to host meetups, speakers and workshops.
 
 Hugo Extended 0.169.0, custom layouts in this repo, no theme, no Hugo modules, no npm. The only JavaScript is a small mobile menu toggle.
 
@@ -170,9 +170,11 @@ Every factual sentence on the site has a public source. Research date: 4 October
 | Impact Lab | https://luma.com/claude-ggvx (Melbourne), https://luma.com/claude-98gz (Nuremberg) |
 | Build Day | https://luma.com/claude-fplq (Detroit), https://claude.com/resources/articles/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon |
 | Linda: Independent AI & Cloud Consultant and AWS Community Hero based in Vienna | https://www.lindamohamed.com/ |
+| How companies take part elsewhere: as venue ("Hosted at X", "Venue: X"), as co-host on Luma, or with a use case talk without a sales pitch; no event page uses "sponsored" | 12 public Luma event pages, checked 11.11.2026: luma.com/claude-7la4, claude-vb6t, claude-uhyq, claude-ycsc, claude-326i, claude-fplq, claude-ggvx, claude-qn87, claude-6fvl, claude-xq8s, claude-wavu, claude-0rc8 |
+| Hosts should not make their own graphics with the Claude name or logo | Anthropic trademark guidelines: use "only in materials we approve beforehand" (https://www.anthropic.com/legal/trademark-guidelines) |
 | Linda is a Claude Community Ambassador | Linda's own statement, 11.11.2026. No public page names her yet (web search, 11.11.2026), so the site links to the program page https://claude.com/community/ambassadors. Its FAQ: "Can I talk about being an Ambassador publicly? Yes!" |
 | 13+ years of experience | Linda's own statement, 11.11.2026 (lindamohamed.com/about still says 12+) |
-| Call for speakers on Sessionize: 20 to 25 minute talk, 10 minute lightning talk or live demo, English or German, first-time speakers welcome | https://sessionize.com/claude-community-vienna/ (checked 11.11.2026). No workshop format there, so workshops stay on email |
+| Call for speakers on Sessionize: 20 to 25 minute talk, 10 minute lightning talk or live demo, English or German, first-time speakers welcome | https://sessionize.com/claude-community-vienna/ (checked 11.11.2026). Talks and workshops both go through Sessionize; the call needs a workshop format added (Sessionize supports several formats as a choice field: https://sessionize.com/playbook/fields-explained) |
 | AWS Community Hero since 2023 | AWS Heroes directory (entry `community-heroes#linda-mohamed`) |
 | AWS User Group Vienna since 2020 and 2,000+ members, AWS Women's User Group Vienna, speaking list, FH Burgenland from autumn 2026 | https://www.lindamohamed.com/about |
 | Chairwoman of Förderverein AWS Community DACH e.V.; co-organiser of the Austrian AWS user groups | aws-community-austria-website, `src/data/groups.ts` |
