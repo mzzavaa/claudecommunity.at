@@ -94,3 +94,12 @@ disableKinds = ["taxonomy", "term", "rss"]
   [[module.mounts]]
     source = "kit"
     target = "static/kit"
+
+# Dev server only (`make dev`): tell the browser not to cache, so a page
+# opened before a change never shows the old version. GitHub Pages ignores
+# this section.
+[server]
+  [[server.headers]]
+    for = "/**"
+    [server.headers.values]
+      Cache-Control = "no-store"

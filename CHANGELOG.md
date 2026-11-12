@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v2.1  Visual-Home-Ambassador-Kit  ·  12.11.2026
+- Dev server sends `Cache-Control: no-store`, so the browser no longer shows
+  an English start page cached from before v2.0 next to a fresh German one.
+  Only `make dev` is affected, not GitHub Pages.
+
 ## v2.0  Visual-Home-Ambassador-Kit  ·  12.11.2026
 A shorter, visual start page, real pages in the header, and a kit for other
 Ambassadors.

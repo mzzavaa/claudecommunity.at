@@ -12,7 +12,7 @@ Run `make` to list them.
 
 | Target | What it does |
 |---|---|
-| `make dev` | Dev server with live reload on the first free port at or above 1314, bound to 127.0.0.1. Drafts included. Renders in memory, so `public/` keeps the last production build. For phone testing on your LAN: `make dev BIND=0.0.0.0` |
+| `make dev` | Dev server with live reload on the first free port at or above 1314, bound to 127.0.0.1. Drafts included. Renders in memory, so `public/` keeps the last production build. For phone testing on your LAN: `make dev BIND=0.0.0.0`. Sends `Cache-Control: no-store` (`[server]` in `hugo.toml`), so the browser never shows a page from before a change |
 | `make build` | Production build into `public/` (`hugo --gc --minify --cleanDestinationDir`) |
 | `make check` | Production build that fails on any Hugo warning, deprecation or error, then `make linkcheck` |
 | `make linkcheck` | `scripts/linkcheck.py`: every internal `href`, `src`, `srcset` and OG image in `public/` must resolve to a file, and every `#fragment` to an element id |
