@@ -34,6 +34,8 @@ content/de/_index.md       German home page, same structure ("Sie" throughout)
 content/en/imprint.md      Imprint (translation)      content/de/impressum.md     Impressum (original)
 content/en/privacy.md      Privacy                    content/de/datenschutz.md   Datenschutz
 content/en/prep-guide.md   Meetup preparation guide   content/de/vorbereitung.md  Leitfaden zur Meetup-Vorbereitung
+content/en/claude-on-this-site.md  What Claude does on this site   content/de/claude-auf-dieser-seite.md
+content/en/claude-models.md        The Claude model family         content/de/claude-modelle.md
 i18n/en.toml, i18n/de.toml UI strings (navigation, footer)
 layouts/                   baseof, home, page, 404, robots.txt, _partials/
 assets/css/main.css        all styles (layout breakpoint 780px, menu button from 960px)
@@ -47,7 +49,7 @@ assets-src/vienna/         the six 1080x1080 PNGs straight from the generator
 scripts/                   linkcheck.py, brand-assets.sh, neutral-assets.py
 ```
 
-Pages that are translations of each other share a `translationKey` in their front matter (`home`, `imprint`, `privacy`, `prep-guide`). Hugo uses it for the language switch in the header and for the `hreflang` alternates in the `<head>`.
+Pages that are translations of each other share a `translationKey` in their front matter (`home`, `imprint`, `privacy`, `prep-guide`, `claude-on-this-site`, `claude-models`). Hugo uses it for the language switch in the header and for the `hreflang` alternates in the `<head>`.
 
 To change copy, edit the front matter in `content/<lang>/_index.md`. Every section has its own block (`hero`, `about`, `formats`, `meetups`, `organiser`, `sponsors`, `speakers`, `contact`). The prefilled email subjects and bodies are under `mail`.
 
@@ -95,6 +97,14 @@ Going live with voting (Linda's Cloudflare account):
 6. Accept Cloudflare's DPA in the dashboard, remove the TODO line from both privacy pages, import the sessions, deploy the site
 
 After a round: `make sessions ... CLOSED=1`, and delete the round's votes within six months (`npx wrangler@4.154.0 d1 execute claudecommunity-votes --remote --command "DELETE FROM votes WHERE round = '2027-01'"`), as the privacy page says.
+
+## The Claude pages
+
+`/claude-on-this-site/` (DE `/de/claude-auf-dieser-seite/`) says what Claude Code and Claude Cowork did on this site, what Linda does and what runs regularly. Update its "What Claude Code did" list and the date when a version adds something visible, and add a line under "What runs regularly" once an automation with Claude runs.
+
+`/claude-models/` (DE `/de/claude-modelle/`) describes the Claude model family from Anthropic's own pages only, with a source under every section. The research notes behind it are in `research/claude-family-2026-11-11.md` (not committed). Re-check it against the models overview, pricing and deprecations pages when Anthropic announces a model, and change the date in `updated`. Two parts fill up over time: community feedback after each meetup, and the slides.
+
+Both pages are linked in the footer.
 
 ## Meetup preparation guide
 

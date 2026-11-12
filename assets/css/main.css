@@ -657,6 +657,25 @@ a[target="_blank"]::after {
 }
 :lang(de) a[target="_blank"]::after { content: " (öffnet in einem neuen Tab)"; }
 
+/* Tables in pages (model page). The table scrolls on its own on narrow
+   screens, so the page itself never scrolls sideways. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0 0 1.4em;
+  font-size: 0.95rem;
+}
+.prose th, .prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.prose th { font-weight: 600; border-bottom: 2px solid var(--fg); }
+.prose td:first-child { font-weight: 600; white-space: nowrap; }
+
 /* Prep guide (layouts/prep-guide.html) ------------------------------------ */
 
 .icon { width: 24px; height: 24px; display: block; flex-shrink: 0; }

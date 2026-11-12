@@ -1,5 +1,18 @@
 # claudecommunity.at
 
+## v1.11  Vienna-Chapter-Launch  ·  12.11.2026
+- New page "What Claude does on this site" (DE "Was Claude auf dieser Seite
+  macht"), from the draft of 11.11.2026, brought up to date with v1.6 to
+  v1.10: what Claude Code and Claude Cowork did, what Linda does, what runs
+  regularly.
+- New page "The Claude model family" (DE "Die Claude-Modellfamilie"), from
+  the draft of 11.11.2026: current models, Mythos, where you use them, the
+  timeline since Claude 3, retired models, where updates are published,
+  community feedback, which model was used where, slides to follow. A source
+  under every section, checked on 11.11.2026.
+- Both pages linked in the footer. Tables on pages scroll on their own on
+  phones.
+
 ## v1.10  Vienna-Chapter-Launch  ·  12.11.2026
 - Prep guide rebuilt as its own page layout: a terracotta header with the
   whole Meetup plate, the three places (call, Sessionize, Luma), a numbered

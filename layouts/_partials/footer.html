@@ -9,6 +9,12 @@
         {{- with site.GetPage (i18n "prep_guide_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
+        {{- with site.GetPage (i18n "claude_page_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+        {{- with site.GetPage (i18n "models_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
         {{- with site.GetPage (i18n "imprint_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
