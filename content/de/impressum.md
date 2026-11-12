@@ -15,7 +15,7 @@ Grazerstrasse 15\
 
 **Unternehmensgegenstand:** Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik
 
-**E-Mail:** [hello@lindamohamed.com](mailto:hello@lindamohamed.com)
+**E-Mail:** [letstalk@lindamohamed.com](mailto:letstalk@lindamohamed.com)
 
 **Mitgliedschaft bei der Wirtschaftskammerorganisation:** Mitglied der WKÖ, Wirtschaftskammer Burgenland, Fachgruppe Unternehmensberatung, Buchhaltung und Informationstechnologie (UBIT)
 

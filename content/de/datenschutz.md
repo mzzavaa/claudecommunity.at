@@ -9,7 +9,7 @@ updated: "Stand: 11. November 2026"
 
 Linda Mohamed\
 Grazerstrasse 15, 7551 Stegersbach, Österreich\
-E-Mail: [hello@lindamohamed.com](mailto:hello@lindamohamed.com)
+E-Mail: [letstalk@lindamohamed.com](mailto:letstalk@lindamohamed.com)
 
 Die vollständigen Angaben finden Sie im [Impressum](/de/impressum/).
 
@@ -86,7 +86,7 @@ Serverprotokolle: nach den Vorgaben von GitHub, siehe GitHub General Privacy Sta
 
 Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie das Recht, einer Verarbeitung auf Grundlage berechtigter Interessen zu widersprechen.
 
-Für alle diese Anliegen genügt eine E-Mail an [hello@lindamohamed.com](mailto:hello@lindamohamed.com).
+Für alle diese Anliegen genügt eine E-Mail an [letstalk@lindamohamed.com](mailto:letstalk@lindamohamed.com).
 
 Sie haben zudem das Recht auf Beschwerde bei der Aufsichtsbehörde:\
 Österreichische Datenschutzbehörde, Barichgasse 40-42, 1030 Wien, [dsb.gv.at](https://www.dsb.gv.at/)

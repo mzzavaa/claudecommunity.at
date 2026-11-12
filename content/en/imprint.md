@@ -17,7 +17,7 @@ Austria
 
 **Business purpose:** Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik (services in automatic data processing and information technology)
 
-**Email:** [hello@lindamohamed.com](mailto:hello@lindamohamed.com)
+**Email:** [letstalk@lindamohamed.com](mailto:letstalk@lindamohamed.com)
 
 **Membership of the Austrian Economic Chambers:** Member of the WKÖ, Wirtschaftskammer Burgenland, Fachgruppe Unternehmensberatung, Buchhaltung und Informationstechnologie (UBIT)
 

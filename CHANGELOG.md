@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v1.9  Vienna-Chapter-Launch  ·  12.11.2026
+- Contact address is now letstalk@lindamohamed.com instead of
+  hello@lindamohamed.com, so community mail is told apart from business
+  requests. Changed in the site config (home page, prep guide, footer
+  mail links), the imprint and the privacy pages, EN and DE.
+
 ## v1.8  Vienna-Chapter-Launch  ·  11.11.2026
 - Contact paths: email for questions, a call for hosting or co-hosting, and
   Sessionize for talks and workshops. The sponsoring and workshop email

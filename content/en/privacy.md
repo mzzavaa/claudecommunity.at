@@ -9,7 +9,7 @@ updated: "Last updated: 11 November 2026"
 
 Linda Mohamed\
 Grazerstrasse 15, 7551 Stegersbach, Austria\
-Email: [hello@lindamohamed.com](mailto:hello@lindamohamed.com)
+Email: [letstalk@lindamohamed.com](mailto:letstalk@lindamohamed.com)
 
 Full details are in the [Imprint](/imprint/).
 
@@ -86,7 +86,7 @@ Server logs: as set by GitHub, see the GitHub General Privacy Statement.
 
 You have the right to access your data, correct it, have it deleted, restrict its processing, receive it in a portable format, and object to processing based on legitimate interest.
 
-To exercise any of these, email [hello@lindamohamed.com](mailto:hello@lindamohamed.com).
+To exercise any of these, email [letstalk@lindamohamed.com](mailto:letstalk@lindamohamed.com).
 
 You also have the right to complain to the Austrian data protection authority:\
 Österreichische Datenschutzbehörde, Barichgasse 40-42, 1030 Wien, [dsb.gv.at](https://www.dsb.gv.at/)
