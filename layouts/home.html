@@ -2,17 +2,18 @@
 {{- $p := .Params }}
 {{- $mail := $p.mail }}
 {{- /* params.brand_plates in hugo.toml: true shows the Vienna brand plates,
-     false gives a text-only hero and text-only format cards. */}}
+     false gives a text-only hero and text-only format tiles. */}}
 {{- $plates := site.Params.brand_plates }}
+{{- $about := site.GetPage (i18n "about_path") }}
+{{- $formats := site.GetPage (i18n "formats_path") }}
+{{- $guide := site.GetPage (i18n "prep_guide_path") }}
+{{- $speak := site.GetPage (i18n "speak_path") }}
 
 {{- /* Hero ---------------------------------------------------------------- */}}
 {{- with $p.hero }}
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero hero-compact" aria-labelledby="hero-title">
   <div class="container hero-inner{{ if not $plates }} hero-inner-text{{ end }}">
     <div class="hero-text">
-      {{- with .kicker }}
-      <p class="kicker">{{ . }}</p>
-      {{- end }}
       <h1 id="hero-title">{{ $.Title }}</h1>
       <p class="hero-chapter">{{ .chapter }}</p>
       <p class="hero-lead">{{ .lead }}</p>
@@ -24,137 +25,169 @@
     </div>
     {{- if $plates }}
     <div class="hero-plate">
-      {{- partial "plate.html" (dict "slug" "vienna-city" "alt" .image_alt "sizes" "(max-width: 780px) 80vw, (min-width: 1920px) 620px, (min-width: 1440px) 540px, 460px" "eager" true) }}
+      {{- partial "plate.html" (dict "slug" "vienna-city" "alt" .image_alt "sizes" "(max-width: 780px) 60vw, (min-width: 1920px) 460px, (min-width: 1440px) 420px, 360px" "eager" true) }}
     </div>
     {{- end }}
   </div>
 </section>
 {{- end }}
 
-{{- /* What the Claude Community is ------------------------------------------ */}}
-{{- with $p.about }}
-<section id="about" class="section" aria-labelledby="about-title">
-  <div class="container two-col">
-    <div class="prose">
-      <h2 id="about-title">{{ .heading }}</h2>
-      {{- range .paragraphs }}
-      <p>{{ . | markdownify }}</p>
-      {{- end }}
-      {{- with .involved_heading }}
-      <h3>{{ . }}</h3>
-      {{- end }}
-      {{- range .involved }}
-      <p>{{ . | markdownify }}</p>
-      {{- end }}
-      <h3>{{ .austria_heading }}</h3>
-      {{- range .austria_paragraphs }}
-      <p>{{ . | markdownify }}</p>
-      {{- end }}
-    </div>
-    <aside class="side-card" aria-label="{{ .side_label }}">
-      <h3>{{ .online_heading }}</h3>
-      <ul class="link-list">
-        {{- range .online }}
-        <li><a href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a></li>
-        {{- end }}
-      </ul>
-      <h3>{{ .sources_heading }}</h3>
-      <ul class="link-list link-list-small">
-        {{- range .sources }}
-        <li><a href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a></li>
-        {{- end }}
-      </ul>
-    </aside>
-  </div>
-</section>
-{{- end }}
-
-{{- /* Formats ---------------------------------------------------------------- */}}
-{{- with $p.formats }}
-<section id="formats" class="section section-tint" aria-labelledby="formats-title">
+{{- /* Three ways to take part --------------------------------------------- */}}
+{{- with $p.take_part }}
+{{- $luma := site.Params.luma_url }}
+<section id="take-part" class="section" aria-labelledby="take-part-title">
   <div class="container">
-    <div class="prose section-head">
-      <h2 id="formats-title">{{ .heading }}</h2>
-      <p>{{ .intro | markdownify }}</p>
-    </div>
-    <ul class="format-grid">
-      {{- range .items }}
-      <li class="format-card{{ if not $plates }} format-card-text{{ end }}">
-        {{- if $plates }}
-        {{- partial "plate.html" (dict "slug" (printf "vienna-%s" .slug) "alt" .image_alt "sizes" "(max-width: 780px) 72px, 340px") }}
+    <h2 id="take-part-title" class="section-head">{{ .heading }}</h2>
+    <ul class="path-grid">
+      {{- with .attend }}
+      <li class="path-card">
+        <span class="icon-badge">{{ partial "icon.html" "ticket" }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ if $luma }}{{ .text }}{{ else }}{{ .soon_text }}{{ end }}</p>
+        <p class="button-row">
+          {{- if $luma }}
+          <a class="button button-primary" href="{{ $luma }}"{{ if partial "is-external.html" $luma }} target="_blank"{{ end }}>{{ .register_label }}</a>
+          {{- else }}
+          <a class="button button-primary" href="{{ partial "mailto.html" $mail.notify }}">{{ .notify_label }}</a>
+          {{- end }}
+        </p>
+        {{- /* Skip the pointer to the global calendar when the button already goes there. */}}
+        {{- if ne $luma site.Params.luma_global_url }}
+        <p class="path-more">{{ .global_text }} <a href="{{ site.Params.luma_global_url }}" target="_blank">{{ .global_label }}</a></p>
         {{- end }}
-        <div class="format-body">
-          <h3>{{ .name }}</h3>
-          <p>{{ .text | markdownify }}</p>
-          <p class="format-sources">{{ i18n "sources" }}:
-            {{- range $i, $s := .sources }}{{ if $i }},{{ end }} <a href="{{ $s.url }}"{{ if partial "is-external.html" $s.url }} target="_blank"{{ end }}>{{ $s.label }}</a>{{ end }}
-          </p>
-        </div>
       </li>
       {{- end }}
-      <li class="format-card format-card-note">
-        <p class="format-note-text">{{ .note }}</p>
-        <p class="button-row"><a class="button button-primary" href="#meetups">{{ .note_link }}</a></p>
+      {{- with .speak }}
+      <li class="path-card">
+        <span class="icon-badge">{{ partial "icon.html" "mic" }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <p class="button-row"><a class="button button-primary" href="{{ site.Params.sessionize_url }}" target="_blank">{{ .button }}</a></p>
+        {{- with $speak }}
+        <p class="path-more"><a href="{{ .RelPermalink }}">{{ $p.take_part.speak.more }}</a></p>
+        {{- end }}
       </li>
+      {{- end }}
+      {{- with .host }}
+      <li class="path-card">
+        <span class="icon-badge">{{ partial "icon.html" "building" }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <p class="button-row"><a class="button button-primary" href="{{ site.Params.booking_15min }}" target="_blank">{{ .button }}</a></p>
+        {{- with $guide }}
+        <p class="path-more"><a href="{{ .RelPermalink }}">{{ $p.take_part.host.more }}</a></p>
+        {{- end }}
+      </li>
+      {{- end }}
     </ul>
   </div>
 </section>
 {{- end }}
 
-{{- /* Meetups and registration (Luma switch: params.luma_url in hugo.toml) ----- */}}
-{{- with $p.meetups }}
-{{- $luma := site.Params.luma_url }}
-<section id="meetups" class="section" aria-labelledby="meetups-title">
-  <div class="container narrow">
-    <h2 id="meetups-title">{{ .heading }}</h2>
-    <p class="lead">{{ .text }}</p>
-    <div class="luma-box{{ if not $luma }} luma-box-soon{{ end }}">
-      {{- if $luma }}
-      <h3>{{ .live_title }}</h3>
-      <p>{{ .live_text }}</p>
-      <p class="button-row">
-        <a class="button button-primary" href="{{ $luma }}"{{ if partial "is-external.html" $luma }} target="_blank"{{ end }}>{{ .register_label }}</a>
-      </p>
-      {{- else }}
-      <h3>{{ .soon_title }}</h3>
-      <p>{{ .soon_text }}</p>
-      <p class="button-row">
-        <a class="button button-primary" href="{{ partial "mailto.html" $mail.notify }}">{{ .notify_label }}</a>
-      </p>
-      {{- end }}
+{{- /* How a meetup comes together: five steps, then the evening as a bar ---- */}}
+{{- with $p.flow }}
+<section id="how" class="section section-tint" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="how-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
     </div>
-    {{- /* Skip the pointer to the global calendar when the button already goes there. */}}
-    {{- if ne $luma site.Params.luma_global_url }}
-    <p class="note">{{ .global_text }} <a href="{{ site.Params.luma_global_url }}"{{ if partial "is-external.html" site.Params.luma_global_url }} target="_blank"{{ end }}>{{ .global_label }}</a></p>
+    <ol class="flow">
+      {{- range .steps }}
+      <li class="flow-step">
+        <span class="flow-icon">{{ partial "icon.html" .icon }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ if and site.Params.vote_api .text_vote }}{{ .text_vote }}{{ else }}{{ .text }}{{ end }}</p>
+      </li>
+      {{- end }}
+    </ol>
+
+    {{- with $guide }}
+    {{- with .Params.agenda }}
+    <div class="evening">
+      <h3 class="evening-title">{{ $p.flow.evening_heading }}</h3>
+      {{- /* Widths are proportional to the minutes in the prep guide agenda.
+           The last item (networking, open end) fades out. */}}
+      {{- $n := len .items }}
+      <ol class="evening-bar">
+        {{- range $i, $it := .items }}
+        <li class="evening-seg{{ with $it.kind }} evening-{{ . }}{{ end }}{{ if eq (add $i 1) $n }} evening-open{{ end }}" style="flex-grow: {{ $it.minutes | default 10 }}">
+          <span class="evening-time">{{ index (findRE `[0-9]{2}:[0-9]{2}` $it.time 1) 0 }}</span>
+          <span class="evening-label">{{ $it.label }}</span>
+        </li>
+        {{- end }}
+      </ol>
+      <p class="note"><a href="{{ $guide.RelPermalink }}#agenda">{{ $p.flow.evening_link }}</a></p>
+    </div>
+    {{- end }}
     {{- end }}
   </div>
 </section>
 {{- end }}
 
-{{- /* Organiser -------------------------------------------------------------- */}}
-{{- with $p.organiser }}
+{{- /* The Claude Community, in short, with the formats as tiles ------------- */}}
+{{- with $p.community }}
+<section id="community" class="section" aria-labelledby="community-title">
+  <div class="container community">
+    <div class="prose">
+      <h2 id="community-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+      <ul class="stat-row">
+        {{- range .stats }}
+        <li class="stat"><span class="stat-value">{{ .value }}</span> <span class="stat-label">{{ .label }}</span></li>
+        {{- end }}
+      </ul>
+      <p class="note">{{ .stats_note | markdownify }}</p>
+      {{- with $about }}
+      <p class="button-row"><a class="button button-secondary" href="{{ .RelPermalink }}">{{ $p.community.more }}</a></p>
+      {{- end }}
+    </div>
+    {{- with $formats }}
+    <div class="format-tiles-wrap">
+      <h3>{{ $p.community.formats_heading }}</h3>
+      <ul class="format-tiles">
+        {{- range .Params.formats.items }}
+        <li>
+          <a class="format-tile{{ if not $plates }} format-tile-text{{ end }}" href="{{ $formats.RelPermalink }}#format-{{ .slug }}">
+            {{- if $plates }}
+            {{- partial "plate.html" (dict "slug" (printf "vienna-%s" .slug) "alt" "" "sizes" "(max-width: 780px) 30vw, 150px") }}
+            {{- end }}
+            <span>{{ .name }}</span>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+      <p class="note"><a href="{{ $formats.RelPermalink }}">{{ $p.community.formats_more }}</a></p>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- /* Organiser, in short. The full profile is on the About page. --------- */}}
+{{- with $about }}
+{{- with .Params.organiser }}
+{{- $o := . }}
 <section id="organiser" class="section section-tint" aria-labelledby="organiser-title">
-  <div class="container organiser">
-    {{- /* Shown at 300 CSS px (200 on phones): 300/600/900 cover 1x to 3x. */}}
+  <div class="container organiser organiser-compact">
     {{- $photo := "images/organiser/linda-mohamed-%d.%s" }}
-    {{- $sizes := "(max-width: 780px) 200px, 300px" }}
+    {{- $sizes := "(max-width: 780px) 140px, 200px" }}
     <picture>
       <source type="image/webp" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "webp" | relURL }} {{ $w }}w{{ end }}">
-      <img class="organiser-photo" src="{{ printf $photo 600 "jpg" | relURL }}" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "jpg" | relURL }} {{ $w }}w{{ end }}" width="600" height="600" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
+      <img class="organiser-photo" src="{{ printf $photo 600 "jpg" | relURL }}" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "jpg" | relURL }} {{ $w }}w{{ end }}" width="600" height="600" alt="{{ $o.photo_alt }}" loading="lazy" decoding="async">
     </picture>
     <div class="prose">
-      <h2 id="organiser-title">{{ .heading }}</h2>
-      <p class="organiser-name">{{ .name }}</p>
-      <p class="organiser-role">{{ .role }}</p>
-      <p>{{ .intro }}</p>
+      <h2 id="organiser-title">{{ $p.organiser.heading }}</h2>
+      <p class="organiser-name">{{ $o.name }}</p>
+      <p class="organiser-role">{{ $o.role }}</p>
       <ul class="fact-list">
-        {{- range .facts }}
+        {{- range first 3 $o.facts }}
         <li>{{ . | markdownify }}</li>
         {{- end }}
       </ul>
-      <p>{{ .claude_text | markdownify }}</p>
       <p class="button-row">
-        {{- range .links }}
+        <a class="button button-secondary" href="{{ $about.RelPermalink }}#organiser">{{ $p.organiser.more }}</a>
+        {{- range $o.links }}
         <a class="button button-secondary" href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a>
         {{- end }}
       </p>
@@ -162,66 +195,21 @@
   </div>
 </section>
 {{- end }}
-
-{{- /* Host a meetup with us ---------------------------------------------------- */}}
-{{- with $p.hosting }}
-<section id="hosting" class="section section-ink" aria-labelledby="hosting-title">
-  <div class="container">
-    <div class="section-head">
-      <h2 id="hosting-title">{{ .heading }}</h2>
-      <p class="lead">{{ .lead }}</p>
-    </div>
-    <div class="card-grid">
-      {{- range .blocks }}
-      <div class="card">
-        <h3>{{ .title }}</h3>
-        <p>{{ .text }}</p>
-      </div>
-      {{- end }}
-    </div>
-    <p class="button-row">
-      {{- /* Hosting and co-hosting: a call. Questions: email. */}}
-      <a class="button button-accent" href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .call_label }}</a>
-      <a class="button button-outline-light" href="{{ partial "mailto.html" $mail.question }}">{{ .question_label }}</a>
-    </p>
-    {{- with site.GetPage (i18n "prep_guide_path") }}
-    <p class="note">{{ $.Params.hosting.guide_text }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
-    {{- end }}
-  </div>
-</section>
-{{- end }}
-
-{{- /* Speakers and contributors wanted --------------------------------------- */}}
-{{- with $p.speakers }}
-<section id="speakers" class="section" aria-labelledby="speakers-title">
-  <div class="container narrow">
-    <h2 id="speakers-title">{{ .heading }}</h2>
-    <p class="lead">{{ .lead }}</p>
-    <p>{{ .text }}</p>
-    <p>{{ .sessionize_text }}</p>
-    <p class="button-row">
-      <a class="button button-primary" href="{{ site.Params.sessionize_url }}"{{ if partial "is-external.html" site.Params.sessionize_url }} target="_blank"{{ end }}>{{ .talk_label }}</a>
-    </p>
-    {{- if site.Params.vote_api }}
-    {{- with site.GetPage (i18n "vote_path") }}
-    <p class="note">{{ $.Params.speakers.vote_text }} <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
-    {{- end }}
-    {{- end }}
-  </div>
-</section>
 {{- end }}
 
 {{- /* Contact ---------------------------------------------------------------- */}}
 {{- with $p.contact }}
-<section id="contact" class="section section-tint" aria-labelledby="contact-title">
-  <div class="container narrow">
-    <h2 id="contact-title">{{ .heading }}</h2>
-    <p class="lead">{{ .text }}</p>
-    <p class="contact-email"><a href="{{ partial "mailto.html" $mail.question }}">{{ site.Params.email }}</a></p>
-    <ul class="contact-list">
-      <li><a href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .booking_label }}</a></li>
-      <li><a href="{{ site.Params.sessionize_url }}"{{ if partial "is-external.html" site.Params.sessionize_url }} target="_blank"{{ end }}>{{ .talk_label }}</a></li>
-      <li><a href="{{ site.Params.linkedin }}"{{ if partial "is-external.html" site.Params.linkedin }} target="_blank"{{ end }}>LinkedIn</a></li>
+<section id="contact" class="section section-ink" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="prose">
+      <h2 id="contact-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <ul class="contact-tiles">
+      <li><a class="contact-tile" href="{{ partial "mailto.html" $mail.question }}"><span class="icon-list-icon">{{ partial "icon.html" "send" }}</span><span>{{ site.Params.email }}</span></a></li>
+      <li><a class="contact-tile" href="{{ site.Params.booking_15min }}" target="_blank"><span class="icon-list-icon">{{ partial "icon.html" "phone-call" }}</span><span>{{ .booking_label }}</span></a></li>
+      <li><a class="contact-tile" href="{{ site.Params.sessionize_url }}" target="_blank"><span class="icon-list-icon">{{ partial "icon.html" "clipboard" }}</span><span>{{ .talk_label }}</span></a></li>
+      <li><a class="contact-tile" href="{{ site.Params.linkedin }}" target="_blank"><span class="icon-list-icon">{{ partial "icon.html" "user" }}</span><span>LinkedIn</span></a></li>
     </ul>
   </div>
 </section>

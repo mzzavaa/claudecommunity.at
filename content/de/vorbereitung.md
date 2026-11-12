@@ -120,30 +120,37 @@ agenda:
   text: "Derselbe Abend wie bei den Meetups der AWS User Group Vienna."
   items:
     - time: "17:00 bis 18:00"
+      minutes: 60
       icon: "door"
       label: "Einlass, Networking"
     - time: "18:00 bis 18:10"
+      minutes: 10
       icon: "speech"
       label: "Begrüßung und Einführung in die Claude Community"
       kind: "stage"
     - time: "18:10 bis 18:20"
+      minutes: 10
       icon: "screen"
       label: "Vorstellung des Gastgebers"
       kind: "stage"
     - time: "18:20 bis 19:00"
+      minutes: 40
       icon: "mic"
       label: "Vortrag 1"
       detail: "mit Fragen am Ende"
       kind: "stage"
     - time: "19:00 bis 19:20"
+      minutes: 20
       icon: "cup"
       label: "Pause"
     - time: "19:20 bis 20:00"
+      minutes: 40
       icon: "mic"
       label: "Vortrag 2"
       detail: "mit Fragen am Ende"
       kind: "stage"
     - time: "Ab 20:00"
+      minutes: 40
       icon: "people"
       label: "Networking, open end"
   notes:

@@ -18,6 +18,7 @@ Run `make` to list them.
 | `make linkcheck` | `scripts/linkcheck.py`: every internal `href`, `src`, `srcset` and OG image in `public/` must resolve to a file, and every `#fragment` to an element id |
 | `make assets` | Regenerates the Vienna plates with the city-community-assets skill and writes the web versions (see "Brand assets") |
 | `make neutral-assets` | Regenerates the neutral Open Graph image and Apple touch icon in `static/images/neutral/` (used when `brand_plates = false`) |
+| `make kit` | Rebuilds `kit/claude-community-chapter-site.zip` from the skill folder, reproducibly. `make check` fails while the zip does not match the skill |
 | `make placeholders` | Fails if a built page in `public/` still shows a `TODO` line. The deploy workflow runs it, so the open Impressum lines cannot go live |
 | `make audit` | zizmor over `.github/workflows/` (online audits when `gh` is logged in) |
 | `make secrets` | gitleaks over git history and the working tree |
@@ -29,8 +30,13 @@ Run `make` to list them.
 
 ```
 hugo.toml                  site config, languages, params (Luma switch, email, links)
-content/en/_index.md       English home page: all section copy lives in the front matter
-content/de/_index.md       German home page, same structure ("Sie" throughout)
+content/en/_index.md       English start page: all section copy lives in the front matter
+content/de/_index.md       German start page, same structure ("Sie" throughout)
+content/en/about.md        About: the Claude Community, Austria, the full organiser profile   content/de/ueber-uns.md
+content/en/formats.md      Formats with plates and sources                                  content/de/formate.md
+content/en/speak.md        Speak at a meetup                                                content/de/vortragen.md
+content/en/ambassador-kit.md  The Ambassador kit page                                       content/de/ambassador-kit.md
+kit/claude-community-chapter-site/SKILL.md  the skill itself, served at /kit/ (zip: make kit)
 content/en/imprint.md      Imprint (translation)      content/de/impressum.md     Impressum (original)
 content/en/privacy.md      Privacy                    content/de/datenschutz.md   Datenschutz
 content/en/prep-guide.md   Meetup preparation guide   content/de/vorbereitung.md  Leitfaden zur Meetup-Vorbereitung
@@ -51,7 +57,15 @@ scripts/                   linkcheck.py, brand-assets.sh, neutral-assets.py
 
 Pages that are translations of each other share a `translationKey` in their front matter (`home`, `imprint`, `privacy`, `prep-guide`, `claude-on-this-site`, `claude-models`). Hugo uses it for the language switch in the header and for the `hreflang` alternates in the `<head>`.
 
-To change copy, edit the front matter in `content/<lang>/_index.md`. Every section has its own block (`hero`, `about`, `formats`, `meetups`, `organiser`, `sponsors`, `speakers`, `contact`). The prefilled email subjects and bodies are under `mail`.
+To change copy, edit the front matter of the page. The start page (`content/<lang>/_index.md`) has one block per section: `hero`, `take_part` (attend, speak, host), `flow` (how a meetup comes together), `community`, `organiser` (only the labels) and `contact`. The prefilled email subjects and bodies are under `mail`.
+
+The start page keeps nothing twice. It reads:
+
+- the organiser profile from the About page (`organiser` in `about.md`, first three facts),
+- the format names and plates from the Formats page (`formats.items` in `formats.md`),
+- the evening bar from the prep guide agenda (`agenda.items`, each with `minutes`). Slot widths follow the minutes, with a minimum width so short slots stay readable.
+
+The header links real pages, in this order: About, Formats, Host (the prep guide), Speak, Models, This site. The list is in `layouts/_partials/header.html`, the labels and paths in `i18n/`. The current page is marked with `aria-current="page"`. The menu button takes over from 1100 px down.
 
 ## Luma switch
 
@@ -105,6 +119,14 @@ After a round: `make sessions ... CLOSED=1`, and delete the round's votes within
 `/claude-models/` (DE `/de/claude-modelle/`) describes the Claude model family from Anthropic's own pages only, with a source under every section. The research notes behind it are in `research/claude-family-2026-11-11.md` (not committed). Re-check it against the models overview, pricing and deprecations pages when Anthropic announces a model, and change the date in `updated`. Two parts fill up over time: community feedback after each meetup, and the slides.
 
 Both pages are linked in the footer.
+
+## Ambassador kit
+
+`/ambassador-kit/` (EN and DE) offers the skill `claude-community-chapter-site` for other Claude Community Ambassadors: Claude Code builds a chapter website like this one with it. The footer of every page links it ("Are you a Claude Community Ambassador?"), next to the brand, with the disclaimer below.
+
+- The skill is `kit/claude-community-chapter-site/SKILL.md`, in English. `hugo.toml` mounts `kit/` to `/kit/`, so the file and the zip are served as they are.
+- After every change to the skill, run `make kit` and commit the zip with it.
+- The skill names Linda Mohamed as its author and says she is a Claude Community Ambassador. Nothing else from this site goes into it: no address, email, phone, booking link, photo or legal notice details. Its legal notice step explains what Austria (§ 25 MedienG, § 5 ECG, § 63 GewO, § 14 UGB), Germany (§ 5 DDG, § 18 MStV) and other countries require, without any of this site's details. § 25 MedienG and § 5 ECG were checked on RIS and § 5 DDG on gesetze-im-internet.de on 12.11.2026; § 18 MStV could not be checked against an official text, so the skill says to check the current text.
 
 ## Meetup preparation guide
 

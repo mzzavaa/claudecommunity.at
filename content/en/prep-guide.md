@@ -120,30 +120,37 @@ agenda:
   text: "The same evening as at the AWS User Group Vienna meetups."
   items:
     - time: "17:00 to 18:00"
+      minutes: 60
       icon: "door"
       label: "Doors open, networking"
     - time: "18:00 to 18:10"
+      minutes: 10
       icon: "speech"
       label: "Welcome and introduction to the Claude Community"
       kind: "stage"
     - time: "18:10 to 18:20"
+      minutes: 10
       icon: "screen"
       label: "Host introduction"
       kind: "stage"
     - time: "18:20 to 19:00"
+      minutes: 40
       icon: "mic"
       label: "Talk 1"
       detail: "with questions at the end"
       kind: "stage"
     - time: "19:00 to 19:20"
+      minutes: 20
       icon: "cup"
       label: "Break"
     - time: "19:20 to 20:00"
+      minutes: 40
       icon: "mic"
       label: "Talk 2"
       detail: "with questions at the end"
       kind: "stage"
     - time: "From 20:00"
+      minutes: 40
       icon: "people"
       label: "Networking, open end"
   notes:

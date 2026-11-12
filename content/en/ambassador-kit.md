@@ -1,0 +1,78 @@
+---
+title: "A website for your chapter"
+translationKey: "ambassador-kit"
+layout: "kit"
+description: "A free skill for Claude Code that builds a secure, community-run website for a Claude Community chapter in your city, like this one, with your details and no one else's."
+kicker: "For Claude Community Ambassadors"
+lead: "This site was built with Claude Code. The skill behind it is free to use: Claude Code builds a website like this one for your city, with your details and none of ours."
+zip_label: "Download the skill (.zip)"
+md_label: "Read SKILL.md"
+
+how:
+  heading: "How to use it"
+  steps:
+    - icon: "download"
+      title: "Download"
+      text: "Download the zip and unpack it. It holds one folder with one file, `SKILL.md`."
+    - icon: "clipboard"
+      title: "Install"
+      text: "Put the folder in `~/.claude/skills/` to use it in every project, or in `.claude/skills/` inside a new project folder."
+    - icon: "speech"
+      title: "Ask"
+      text: "Open Claude Code in that folder and ask: \"Build a website for the Claude Community chapter in my city.\""
+    - icon: "check"
+      title: "Answer"
+      text: "Claude asks first: your city, languages, name, contact, domain and event links. Then it builds, checks and hands over."
+
+covers:
+  heading: "What the skill covers"
+  text: "Ten steps, from the first question to the handover."
+  items:
+    - icon: "speech"
+      title: "Questions first"
+      text: "Nothing about you is guessed or copied from another site."
+    - icon: "building"
+      title: "A static site"
+      text: "Hugo with no theme and no npm, self-hosted fonts, hosted on GitHub Pages."
+    - icon: "flag"
+      title: "Anthropic's trademark rules"
+      text: "Community-run, never \"official\", no imitated logos."
+    - icon: "image"
+      title: "Plates and icons"
+      text: "The official city plates only whole. Line icons drawn for the site."
+    - icon: "eye-off"
+      title: "No tracking"
+      text: "No analytics and no embeds, so no cookie banner is needed."
+    - icon: "clipboard"
+      title: "The legal notice"
+      text: "What Austria, Germany and other countries require, and why to publish only that."
+    - icon: "shield"
+      title: "Security"
+      text: "Actions pinned to commits, least permissions, zizmor and gitleaks."
+    - icon: "check"
+      title: "Standards"
+      text: "WCAG 2.2 AA, phones to large screens, light and dark mode."
+    - icon: "flag"
+      title: "Checks before every deploy"
+      text: "A strict build and a link check, and no deploy while a `TODO` is open."
+    - icon: "send"
+      title: "The handover"
+      text: "A README, a changelog, and a list of what only you can do."
+
+leaves:
+  heading: "What it leaves out"
+  paragraphs:
+    - "The skill names Linda Mohamed as its author and says that she is a Claude Community Ambassador. That is all it says about her."
+    - "It does not include this site's legal notice. It explains which legal notice your site needs, depending on your country and on whether you act privately or in business, and points to the official sources. That part is guidance, not legal advice."
+  not_included:
+    - "No address"
+    - "No email address or phone number"
+    - "No booking link"
+    - "No photo"
+    - "No legal notice details"
+
+cta:
+  heading: "Build your chapter's site"
+  text: "Download the skill, open Claude Code, and answer its questions."
+  disclaimer: "Made by the community, not by Anthropic. This is not a website of Anthropic."
+---

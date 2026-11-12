@@ -16,12 +16,14 @@
     </button>
     <nav id="site-nav" class="site-nav" aria-label="{{ i18n "nav_label" }}">
       <ul>
-        <li><a href="{{ $home }}#about">{{ i18n "nav_about" }}</a></li>
-        <li><a href="{{ $home }}#formats">{{ i18n "nav_formats" }}</a></li>
-        <li><a href="{{ $home }}#meetups">{{ i18n "nav_meetups" }}</a></li>
-        <li><a href="{{ $home }}#hosting">{{ i18n "nav_hosting" }}</a></li>
-        <li><a href="{{ $home }}#speakers">{{ i18n "nav_speakers" }}</a></li>
-        <li><a href="{{ $home }}#contact">{{ i18n "nav_contact" }}</a></li>
+        {{- /* Real pages, not anchors on the start page. The current page gets aria-current. */}}
+        {{- $cur := . }}
+        {{- range slice (slice "about_path" "nav_about") (slice "formats_path" "nav_formats") (slice "prep_guide_path" "nav_host") (slice "speak_path" "nav_speak") (slice "models_path" "nav_models") (slice "claude_page_path" "nav_this_site") }}
+        {{- $label := i18n (index . 1) }}
+        {{- with site.GetPage (i18n (index . 0)) }}
+        <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur.RelPermalink }} aria-current="page"{{ end }}>{{ $label }}</a></li>
+        {{- end }}
+        {{- end }}
       </ul>
       {{- partial "lang-switch.html" . }}
     </nav>

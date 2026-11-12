@@ -1,5 +1,6 @@
 # claudecommunity.at: Claude Community Austria, Vienna chapter.
-# Hugo Extended 0.169.0. Layouts live in layouts/, no theme, no modules.
+# Hugo Extended 0.169.0. Layouts live in layouts/, no theme, no modules (one
+# mount for the Ambassador kit, see the end of this file).
 
 baseURL = "https://claudecommunity.at/"
 title = "Claude Community Austria"
@@ -83,3 +84,13 @@ disableKinds = ["taxonomy", "term", "rss"]
 
 [minify.tdewolff.html]
   keepWhitespace = false
+
+# The Ambassador kit (kit/) is served at /kit/ next to static/. Declaring a
+# mount replaces Hugo's default for that component, so static/ is listed too.
+[module]
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "kit"
+    target = "static/kit"

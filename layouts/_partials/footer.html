@@ -2,7 +2,14 @@
   <div class="container footer-inner">
     <div class="footer-about">
       <p class="footer-brand">Claude Community Austria</p>
-      <p>{{ i18n "footer_disclaimer" }}</p>
+      {{- /* The Ambassador kit sits next to the brand, the disclaimer below it. */}}
+      {{- with site.GetPage (i18n "kit_path") }}
+      <div class="footer-kit">
+        <p class="footer-kit-question">{{ i18n "footer_kit_question" }}</p>
+        <a class="button button-accent" href="{{ .RelPermalink }}">{{ i18n "footer_kit_button" }}</a>
+      </div>
+      {{- end }}
+      <p class="footer-disclaimer">{{ i18n "footer_disclaimer" }}</p>
     </div>
     <nav class="footer-nav" aria-label="{{ i18n "footer_nav_label" }}">
       <ul>

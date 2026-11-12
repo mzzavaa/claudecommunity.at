@@ -1,0 +1,82 @@
+{{- define "main" }}
+{{- $p := .Params }}
+{{- $plates := site.Params.brand_plates }}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <h1 id="page-title">{{ .Title }}</h1>
+    {{- with $p.lead }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- /* What the Claude Community is ------------------------------------------ */}}
+{{- with $p.about }}
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container two-col">
+    <div class="prose">
+      <h2 id="about-title">{{ .heading }}</h2>
+      {{- range .paragraphs }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+      {{- with .involved_heading }}
+      <h3>{{ . }}</h3>
+      {{- end }}
+      {{- range .involved }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+      <h3>{{ .austria_heading }}</h3>
+      {{- range .austria_paragraphs }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+    <aside class="side-card" aria-label="{{ .side_label }}">
+      <h3>{{ .online_heading }}</h3>
+      <ul class="link-list">
+        {{- range .online }}
+        <li><a href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+      <h3>{{ .sources_heading }}</h3>
+      <ul class="link-list link-list-small">
+        {{- range .sources }}
+        <li><a href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a></li>
+        {{- end }}
+      </ul>
+    </aside>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Organiser -------------------------------------------------------------- */}}
+{{- with $p.organiser }}
+<section id="organiser" class="section section-tint" aria-labelledby="organiser-title">
+  <div class="container organiser">
+    {{- /* Shown at 300 CSS px (200 on phones): 300/600/900 cover 1x to 3x. */}}
+    {{- $photo := "images/organiser/linda-mohamed-%d.%s" }}
+    {{- $sizes := "(max-width: 780px) 200px, 300px" }}
+    <picture>
+      <source type="image/webp" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "webp" | relURL }} {{ $w }}w{{ end }}">
+      <img class="organiser-photo" src="{{ printf $photo 600 "jpg" | relURL }}" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "jpg" | relURL }} {{ $w }}w{{ end }}" width="600" height="600" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
+    </picture>
+    <div class="prose">
+      <h2 id="organiser-title">{{ .heading }}</h2>
+      <p class="organiser-name">{{ .name }}</p>
+      <p class="organiser-role">{{ .role }}</p>
+      <p>{{ .intro }}</p>
+      <ul class="fact-list">
+        {{- range .facts }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
+      <p>{{ .claude_text | markdownify }}</p>
+      <p class="button-row">
+        {{- range .links }}
+        <a class="button button-secondary" href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a>
+        {{- end }}
+      </p>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- end }}

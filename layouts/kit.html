@@ -1,0 +1,96 @@
+{{- define "main" }}
+{{- /* Ambassador kit (layout: kit). The skill itself is kit/claude-community-chapter-site/
+     (mounted to /kit/ in hugo.toml); `make kit` writes the zip next to it. */}}
+{{- $p := .Params }}
+{{- $zip := "kit/claude-community-chapter-site.zip" | relURL }}
+{{- $md := "kit/claude-community-chapter-site/SKILL.md" | relURL }}
+<section class="hero hero-compact" aria-labelledby="kit-title">
+  <div class="container hero-inner hero-inner-text">
+    <div class="hero-text">
+      <p class="kicker">{{ $p.kicker }}</p>
+      <h1 id="kit-title">{{ .Title }}</h1>
+      <p class="hero-lead">{{ $p.lead }}</p>
+      <p class="button-row">
+        <a class="button button-primary" href="{{ $zip }}" download>{{ $p.zip_label }}</a>
+        <a class="button button-secondary" href="{{ $md }}">{{ $p.md_label }}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{{- with $p.how }}
+<section class="section" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="how-title">{{ .heading }}</h2>
+    </div>
+    <ol class="flow flow-4">
+      {{- range .steps }}
+      <li class="flow-step">
+        <span class="flow-icon">{{ partial "icon.html" .icon }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text | markdownify }}</p>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.covers }}
+<section class="section section-tint" aria-labelledby="covers-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="covers-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <ul class="cover-grid">
+      {{- range .items }}
+      <li class="cover-item">
+        <span class="icon-list-icon">{{ partial "icon.html" .icon }}</span>
+        <div>
+          <h3>{{ .title }}</h3>
+          <p>{{ .text | markdownify }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.leaves }}
+<section class="section" aria-labelledby="leaves-title">
+  <div class="container two-col">
+    <div class="prose">
+      <h2 id="leaves-title">{{ .heading }}</h2>
+      {{- range .paragraphs }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+    <aside class="side-card">
+      <span class="icon-badge">{{ partial "icon.html" "eye-off" }}</span>
+      <ul class="icon-list">
+        {{- range .not_included }}
+        <li><span class="icon-list-icon">{{ partial "icon.html" "check" }}</span><span>{{ . }}</span></li>
+        {{- end }}
+      </ul>
+    </aside>
+  </div>
+</section>
+{{- end }}
+
+<section class="section section-ink" aria-labelledby="kit-cta-title">
+  <div class="container">
+    <div class="prose">
+    <h2 id="kit-cta-title">{{ $p.cta.heading }}</h2>
+    <p class="lead">{{ $p.cta.text }}</p>
+    <p class="button-row">
+      <a class="button button-accent" href="{{ $zip }}" download>{{ $p.zip_label }}</a>
+      <a class="button button-outline-light" href="{{ $md }}">{{ $p.md_label }}</a>
+    </p>
+    <p class="note">{{ $p.cta.disclaimer }}</p>
+  </div>
+  </div>
+</section>
+{{- end }}

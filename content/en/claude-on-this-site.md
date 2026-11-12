@@ -19,6 +19,8 @@ This site is built and maintained in Claude Code. The visuals were made in Claud
 - Built the community voting and its tests.
 - Built the wider layout for large screens, the dark mode with its light and dark switch, and links to other sites that open in a new tab.
 - Built the [meetup preparation guide](/prep-guide/) with its own line icons.
+- Rebuilt the start page with diagrams and icons, and gave the header real pages instead of anchors.
+- Wrote the skill in the [Ambassador kit](/ambassador-kit/), so other chapters can build a site like this one.
 - Set up the checks that run before every deploy: a strict build, a link check, the vote server tests, a workflow audit and a secret scan.
 - Keeps Hugo and the GitHub Actions up to date.
 

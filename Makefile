@@ -17,7 +17,7 @@ PORT   ?= 1314
 BIND   ?= 127.0.0.1
 
 .DEFAULT_GOAL := help
-.PHONY: help dev serve build check linkcheck placeholders assets neutral-assets audit secrets preflight version clean
+.PHONY: help dev serve build check linkcheck placeholders assets neutral-assets audit secrets preflight version clean kit
 
 help: ## List available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sort | \
@@ -44,6 +44,10 @@ check: ## Build, fail on any warning/deprecation/error, then check every interna
 		echo ">> FAIL: warnings/deprecations/errors found"; exit 1; \
 	else echo ">> OK: clean build"; fi
 	@$(MAKE) --no-print-directory linkcheck
+	@$(PYTHON) scripts/kit-zip.py --check
+
+kit: ## Rebuild the Ambassador kit zip from kit/claude-community-chapter-site/ (make check fails while it is out of date)
+	@$(PYTHON) scripts/kit-zip.py
 
 linkcheck: ## Check that every internal href/src in public/ resolves (including #fragments)
 	@$(PYTHON) scripts/linkcheck.py public

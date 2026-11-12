@@ -1,0 +1,44 @@
+{{- define "main" }}
+{{- $p := .Params }}
+{{- $plates := site.Params.brand_plates }}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <h1 id="page-title">{{ .Title }}</h1>
+    {{- with $p.lead }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- /* Formats ---------------------------------------------------------------- */}}
+{{- with $p.formats }}
+<section id="formats" class="section section-tint" aria-labelledby="formats-title">
+  <div class="container">
+    <div class="prose section-head">
+      <h2 id="formats-title">{{ .heading }}</h2>
+      <p>{{ .intro | markdownify }}</p>
+    </div>
+    <ul class="format-grid">
+      {{- range .items }}
+      <li id="format-{{ .slug }}" class="format-card{{ if not $plates }} format-card-text{{ end }}">
+        {{- if $plates }}
+        {{- partial "plate.html" (dict "slug" (printf "vienna-%s" .slug) "alt" .image_alt "sizes" "(max-width: 780px) 72px, 340px") }}
+        {{- end }}
+        <div class="format-body">
+          <h3>{{ .name }}</h3>
+          <p>{{ .text | markdownify }}</p>
+          <p class="format-sources">{{ i18n "sources" }}:
+            {{- range $i, $s := .sources }}{{ if $i }},{{ end }} <a href="{{ $s.url }}"{{ if partial "is-external.html" $s.url }} target="_blank"{{ end }}>{{ $s.label }}</a>{{ end }}
+          </p>
+        </div>
+      </li>
+      {{- end }}
+      <li class="format-card format-card-note">
+        <p class="format-note-text">{{ .note }}</p>
+        <p class="button-row"><a class="button button-primary" href="{{ site.Home.RelPermalink }}#take-part">{{ .note_link }}</a></p>
+      </li>
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- end }}

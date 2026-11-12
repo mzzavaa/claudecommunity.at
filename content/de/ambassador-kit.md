@@ -1,0 +1,78 @@
+---
+title: "Eine Website für Ihren Standort"
+translationKey: "ambassador-kit"
+layout: "kit"
+description: "Ein kostenloser Skill für Claude Code, der eine sichere, community-geführte Website für einen Claude-Community-Standort in Ihrer Stadt baut, wie diese hier, mit Ihren Daten und keinen anderen."
+kicker: "Für Claude Community Ambassadors"
+lead: "Diese Website wurde mit Claude Code gebaut. Der Skill dahinter ist frei nutzbar: Claude Code baut damit eine Website wie diese für Ihre Stadt, mit Ihren Daten und keinen von uns."
+zip_label: "Skill herunterladen (.zip)"
+md_label: "SKILL.md lesen"
+
+how:
+  heading: "So nutzen Sie ihn"
+  steps:
+    - icon: "download"
+      title: "Herunterladen"
+      text: "Laden Sie die ZIP-Datei herunter und entpacken Sie sie. Sie enthält einen Ordner mit einer Datei, `SKILL.md`, auf Englisch."
+    - icon: "clipboard"
+      title: "Installieren"
+      text: "Legen Sie den Ordner in `~/.claude/skills/`, um ihn in jedem Projekt zu nutzen, oder in `.claude/skills/` in einem neuen Projektordner."
+    - icon: "speech"
+      title: "Fragen"
+      text: "Öffnen Sie Claude Code in diesem Ordner und schreiben Sie: „Build a website for the Claude Community chapter in my city.“"
+    - icon: "check"
+      title: "Antworten"
+      text: "Claude fragt zuerst: Stadt, Sprachen, Name, Kontakt, Domain und Event-Links. Dann baut es, prüft und übergibt."
+
+covers:
+  heading: "Was der Skill abdeckt"
+  text: "Zehn Schritte, von der ersten Frage bis zur Übergabe."
+  items:
+    - icon: "speech"
+      title: "Zuerst Fragen"
+      text: "Nichts über Sie wird geraten oder von einer anderen Website übernommen."
+    - icon: "building"
+      title: "Eine statische Website"
+      text: "Hugo ohne Theme und ohne npm, selbst gehostete Schriften, gehostet auf GitHub Pages."
+    - icon: "flag"
+      title: "Die Markenregeln von Anthropic"
+      text: "Community-geführt, nie „offiziell“, keine nachgeahmten Logos."
+    - icon: "image"
+      title: "Grafiken und Icons"
+      text: "Die offiziellen Stadt-Grafiken nur vollständig. Eigene Strich-Icons für die Website."
+    - icon: "eye-off"
+      title: "Kein Tracking"
+      text: "Keine Analyse und keine eingebetteten Inhalte, daher kein Cookie-Banner nötig."
+    - icon: "clipboard"
+      title: "Das Impressum"
+      text: "Was Österreich, Deutschland und andere Länder verlangen, und warum nur das veröffentlicht wird."
+    - icon: "shield"
+      title: "Sicherheit"
+      text: "Actions auf Commits festgelegt, minimale Rechte, zizmor und gitleaks."
+    - icon: "check"
+      title: "Standards"
+      text: "WCAG 2.2 AA, vom Handy bis zum großen Bildschirm, heller und dunkler Modus."
+    - icon: "flag"
+      title: "Prüfungen vor jeder Veröffentlichung"
+      text: "Ein strenger Build und eine Linkprüfung, und keine Veröffentlichung, solange ein `TODO` offen ist."
+    - icon: "send"
+      title: "Die Übergabe"
+      text: "Ein README, ein Changelog und eine Liste dessen, was nur Sie erledigen können."
+
+leaves:
+  heading: "Was er weglässt"
+  paragraphs:
+    - "Der Skill nennt Linda Mohamed als Autorin und sagt, dass sie Claude Community Ambassador ist. Mehr sagt er über sie nicht."
+    - "Er enthält nicht das Impressum dieser Website. Er erklärt, welches Impressum Ihre Website braucht, je nach Land und danach, ob Sie privat oder geschäftlich handeln, und verweist auf die offiziellen Quellen. Dieser Teil ist eine Orientierung, keine Rechtsberatung."
+  not_included:
+    - "Keine Adresse"
+    - "Keine E-Mail-Adresse und keine Telefonnummer"
+    - "Kein Buchungslink"
+    - "Kein Foto"
+    - "Keine Angaben aus dem Impressum"
+
+cta:
+  heading: "Bauen Sie die Website für Ihren Standort"
+  text: "Laden Sie den Skill herunter, öffnen Sie Claude Code und beantworten Sie seine Fragen."
+  disclaimer: "Von der Community gemacht, nicht von Anthropic. Dies ist keine Website von Anthropic."
+---

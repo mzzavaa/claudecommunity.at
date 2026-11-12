@@ -19,6 +19,8 @@ Diese Website wird in Claude Code gebaut und gepflegt. Die Grafiken entstanden i
 - Die Abstimmung der Community und ihre Tests gebaut.
 - Das breitere Layout für große Bildschirme gebaut, den Dunkelmodus mit seinem Schalter für hell und dunkel, und Links zu anderen Websites, die in einem neuen Tab öffnen.
 - Den [Leitfaden zur Meetup-Vorbereitung](/de/vorbereitung/) mit eigenen Strich-Icons gebaut.
+- Die Startseite mit Diagrammen und Icons neu gebaut und der Kopfzeile echte Seiten statt Sprungmarken gegeben.
+- Den Skill im [Ambassador-Kit](/de/ambassador-kit/) geschrieben, damit andere Standorte eine Website wie diese bauen können.
 - Die Prüfungen eingerichtet, die vor jeder Veröffentlichung laufen: ein strenger Build, eine Linkprüfung, die Tests des Abstimmungsdienstes, eine Prüfung der Workflows und eine Suche nach Zugangsdaten.
 - Hält Hugo und die GitHub Actions aktuell.
 

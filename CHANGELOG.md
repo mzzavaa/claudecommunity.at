@@ -1,5 +1,27 @@
 # claudecommunity.at
 
+## v2.0  Visual-Home-Ambassador-Kit  ·  12.11.2026
+A shorter, visual start page, real pages in the header, and a kit for other
+Ambassadors.
+- Start page rebuilt: a compact hero, three ways to take part (attend, speak,
+  host), how a meetup comes together in five steps with icons, the evening as
+  a bar from the prep guide agenda, the community in short with three
+  figures and the format plates as tiles, the organiser in short, contact
+  tiles. About 4,200 px tall on a 1440 px screen.
+- New pages: About (the Claude Community, Austria, the full organiser
+  profile), Formats, and Speak (what you can submit, from submission to
+  stage). EN and DE. Their copy moved from the start page unchanged.
+- Header links real pages instead of anchors on the start page: About,
+  Formats, Host, Speak, Models, This site, with the current page marked.
+  The menu button takes over from 1100 px down.
+- Ambassador kit: the skill `claude-community-chapter-site` for Claude Code,
+  as SKILL.md and zip at /kit/, and a page explaining it. It holds Linda's
+  name and Ambassador title and nothing else of hers, and explains which
+  legal notice a chapter site needs instead of copying this one.
+- Footer: "Are you a Claude Community Ambassador?" with a button to the kit,
+  next to the brand, and the disclaimer below it.
+- `make kit` and a check in `make check` that the zip matches the skill.
+
 ## v1.11  Vienna-Chapter-Launch  ·  12.11.2026
 - New page "What Claude does on this site" (DE "Was Claude auf dieser Seite
   macht"), from the draft of 11.11.2026, brought up to date with v1.6 to

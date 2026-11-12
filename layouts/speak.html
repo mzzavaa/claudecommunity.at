@@ -1,0 +1,76 @@
+{{- define "main" }}
+{{- /* Speak at a meetup (layout: speak). All text in the front matter. */}}
+{{- $p := .Params }}
+{{- $vote := site.Params.vote_api }}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <div class="prose">
+    <h1 id="page-title">{{ .Title }}</h1>
+    <p class="lead">{{ $p.lead }}</p>
+    <p>{{ $p.intro }}</p>
+    <p class="button-row"><a class="button button-primary" href="{{ site.Params.sessionize_url }}" target="_blank">{{ $p.submit_label }}</a></p>
+    </div>
+  </div>
+</section>
+
+{{- with $p.kinds }}
+<section class="section" aria-labelledby="kinds-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="kinds-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <ul class="kind-grid">
+      {{- range .items }}
+      <li class="tool-card">
+        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
+        <h3>{{ .title }}</h3>
+        {{- with .length }}<p class="kind-length">{{ . }}</p>{{ end }}
+        <p>{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- with $p.steps }}
+<section class="section section-tint" aria-labelledby="steps-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="steps-title">{{ .heading }}</h2>
+    </div>
+    <ol class="process">
+      {{- range $i, $s := .items }}
+      <li class="process-step">
+        <span class="process-marker" aria-hidden="true">{{ partial "icon.html" $s.icon }}</span>
+        <div class="process-card">
+          <p class="process-when"><span class="process-number">{{ add $i 1 }}</span></p>
+          <h3>{{ $s.title }}</h3>
+          <p>{{ if and $vote $s.text_vote }}{{ $s.text_vote | markdownify }}{{ else }}{{ $s.text | markdownify }}{{ end }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- end }}
+
+<section class="section section-ink" aria-labelledby="speak-cta-title">
+  <div class="container">
+    <div class="prose">
+    <h2 id="speak-cta-title">{{ $p.cta.heading }}</h2>
+    <p class="lead">{{ $p.cta.text }}</p>
+    <p class="button-row">
+      <a class="button button-accent" href="{{ site.Params.sessionize_url }}" target="_blank">{{ $p.submit_label }}</a>
+      {{- if $vote }}
+      {{- with site.GetPage (i18n "vote_path") }}
+      <a class="button button-outline-light" href="{{ .RelPermalink }}">{{ $p.cta.vote_label }}</a>
+      {{- end }}
+      {{- end }}
+      <a class="button button-outline-light" href="{{ partial "mailto.html" (dict "subject" $p.cta.subject) }}">{{ $p.cta.question_label }}</a>
+    </p>
+  </div>
+  </div>
+</section>
+{{- end }}
