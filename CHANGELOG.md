@@ -1,5 +1,18 @@
 # claudecommunity.at
 
+## v1.10  Vienna-Chapter-Launch  ·  12.11.2026
+- Prep guide rebuilt as its own page layout: a terracotta header with the
+  whole Meetup plate, the three places (call, Sessionize, Luma), a numbered
+  timeline with an icon per step and who each step is for, the two role
+  cards, what we need from the host, the agenda and a contact band. EN and DE.
+- Agenda now the AWS User Group Vienna one, TODO removed: doors 17:00,
+  welcome 18:00, host introduction 18:10, talk 1 18:20, break 19:00,
+  talk 2 19:20, networking from 20:00.
+- Own line icons (`layouts/_partials/icon.html`). No Claude logo, nothing cut
+  out of the plates.
+- Fixed light mode muted text: `--muted` referred to itself and fell back to
+  the body colour.
+
 ## v1.9  Vienna-Chapter-Launch  ·  12.11.2026
 - Contact address is now letstalk@lindamohamed.com instead of
   hello@lindamohamed.com, so community mail is told apart from business

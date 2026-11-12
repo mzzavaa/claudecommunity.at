@@ -1,0 +1,171 @@
+{{- define "main" }}
+{{- /* Meetup preparation guide (layout: prep-guide). Everything comes from
+     the front matter, so the English and German pages share this layout.
+     Icons: layouts/_partials/icon.html. The Meetup plate is shown whole and
+     only when params.brand_plates is on. */}}
+{{- $p := .Params }}
+{{- $plates := site.Params.brand_plates }}
+{{- $who := $p.who }}
+
+<section class="hero" aria-labelledby="prep-title">
+  <div class="container hero-inner{{ if not $plates }} hero-inner-text{{ end }}">
+    <div class="hero-text">
+      {{- with $p.kicker }}
+      <p class="kicker">{{ . }}</p>
+      {{- end }}
+      <h1 id="prep-title">{{ .Title }}</h1>
+      <p class="hero-lead">{{ $p.lead }}</p>
+      <p class="button-row">
+        <a class="button button-primary" href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ $p.contact.booking_label }}</a>
+        <a class="button button-secondary" href="#agenda">{{ $p.agenda.heading }}</a>
+      </p>
+    </div>
+    {{- if $plates }}
+    <div class="hero-plate">
+      {{- partial "plate.html" (dict "slug" "vienna-meetup" "alt" $p.image_alt "sizes" "(max-width: 780px) 80vw, (min-width: 1920px) 620px, (min-width: 1440px) 540px, 460px" "eager" true) }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+
+{{- /* The three tools ------------------------------------------------------ */}}
+{{- with $p.tools }}
+<section class="section" aria-labelledby="tools-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="tools-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <ul class="tool-grid">
+      {{- range .items }}
+      {{- $href := cond (eq .link "booking") site.Params.booking_15min (cond (eq .link "luma") site.Params.luma_url site.Params.sessionize_url) }}
+      <li class="tool-card">
+        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <p class="tool-link"><a href="{{ $href }}"{{ if partial "is-external.html" $href }} target="_blank"{{ end }}>{{ .label }}</a></p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- /* The process ---------------------------------------------------------- */}}
+{{- with $p.process }}
+<section class="section section-tint" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="process-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <ol class="process">
+      {{- range $i, $s := .steps }}
+      <li class="process-step">
+        <span class="process-marker" aria-hidden="true">{{ partial "icon.html" $s.icon }}</span>
+        <div class="process-card">
+          <p class="process-when"><span class="process-number">{{ add $i 1 }}</span> {{ $s.when }}</p>
+          <h3>{{ $s.title }}</h3>
+          {{- range $s.paragraphs }}
+          <p>{{ . | markdownify }}</p>
+          {{- end }}
+          {{- with $s.who }}
+          <p class="process-who"><span class="visually-hidden">{{ $who.label }}: </span>
+            {{- range $k := . }}<span class="tag tag-{{ $k }}">{{ index $who $k }}</span>{{ end }}
+          </p>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Who handles what ----------------------------------------------------- */}}
+{{- with $p.roles }}
+<section class="section" aria-labelledby="roles-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="roles-title">{{ .heading }}</h2>
+    </div>
+    <div class="role-grid">
+      {{- range .groups }}
+      <div class="role-card role-card-{{ .key }}">
+        <p class="role-tag"><span class="tag tag-{{ .key }}">{{ index $who .key }}</span></p>
+        <h3>{{ .title }}</h3>
+        <ul class="icon-list">
+          {{- range .items }}
+          <li>
+            <span class="icon-list-icon">{{ partial "icon.html" .icon }}</span>
+            <span>{{ .text | markdownify }}{{ with .note }}<span class="icon-list-note">{{ . | markdownify }}</span>{{ end }}</span>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* What we need from you ----------------------------------------------- */}}
+{{- with $p.needs }}
+<section class="section section-tint" aria-labelledby="needs-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="needs-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <ul class="need-grid">
+      {{- range .items }}
+      <li class="need-card">
+        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
+        <p>{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Agenda --------------------------------------------------------------- */}}
+{{- with $p.agenda }}
+<section id="agenda" class="section" aria-labelledby="agenda-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="agenda-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <ol class="agenda">
+      {{- range .items }}
+      <li class="agenda-row{{ with .kind }} agenda-{{ . }}{{ end }}">
+        <span class="agenda-time">{{ .time }}</span>
+        <span class="agenda-icon">{{ partial "icon.html" .icon }}</span>
+        <span class="agenda-label">{{ .label }}{{ with .detail }}<span class="agenda-detail">{{ . }}</span>{{ end }}</span>
+      </li>
+      {{- end }}
+    </ol>
+    {{- range .notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- /* Contact -------------------------------------------------------------- */}}
+{{- with $p.contact }}
+<section class="section section-ink" aria-labelledby="prep-contact-title">
+  <div class="container">
+    <div class="prose">
+    <h2 id="prep-contact-title">{{ .heading }}</h2>
+    <p class="lead">{{ .text }}</p>
+    <p class="button-row">
+      <a class="button button-accent" href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .booking_label }}</a>
+      <a class="button button-outline-light" href="{{ partial "mailto.html" (dict "subject" .subject) }}">{{ .email_label }}</a>
+    </p>
+    </div>
+  </div>
+</section>
+{{- end }}
+{{- end }}

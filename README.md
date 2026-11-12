@@ -98,7 +98,9 @@ After a round: `make sessions ... CLOSED=1`, and delete the round's votes within
 
 ## Meetup preparation guide
 
-`/prep-guide/` (EN) and `/de/vorbereitung/` (DE), adapted from the prep guide on awscommunity.at: timeline, who handles what, what we need from the host, agenda, contact. Linked from the sponsors section and the footer. It does not say who pays for food and drinks: that is agreed with each host. The contact block at the bottom comes from `contact` in the front matter (rendered by `layouts/page.html`).
+`/prep-guide/` (EN) and `/de/vorbereitung/` (DE), adapted from the prep guide on awscommunity.at, with its own layout `layouts/prep-guide.html` (`layout: prep-guide`). All text sits in the front matter, in the same structure in both languages: `tools` (call, Sessionize, Luma), `process` (five timeline steps, each tagged with who it is for via `who`), `roles`, `needs`, `agenda` and `contact`. The header shows the whole Meetup plate when `brand_plates` is on. The agenda is the AWS User Group Vienna one (awscommunity.at prep guide): doors 17:00, welcome 18:00, host introduction 18:10, talk 1 18:20 to 19:00, talk 2 19:20 to 20:00, networking from 20:00. The AWS page leaves 19:00 to 19:20 unnamed; here it is called a break. It does not say who pays for food and drinks: that is agreed with each host.
+
+Icons: `layouts/_partials/icon.html`, line icons drawn for this site (24 px grid, `currentColor`), called as `partial "icon.html" "calendar"`. They are not the Claude logo and not cut out of the plates: the plates are only used whole.
 
 ## Brand plates switch
 
