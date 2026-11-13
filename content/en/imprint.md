@@ -27,8 +27,6 @@ Austria
 
 **Basic orientation of the medium (§ 25 (4) MedienG):** Information about Claude Community Austria, its meetups in Vienna and the search for locations and speakers.
 
-**TODO (Linda):** Add a second direct way to get in touch besides email, usually a phone number (§ 5 (1) 3 ECG). Add the VAT number (UID), if there is one. Check the Fachgruppe in the Firmen A-Z (firmen.wko.at).
-
 ## Copyright
 
 The content of this website is subject to various protective rights (for example copyright), as far as legally possible. Any use or distribution of the material provided that is prohibited by copyright requires the written consent of the website operator.

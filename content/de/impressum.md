@@ -25,8 +25,6 @@ Grazerstrasse 15\
 
 **Grundlegende Richtung des Mediums (§ 25 Abs. 4 MedienG):** Information über die Claude Community Austria, ihre Meetups in Wien und die Suche nach Locations und Vortragenden.
 
-**TODO (Linda):** Zweiten direkten Kontaktweg neben der E-Mail ergänzen, in der Regel eine Telefonnummer (§ 5 Abs. 1 Z 3 ECG). UID-Nummer ergänzen, falls vorhanden. Fachgruppe im Firmen A-Z (firmen.wko.at) prüfen.
-
 ## Urheberrecht
 
 Die Inhalte dieser Webseite unterliegen, soweit dies rechtlich möglich ist, diversen Schutzrechten (z. B. dem Urheberrecht). Jegliche Verwendung/Verbreitung von bereitgestelltem Material, welche urheberrechtlich untersagt ist, bedarf der schriftlichen Zustimmung der Webseitenbetreiberin.

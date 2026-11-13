@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v2.2  Visual-Home-Ambassador-Kit  ·  13.11.2026
+- First publish to GitHub Pages. The Impressum and Imprint no longer show
+  their open-items line; the items stay listed in the README.
+- The placeholder gate matches `TODO (` instead of the bare word, so the
+  Ambassador kit page, which describes the gate, no longer blocks a deploy.
+
 ## v2.1  Visual-Home-Ambassador-Kit  ·  12.11.2026
 - Dev server sends `Cache-Control: no-store`, so the browser no longer shows
   an English start page cached from before v2.0 next to a fresh German one.

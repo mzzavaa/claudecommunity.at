@@ -52,8 +52,8 @@ kit: ## Rebuild the Ambassador kit zip from kit/claude-community-chapter-site/ (
 linkcheck: ## Check that every internal href/src in public/ resolves (including #fragments)
 	@$(PYTHON) scripts/linkcheck.py public
 
-placeholders: ## Fail if a built page still shows a TODO line (the deploy workflow runs this after make check)
-	@if grep -rIl --include='*.html' 'TODO' public/; then \
+placeholders: ## Fail if a built page still shows a 'TODO (name):' line (the deploy workflow runs this after make check)
+	@if grep -rIl --include='*.html' 'TODO (' public/; then \
 		echo ">> FAIL: the pages above still show TODO placeholders. Fill them in before deploying (README.md, Still a placeholder)."; exit 1; \
 	else echo ">> OK: no TODO placeholders in public/"; fi
 
