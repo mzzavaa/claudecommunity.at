@@ -1,15 +1,18 @@
-{{- /* Every way to reach one organizer: email, the 15-minute call (Linda) and
-     the social profiles. Data: data/people.json.
+{{- /* Every way to reach one organizer: a row of icons (website, email, social
+     profiles) and, for Linda, the 15-minute call. Data: data/people.json.
      Call: partial "person-links.html" (dict "who" "linda" "subject" "...") */}}
 {{- $x := index hugo.Data.people .who }}
 <div class="person-links">
-  <a class="person-link" href="{{ partial "mailto.html" (dict "to" (index site.Params $x.email) "subject" .subject) }}">{{ partial "icon.html" "send" }}<span>{{ i18n $x.email_label }}</span></a>
-  {{- if $x.booking }}
-  <a class="person-link" href="{{ site.Params.booking_15min }}" target="_blank">{{ partial "icon.html" "phone-call" }}<span>{{ i18n "quick_question" }}</span></a>
-  {{- end }}
   <ul class="person-social">
+    {{- with $x.website }}
+    <li><a href="{{ . }}" target="_blank" title="{{ i18n "website" }}" aria-label="{{ $x.name }}, {{ i18n "website" }}">{{ partial "icon.html" "globe" }}</a></li>
+    {{- end }}
+    <li><a href="{{ partial "mailto.html" (dict "to" (index site.Params $x.email) "subject" .subject) }}" title="{{ i18n $x.email_label }}" aria-label="{{ i18n $x.email_label }}">{{ partial "icon.html" "mail" }}</a></li>
     {{- range $x.links }}
     <li><a href="{{ .url }}" target="_blank" title="{{ .label }}" aria-label="{{ $x.name }}, {{ .label }}">{{ partial "icon.html" .icon }}</a></li>
     {{- end }}
   </ul>
+  {{- if $x.booking }}
+  <a class="person-link" href="{{ site.Params.booking_15min }}" target="_blank">{{ partial "icon.html" "phone-call" }}<span>{{ i18n "quick_question" }}</span></a>
+  {{- end }}
 </div>

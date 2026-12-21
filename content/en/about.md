@@ -55,18 +55,11 @@ organizer:
     - "Speaker at AWS re:Invent 2024 and 2025, AWS Summit Berlin and WeAreDevelopers"
     - "Teaches AI Solutions Engineering at FH Burgenland from autumn 2026"
   claude_text: "On Claude, she publishes a [Claude overview](https://www.lindamohamed.com/claude-overview) based on her FH Burgenland course slides and writes about [her Claude Code workflow](https://www.lindamohamed.com/blog/claude-limits-workaround-notion-workflow)."
-  links:
-    - label: "lindamohamed.com"
-      url: "https://www.lindamohamed.com/about"
-    - label: "LinkedIn"
-      url: "https://www.linkedin.com/in/linda-mohamed/"
 
 co_organizer:
   heading: "Co-organizer"
   name: "Daniel Baumgartner"
   photo: "images/organizer/daniel-baumgartner"
   photo_alt: "Portrait of Daniel Baumgartner"
-  text: "Daniel organizes the Claude Community events in Vienna together with Linda and co-hosts them. Like Linda, he is a volunteer."
-  link_label: "Daniel on LinkedIn"
-  link: "https://www.linkedin.com/in/daniel-baumgartner-at-vie/"
+  text: "Daniel supports the events of the Claude Community in Vienna as co-organizer. He finds venues, helps select the speakers and takes care of the organization around each event."
 ---
