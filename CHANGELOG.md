@@ -1,5 +1,13 @@
 # claudecommunity.at
 
+## v3.20  ·  December 22, 2026
+Who Linda is, back in place. Source: Linda, December 22, 2026.
+- The line "Claude Community Ambassador, Independent AI & Cloud Consultant and
+  AWS Community Hero, based in Vienna" is back on the start page and the About
+  page. v3.19 had shortened it.
+- The host cards of the event page say who the two are, not what each of them
+  does on the evening.
+
 ## v3.19  ·  December 22, 2026
 Both organizers with the same weight. Source: Linda, December 22, 2026.
 - Start page and About page draw both profiles from one template,

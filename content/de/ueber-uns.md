@@ -42,11 +42,11 @@ organizers_heading: "Organisationsteam"
 organizers:
   - who: "linda"
     name: "Linda Mohamed"
-    role: "Organisatorin, Claude Ambassador"
+    role: "Claude Community Ambassador, selbständige AI & Cloud Consultant und AWS Community Hero in Wien."
     photo: "images/organizer/linda-mohamed"
     photo_large: "images/organizer/linda-mohamed-600"
     photo_alt: "Porträt von Linda Mohamed"
-    intro: "Linda ist selbständige AI & Cloud Consultant mit mehr als 13 Jahren Erfahrung in Softwareentwicklung, Product Ownership, Automatisierung, Cloud-Plattformen und Enterprise Consulting."
+    intro: "Linda hat mehr als 13 Jahre Erfahrung in Softwareentwicklung, Product Ownership, Automatisierung, Cloud-Plattformen und Enterprise Consulting."
     facts:
       - "[Claude Community Ambassador](https://claude.com/community/ambassadors) für Wien"
       - "AWS Community Hero seit 2023"
