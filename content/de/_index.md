@@ -12,6 +12,8 @@ mail:
     body: "Bitte informieren Sie mich, sobald die Anmeldung zum ersten Claude Community Meetup in Wien offen ist."
   question:
     subject: "Frage: Claude Community Wien"
+  ambassador:
+    subject: "An die Claude Ambassador in Wien"
 
 hero:
   chapter: "Erster Standort: Wien"
@@ -90,7 +92,9 @@ organiser:
 
 contact:
   heading: "Kontakt"
-  text: "Fragen per E-Mail. Wenn Sie ein Meetup ausrichten oder mitveranstalten möchten, buchen Sie einen Termin mit Linda. Vorträge und Workshops laufen über Sessionize."
+  text: "Fragen beantwortet Daniel per E-Mail. Wenn Sie ein Meetup ausrichten oder mitveranstalten möchten, buchen Sie einen Termin. Vorträge und Workshops laufen über Sessionize. Wenn Sie eine Claude Ambassador suchen, schreiben Sie an Linda."
+  question_label: "Frage an Daniel per E-Mail"
+  ambassador_label: "E-Mail an Linda, Claude Ambassador"
   booking_label: "Termin zum Gastgeben buchen"
   talk_label: "Vortrag oder Workshop auf Sessionize einreichen"
 ---

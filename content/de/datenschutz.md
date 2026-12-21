@@ -72,7 +72,7 @@ Speicherdauer: Die Stimmen werden gelöscht, wenn die Abstimmungsrunde vorbei is
 
 ## Kontaktaufnahme per E-Mail
 
-Wenn Sie mir schreiben, etwa mit einer Frage oder zum Ausrichten eines Meetups, werden Name, E-Mail-Adresse und Inhalt Ihrer Nachricht verarbeitet, um Ihre Anfrage zu beantworten und eine daraus entstehende Zusammenarbeit abzuwickeln.
+Wenn Sie mir schreiben, etwa mit einer Frage oder zum Ausrichten eines Meetups, werden Name, E-Mail-Adresse und Inhalt Ihrer Nachricht verarbeitet, um Ihre Anfrage zu beantworten und eine daraus entstehende Zusammenarbeit abzuwickeln. Die Schaltflächen "E-Mail an Daniel" führen zum Postfach des Co-Organisators Daniel Baumgartner bei GMX.
 
 Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO bei vertraglichen oder vorvertraglichen Anliegen, sonst Art. 6 Abs. 1 lit. f DSGVO.
 

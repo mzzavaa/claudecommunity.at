@@ -20,7 +20,7 @@ tools:
   items:
     - icon: "phone-call"
       title: "A call"
-      text: "To host or co-host a meetup, book a call with Linda. That is where date, venue and the details are agreed."
+      text: "To host or co-host a meetup, book a call. That is where date, venue and the details are agreed."
       link: "booking"
       label: "Book a call about hosting"
     - icon: "clipboard"
@@ -158,8 +158,8 @@ agenda:
 
 contact:
   heading: "Questions?"
-  text: "To plan hosting, book a call with Linda. For questions, write an email."
-  email_label: "Ask a question by email"
+  text: "To plan hosting, book a call. For questions, write to Daniel."
+  email_label: "Email Daniel"
   booking_label: "Book a call about hosting"
   subject: "Question: Claude Community Vienna"
 ---
