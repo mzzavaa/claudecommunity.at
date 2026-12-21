@@ -2,8 +2,8 @@
 title: "About"
 translationKey: "about"
 layout: "about"
-description: "What the Claude Community is, how to get involved, and who organises Claude Community Austria in Vienna."
-lead: "Claude Community Austria, the community it belongs to, and who organises it."
+description: "What the Claude Community is, how to get involved, and who organizes Claude Community Austria in Vienna."
+lead: "Claude Community Austria, the community it belongs to, and who organizes it."
 
 about:
   heading: "What the Claude Community is"
@@ -19,7 +19,7 @@ about:
   austria_heading: "Claude Community Austria"
   austria_paragraphs:
     - "On 4 October 2026, the global calendar listed no event in Austria. The nearest cities with Claude Community Events are Budapest, Munich and Nuremberg."
-    - "Claude Community Austria starts in Vienna. It is community-run and organised by Linda Mohamed, a [Claude Community Ambassador](https://claude.com/community/ambassadors), together with Daniel Baumgartner as co-organiser."
+    - "Claude Community Austria starts in Vienna. It is community-run and organized by Linda Mohamed, a [Claude Community Ambassador](https://claude.com/community/ambassadors), together with Daniel Baumgartner as co-organizer."
   side_label: "Links and sources"
   online_heading: "Join online"
   online:
@@ -39,7 +39,7 @@ about:
       url: "https://luma.com/claudecommunity"
 
 organiser:
-  heading: "Organiser"
+  heading: "Organizer"
   name: "Linda Mohamed"
   role: "Claude Community Ambassador, Independent AI & Cloud Consultant and AWS Community Hero, based in Vienna."
   photo_alt: "Portrait of Linda Mohamed"
@@ -50,8 +50,8 @@ organiser:
     - "Leader of the AWS User Group Vienna since 2020, grew it to more than 2,000 members"
     - "Founded and leads the AWS Women's User Group Vienna"
     - "Supports the Platform Engineering Vienna meetup"
-    - "Vice chairwoman of the funding advisory board of netidee, Austria's internet funding programme"
-    - "Founding member of Förderverein AWS Community DACH e.V., the non-profit that organises AWS Community Day DACH"
+    - "Vice chairwoman of the funding advisory board of netidee, Austria's internet funding program"
+    - "Founding member of Förderverein AWS Community DACH e.V., the non-profit that organizes AWS Community Day DACH"
     - "Speaker at AWS re:Invent 2024 and 2025, AWS Summit Berlin and WeAreDevelopers"
     - "Teaches AI Solutions Engineering at FH Burgenland from autumn 2026"
   claude_text: "On Claude, she publishes a [Claude overview](https://www.lindamohamed.com/claude-overview) based on her FH Burgenland course slides and writes about [her Claude Code workflow](https://www.lindamohamed.com/blog/claude-limits-workaround-notion-workflow)."
@@ -62,11 +62,11 @@ organiser:
       url: "https://www.linkedin.com/in/linda-mohamed/"
 
 co_organiser:
-  heading: "Co-organiser"
+  heading: "Co-organizer"
   name: "Daniel Baumgartner"
   photo: "images/organiser/daniel-baumgartner"
   photo_alt: "Portrait of Daniel Baumgartner"
-  text: "Daniel organises the Claude Community events in Vienna together with Linda and co-hosts them. Like Linda, he is a volunteer."
+  text: "Daniel organizes the Claude Community events in Vienna together with Linda and co-hosts them. Like Linda, he is a volunteer."
   link_label: "Daniel on LinkedIn"
   link: "https://www.linkedin.com/in/daniel-baumgartner-at-vie/"
 ---

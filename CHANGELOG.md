@@ -1,5 +1,17 @@
 # claudecommunity.at
 
+## v3.12  ·  21.12.2026
+American spelling in the English text of the site. Source: Linda, 21.12.2026.
+- The English pages were written in British spelling (organiser, programme,
+  colours), while the deck title, Luma and the Claude Community programme
+  material use American spelling. All visible English text now uses American
+  spelling: organizer, co-organizer, organized, program, colors, license,
+  recognized. 25 lines in 10 files.
+- Not changed: the German pages, front matter keys, CSS classes, the image
+  folder and the anchor #organiser, so no link breaks.
+- Still British: the description of one slide, which quotes the slide. It
+  changes with the next deck version.
+
 ## v3.11  Vienna-Conversation  ·  21.12.2026
 Daniel with his picture on the start page. Source: Linda, 21.12.2026.
 - The organiser section of the start page showed Daniel as a text link only.

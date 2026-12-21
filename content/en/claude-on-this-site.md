@@ -15,7 +15,7 @@ This site is built and maintained in Claude Code. The visuals were made in Claud
 - Wrote the English and German copy from Linda's briefs.
 - Researched the facts about the Claude Community and kept a public source for every claim. Checked that every link to another site is public.
 - Wrote the Impressum and the privacy pages, the Impressum following the WKO brochure for sole traders.
-- Prepared the organiser photo: three sizes, web colours, metadata removed.
+- Prepared the organizer photo: three sizes, web colors, metadata removed.
 - Built the community voting and its tests.
 - Built the wider layout for large screens, the dark mode with its light and dark switch, and links to other sites that open in a new tab.
 - Built the [meetup preparation guide](/prep-guide/) with its own line icons.
