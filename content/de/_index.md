@@ -2,7 +2,7 @@
 # Startseite (Deutsch). Jede Sachaussage ist durch eine öffentliche Quelle
 # belegt; die Quellen stehen in README.md unter "Where the facts come from".
 title: "Claude Community Austria"
-description: "Community-geführte Claude-Meetups in Österreich, Start in Wien. Organisiert von Linda Mohamed. Locations, Vortragende und Workshops gesucht."
+description: "Community-geführte Claude-Meetups in Österreich, Start in Wien. Organisiert von Linda Mohamed und Daniel Baumgartner. Locations, Vortragende und Workshops gesucht."
 translationKey: "home"
 
 # Vorausgefüllte E-Mails für die Schaltflächen unten.
@@ -15,7 +15,7 @@ mail:
 
 hero:
   chapter: "Erster Standort: Wien"
-  lead: "Eine Community für Menschen, die mit Claude bauen oder es lernen möchten. Organisiert in Wien von Linda Mohamed, Claude Community Ambassador."
+  lead: "Eine Community für Menschen, die mit Claude bauen oder es lernen möchten. Organisiert in Wien von Linda Mohamed, Claude Community Ambassador, und Daniel Baumgartner, Co-Organisator."
   image_alt: "Claude-Community-Grafik für Wien: ein handgezeichneter Globus unter dem gebogenen Schriftzug Claude Community, darunter Vienna."
   buttons:
     - label: "Mitmachen"

@@ -1,0 +1,43 @@
+---
+title: "Claude Code Meetup Wien"
+linkTitle: "21. Jänner: Meetup"
+translationKey: "vienna-meetup-january"
+layout: "event"
+description: "Das erste Meetup der Claude Community in Wien, Donnerstag, 21. Jänner 2027 ab 17:00, zu Gast im Büro der Raiffeisen Bank International: zwei Vorträge zu Claude Code im Unternehmen. Vortragende und Anmeldung folgen."
+kicker: "Donnerstag, 21. Jänner 2027 · Wien"
+lead: "Das erste Meetup der Claude Community in Wien: zwei Vorträge zu Claude Code im Unternehmen, und Zeit zum Reden."
+card:
+  date: "2027-01-21"
+  plate: "vienna-meetup"
+  plate_alt: "Tafel Claude Community Wien, Meetup: zwei Hände beim High five."
+  when: "Meetup · Donnerstag, 21. Jänner 2027"
+  where: "Zu Gast im Büro der Raiffeisen Bank International, Wien"
+  status: "Vortragende, Agenda und Anmeldung folgen."
+
+facts:
+  - icon: "calendar"
+    label: "Wann"
+    text: "Donnerstag, 21. Jänner 2027, ab 17:00."
+  - icon: "pin"
+    label: "Wo"
+    text: "Zu Gast im Büro der Raiffeisen Bank International in Wien. Die Adresse kommt mit der Anmeldung."
+  - icon: "people"
+    label: "Hosts"
+    text: "Linda Mohamed und Daniel Baumgartner. Beide machen das ehrenamtlich."
+  - icon: "ticket"
+    label: "Anmeldung"
+    text: "Kostenlos, wie jedes Event der Claude Community. Die Anmeldung öffnet bald auf [Luma](https://luma.com/claudecommunity)."
+
+register:
+  label: "Events auf Luma"
+
+soon:
+  kicker: "Details folgen"
+  heading: "Vortragende, Agenda und Anmeldung folgen"
+  text: "Diese Seite füllt sich, sobald sie feststehen. Datum und Gastgeber sind fix."
+
+next:
+  heading: "Wie es weitergeht"
+  text: "Im Februar folgt ein Hands-on-Workshop. Alles danach ergibt sich aus der Conversation am 22. Dezember."
+  label: "Events auf Luma"
+---

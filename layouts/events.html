@@ -1,0 +1,51 @@
+{{- define "main" }}
+{{- /* All events (layout: events): one card per page that uses layout "event",
+     in date order (front matter card.date). The card texts come from the
+     front matter of each event page, so there is one place per event. */}}
+{{- $p := .Params }}
+{{- $plates := site.Params.brand_plates }}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    {{- with $p.kicker }}
+    <p class="kicker">{{ . }}</p>
+    {{- end }}
+    <h1 id="page-title">{{ .Title }}</h1>
+    {{- with $p.lead }}
+    <p class="lead">{{ . }}</p>
+    {{- end }}
+  </div>
+</section>
+
+<section id="events" class="section section-tint" aria-labelledby="events-title">
+  <div class="container">
+    <div class="prose section-head">
+      <h2 id="events-title">{{ $p.list.heading }}</h2>
+      {{- with $p.list.text }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+    <ul class="format-grid">
+      {{- range sort (where site.RegularPages "Layout" "event") "Params.card.date" }}
+      {{- $c := .Params.card }}
+      <li class="format-card{{ if not $plates }} format-card-text{{ end }}">
+        {{- if $plates }}
+        {{- partial "plate.html" (dict "slug" $c.plate "alt" $c.plate_alt "sizes" "(max-width: 780px) 72px, 340px") }}
+        {{- end }}
+        <div class="format-body event-card-body">
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="event-card-when">{{ $c.when }}</p>
+          <p>{{ $c.where }}</p>
+          {{- with $c.status }}
+          <p class="event-card-status">{{ . }}</p>
+          {{- end }}
+          <p class="tool-link"><a href="{{ .RelPermalink }}">{{ i18n "event_details" }}</a></p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- range $p.list.notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

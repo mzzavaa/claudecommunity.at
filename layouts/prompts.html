@@ -1,0 +1,161 @@
+{{- define "main" }}
+{{- /* Prompt cards (layout: prompts). The prompts are in data/prompts.json,
+     in English and German. Each card has a QR code that opens this page at
+     that card (scripts/qr.py), a copy button and a link that opens Claude
+     with the prompt typed in. A prompt longer than max_words stops the
+     build: the cards are meant to cost little. */}}
+{{- $p := .Params }}
+{{- $lang := site.Language.Lang }}
+{{- $max := hugo.Data.prompts.max_words }}
+{{- $event := site.GetPage (i18n "event_path") }}
+
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    {{- with $p.kicker }}
+    <p class="kicker">{{ . }}</p>
+    {{- end }}
+    <h1 id="page-title">{{ .Title }}</h1>
+    <p class="lead">{{ $p.lead }}</p>
+  </div>
+</section>
+
+{{- with $p.how }}
+<section class="section" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="how-title">{{ .heading }}</h2>
+    </div>
+    <ol class="flow flow-3">
+      {{- range .steps }}
+      <li class="flow-step">
+        <span class="flow-icon">{{ partial "icon.html" .icon }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ol>
+    {{- range .notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+<section id="cards" class="section section-tint" aria-labelledby="cards-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="cards-title">{{ $p.cards.heading }}</h2>
+      <p class="lead">{{ $p.cards.text }}</p>
+    </div>
+    <ol class="prompt-grid">
+      {{- range $i, $card := hugo.Data.prompts.cards }}
+      {{- $t := index $card $lang }}
+      {{- $words := countwords $t.text }}
+      {{- if gt $words $max }}
+      {{- errorf "Prompt card %q (%s) has %d words, the limit in data/prompts.json is %d" $card.id $lang $words $max }}
+      {{- end }}
+      {{- $open := printf "https://claude.ai/new?q=%s" (replace (urlquery $t.text) "+" "%20") }}
+      <li id="{{ $card.id }}" class="prompt-card">
+        <div class="prompt-head">
+          <span class="prompt-number" aria-hidden="true">{{ add $i 1 }}</span>
+          <div>
+            <p class="prompt-when">{{ $t.when }}</p>
+            <h3>{{ $t.title }}</h3>
+          </div>
+        </div>
+        <p class="prompt-text" id="prompt-{{ $card.id }}">{{ $t.text }}</p>
+        <div class="prompt-foot">
+          <div class="prompt-actions">
+            <button class="button button-primary prompt-copy" type="button" data-copy="prompt-{{ $card.id }}" data-copied="{{ i18n "prompt_copied" }}" data-failed="{{ i18n "prompt_copy_failed" }}" hidden>{{ i18n "prompt_copy" }}</button>
+            <a class="button button-secondary" href="{{ $open }}" target="_blank">{{ i18n "prompt_open" }}</a>
+            <p class="prompt-cost">{{ i18n "prompt_cost" (dict "Words" $words) }}</p>
+          </div>
+          <img class="prompt-qr" src="{{ printf "qr/prompt-%s-%s.svg" $card.id $lang | relURL }}" width="132" height="132" loading="lazy" decoding="async"
+            alt="{{ i18n "prompt_qr_alt" (dict "Title" $t.title) }}">
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{- range $p.cards.notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+
+{{- /* Everything from the evening: free as a link, or read by Claude on the guest's own usage. */}}
+{{- with $p.everything }}
+{{- $ep := $event }}
+<section id="everything" class="section" aria-labelledby="everything-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="everything-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <div class="everything-grid">
+      {{- with .link }}
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <span class="icon-badge">{{ partial "icon.html" "download" }}</span>
+          <div>
+            <p class="prompt-when">{{ .when }}</p>
+            <h3>{{ .title }}</h3>
+          </div>
+        </div>
+        <p>{{ .text }}</p>
+        <div class="prompt-foot">
+          <div class="prompt-actions">
+            {{- with $ep }}
+            <a class="button button-primary" href="{{ .RelPermalink }}#resources">{{ $p.everything.link.label }}</a>
+            {{- end }}
+          </div>
+          <img class="prompt-qr" src="{{ printf "qr/page-event-resources-%s.svg" $lang | relURL }}" width="132" height="132" loading="lazy" decoding="async" alt="{{ .qr_alt }}">
+        </div>
+      </div>
+      {{- end }}
+      {{- with .claude }}
+      {{- $text := replace .prompt "EVENT_URL" (cond (ne $ep nil) $ep.Permalink site.Home.Permalink) }}
+      {{- $open := printf "https://claude.ai/new?q=%s" (replace (urlquery $text) "+" "%20") }}
+      <div id="read-it-all" class="prompt-card">
+        <div class="prompt-head">
+          <span class="icon-badge">{{ partial "icon.html" "speech" }}</span>
+          <div>
+            <p class="prompt-when">{{ .when }}</p>
+            <h3>{{ .title }}</h3>
+          </div>
+        </div>
+        <p class="prompt-text" id="prompt-read-it-all">{{ $text }}</p>
+        <div class="prompt-foot">
+          <div class="prompt-actions">
+            <button class="button button-primary prompt-copy" type="button" data-copy="prompt-read-it-all" data-copied="{{ i18n "prompt_copied" }}" data-failed="{{ i18n "prompt_copy_failed" }}" hidden>{{ i18n "prompt_copy" }}</button>
+            <a class="button button-secondary" href="{{ $open }}" target="_blank">{{ i18n "prompt_open" }}</a>
+            <p class="prompt-cost">{{ .cost }}</p>
+          </div>
+          <img class="prompt-qr" src="{{ printf "qr/page-prompts-read-%s.svg" $lang | relURL }}" width="132" height="132" loading="lazy" decoding="async" alt="{{ .qr_alt }}">
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* This page for the room screen or a neighbour's phone. */}}
+{{- with $p.share }}
+<section class="section section-ink" aria-labelledby="share-title">
+  <div class="container share-row">
+    <div class="prose">
+      <h2 id="share-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+      {{- with $event }}
+      <p class="button-row"><a class="button button-accent" href="{{ .RelPermalink }}">{{ $p.share.event_label }}</a></p>
+      {{- end }}
+    </div>
+    <img class="prompt-qr share-qr" src="{{ printf "qr/page-prompts-%s.svg" $lang | relURL }}" width="200" height="200" loading="lazy" decoding="async" alt="{{ .qr_alt }}">
+  </div>
+</section>
+{{- end }}
+
+{{- with resources.Get "js/prompts.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}

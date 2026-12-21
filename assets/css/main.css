@@ -1061,3 +1061,176 @@ a[target="_blank"]::after {
   .organiser-compact .organiser-photo { max-width: 140px; }
   .contact-tiles, .kind-grid, .cover-grid { grid-template-columns: 1fr; }
 }
+
+/* --------------------------------------------------------------------------
+   Event page (layouts/event.html) and prompt cards (layouts/prompts.html)
+   -------------------------------------------------------------------------- */
+.page-hero .kicker { color: var(--muted); margin-bottom: 0.6em; }
+.flow-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.event-facts {
+  list-style: none; margin: 36px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px;
+}
+.event-facts li {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px;
+}
+.event-facts .icon-badge { width: 44px; height: 44px; margin: 0; }
+.event-facts .icon-badge .icon { width: 22px; height: 22px; }
+.event-facts h2 {
+  font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.3em;
+}
+.event-facts p { margin: 0; font-size: 0.98rem; }
+.event-question { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; max-width: 18ch; }
+
+/* The running part of the evening (assets/js/event.js). */
+.event-agenda .agenda-row { grid-template-columns: 4.5rem 40px minmax(0, 1fr); }
+.agenda-now { border-left-color: var(--fg); background: var(--hover-tint); }
+.agenda-now-tag {
+  display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px;
+  background: var(--fg); color: var(--bg); font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; vertical-align: middle;
+}
+
+/* Slides: one slide per view, sideways. Buttons come with JavaScript. */
+.slides { max-width: 960px; background: var(--deep); border-radius: var(--radius); overflow: hidden; }
+.slides-track {
+  list-style: none; margin: 0; padding: 0; display: flex;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+}
+.slides-track li { flex: 0 0 100%; scroll-snap-align: start; }
+.slides-track img { display: block; width: 100%; height: auto; }
+/* The ring goes around the whole viewer, on the page ground: a ring on the
+   slide itself cannot be seen on every slide colour. */
+.slides-track:focus-visible { outline: none; }
+.slides:has(.slides-track:focus-visible) { outline: 3px solid var(--fg); outline-offset: 3px; }
+.slides-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 12px 16px; color: var(--on-deep);
+}
+.slides-bar .button { min-height: 44px; padding: 8px 18px; border-color: var(--on-deep); color: var(--on-deep); background: transparent; }
+.slides-bar .button:hover { background: rgba(250, 249, 245, 0.14); }
+.slides-bar :focus-visible { outline-color: var(--on-deep); }
+.slides-count { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 4.5em; text-align: center; }
+.slides-full { margin-left: auto; }
+.slides:fullscreen { max-width: none; border-radius: 0; display: flex; flex-direction: column; justify-content: center; }
+.slides:fullscreen .slides-track img { max-height: calc(100vh - 72px); object-fit: contain; }
+.slides + .button-row { margin-top: 24px; }
+
+.download-grid .tool-card h3 { font-size: 1.2rem; }
+
+/* Prompt cards */
+.prompt-grid, .everything-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+}
+.prompt-card {
+  display: flex; flex-direction: column; gap: 16px;
+  background: var(--bg); border: 1px solid var(--line); border-top: 4px solid var(--terracotta);
+  border-radius: var(--radius); padding: 24px; scroll-margin-top: 16px;
+}
+.prompt-card-target, .prompt-card:target { outline: 3px solid var(--fg); outline-offset: 2px; }
+.prompt-head { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: center; }
+.prompt-head .icon-badge { margin: 0; }
+.prompt-number {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--terracotta); color: var(--ink);
+  font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600;
+}
+.prompt-when {
+  margin: 0 0 0.2em; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.prompt-card h3 { margin: 0; font-size: 1.35rem; }
+.prompt-card > p { margin: 0; }
+.prompt-text {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 16px; font-size: 1.02rem; line-height: 1.5; overflow-wrap: anywhere; user-select: all;
+}
+.prompt-foot { display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; margin-top: auto; }
+.prompt-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.prompt-cost { flex-basis: 100%; margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+/* A QR code stays dark on white in both colour modes, or cameras cannot read it. */
+.prompt-qr { flex-shrink: 0; width: 132px; height: 132px; background: #fff; border-radius: 8px; padding: 4px; }
+.share-row { display: flex; gap: 40px; align-items: center; justify-content: space-between; }
+.share-qr { width: 200px; height: 200px; }
+
+/* The event on the start page */
+.event-strip { background: var(--deep); color: var(--on-deep); padding: 28px 0; }
+.event-strip-inner { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.event-strip .kicker { margin: 0 0 0.3em; color: var(--on-deep-muted); }
+.event-strip h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.event-strip .button-row { margin: 0; }
+.event-strip :focus-visible { outline-color: var(--on-deep); }
+
+@media (max-width: 1100px) {
+  .event-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 780px) {
+  .event-facts, .prompt-grid, .everything-grid, .flow-3 { grid-template-columns: 1fr; }
+  .event-facts { margin-top: 24px; gap: 12px; }
+  .event-agenda .agenda-row { grid-template-columns: 40px minmax(0, 1fr); }
+  .prompt-card { padding: 18px; }
+  /* On a phone the card is already open: the code would only take room. */
+  .prompt-grid .prompt-qr { display: none; }
+  .share-row { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .slides-bar { gap: 8px; padding: 10px; }
+  .slides-full { margin-left: 0; }
+}
+@media print {
+  .prompt-grid .prompt-qr { display: block; }
+  .prompt-card { break-inside: avoid; }
+}
+
+/* All events (layouts/events.html): the format cards, with a date line. ----- */
+.event-card-body { display: flex; flex-direction: column; flex: 1; }
+.event-card-body h3 a { color: inherit; text-decoration: none; }
+.event-card-body h3 a:hover { text-decoration: underline; }
+.event-card-when { font-weight: 600; margin-bottom: 0.2em; }
+.event-card-status { color: var(--muted); }
+.event-card-body .tool-link { padding-top: 0.8em; }
+
+/* Agenda parts that open on a click (event page, front matter `more`). ------ */
+.agenda-more > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; }
+.agenda-more > summary::-webkit-details-marker { display: none; }
+.agenda-more > summary::after {
+  content: ""; flex: none; width: 9px; height: 9px; margin-left: auto; margin-right: 6px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px); opacity: 0.55;
+}
+.agenda-more[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.agenda-more > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.agenda-more-body { color: var(--muted); font-size: 0.95rem; font-weight: 400; padding: 10px 0 4px; max-width: 62ch; }
+.agenda-more-body p { margin: 0 0 0.55em; }
+.agenda-more-body p:last-child { margin-bottom: 0; }
+
+/* Pre-show for the room screen (layouts/preshow.html). ---------------------- */
+.preshow { background: #141413; color: #FAF9F5; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.preshow-track { list-style: none; margin: 0; padding: 0; position: relative; aspect-ratio: 16 / 9; }
+.preshow-track li { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+.preshow-track li.is-on { opacity: 1; }
+.preshow-track img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.preshow-bar { display: flex; align-items: center; gap: 24px; padding: 16px 22px; }
+.preshow-status { flex: 1; min-width: 0; }
+.preshow-kicker { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #D97757; }
+.preshow-line { display: block; font-family: var(--font-serif); font-size: clamp(1.15rem, 2.4vw, 1.9rem); line-height: 1.2; }
+.preshow-next { display: block; font-size: 0.95rem; opacity: 0.8; margin-top: 2px; }
+.preshow-clock { font-variant-numeric: tabular-nums; font-size: clamp(1.4rem, 3vw, 2.4rem); font-weight: 600; }
+.preshow-qr { width: 72px; height: 72px; background: #fff; border-radius: 8px; padding: 5px; flex: none; }
+.preshow:fullscreen { border-radius: 0; }
+.preshow:fullscreen .preshow-track { aspect-ratio: auto; flex: 1; }
+.preshow:fullscreen .preshow-bar { padding: 2.2vh 2.5vw; gap: 2.5vw; }
+.preshow:fullscreen .preshow-kicker { font-size: 1.8vh; }
+.preshow:fullscreen .preshow-line { font-size: 4.2vh; }
+.preshow:fullscreen .preshow-next { font-size: 2.3vh; }
+.preshow:fullscreen .preshow-clock { font-size: 5.5vh; }
+.preshow:fullscreen .preshow-qr { width: 11vh; height: 11vh; }
+@media (prefers-reduced-motion: reduce) { .preshow-track li { transition: none; } }
+@media (max-width: 780px) { .preshow-bar { flex-wrap: wrap; gap: 10px 16px; padding: 14px 16px; } .preshow-qr { display: none; } }
+
+/* Co-organiser (About page and start page). --------------------------------- */
+.co-organiser { margin-top: 1.6em; padding-top: 1.2em; border-top: 1px solid var(--line); }
+.co-organiser h3 { font-size: 1rem; margin: 0 0 0.3em; }
+.co-organiser p { margin: 0 0 0.4em; }

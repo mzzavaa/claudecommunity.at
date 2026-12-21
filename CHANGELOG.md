@@ -1,5 +1,79 @@
 # claudecommunity.at
 
+## v3.1  Vienna-Conversation  ·  21.12.2026
+An overview of all events with pages for January and February, an agenda whose
+parts open on a click, a pre-show for the room screen, and Daniel Baumgartner
+as co-organiser.
+- New page "Events" (EN /events/, DE /termine/): one card per event in date
+  order, with the brand plate of its format, the date, the place and a link to
+  its page. The cards read the `card` block in the front matter of each event
+  page, so every event is described in one place. First in the header menu,
+  linked from the start page strip and the footer.
+- New page "Vienna Claude Code Meetup" (EN and DE, /vienna-meetup-january/):
+  Thursday, 21 January 2027 from 17:00, hosted at the Raiffeisen Bank
+  International office, two talks on Claude Code at enterprise scale, hosts
+  Linda Mohamed and Daniel Baumgartner. Title, time and hosts are those of the
+  Luma event, read on 21.12.2026. That event is still private on Luma, so the
+  page links to the Claude Community calendar and not to the event, and it
+  carries no street address and no speaker names.
+- New page "Vienna Claude Workshop" (EN and DE, /vienna-workshop-february/):
+  February 2027, Vienna, "details coming soon".
+- The event layout works for an event that is only announced: every block is
+  optional, the hero shows only the buttons the page has, and a new `soon`
+  block says what follows. Each event page links back to the overview.
+- Agenda of the Conversation: every part opens on a click and says what
+  happens in it, which groups meet, the questions and the pages of the field
+  notes that belong to it (`more` in the front matter, plain <details>, works
+  without JavaScript). On the evening the running part opens by itself. The
+  texts follow deck v13.0 and the field notes v5.2.
+- New page "Pre-show" (EN and DE, /vienna-conversation-preshow/) for the room
+  screen: 14 of the released slides rotate every 12 seconds, and a bar follows
+  the agenda by the clock: the running part, the next one and the minutes until
+  it starts, the time, and the QR code of the event page. Full screen button,
+  arrow keys, space bar pauses. A slide on the hold list can never be shown.
+  New: layouts/preshow.html, assets/js/preshow.js.
+- Daniel Baumgartner is named as co-organiser, not as Ambassador: start page
+  hero and organiser section, About (own block with a link to his LinkedIn
+  profile, the one on the deck), the footer line and the page descriptions,
+  EN and DE. No portrait of him.
+- Personal data check of what is published, 21.12.2026: the 36 slides, the
+  deck PDF and the five handout PDFs were read by text recognition. No Slido
+  code, no e-mail address, no phone number, no street address, no names other
+  than Linda Mohamed and Daniel Baumgartner. PDFs carry no author metadata.
+
+## v3.0  Vienna-Conversation  ·  21.12.2026
+The first event gets its own page, and a page of prompt cards. Linda decides
+which slides and handouts go public.
+- New page "Vienna Claude Conversation" (EN and DE, /vienna-conversation/):
+  when, where, hosts, the question of the evening, the agenda as published on
+  Luma, good to know, 36 of the 48 slides of deck v13.0 in a viewer with the
+  PDF, and five handouts as PDF (field notes pages 1 to 11, practice canvas
+  page 1, wall cards, wall poster, wall signs). On the evening the agenda
+  marks the running part. Sources: the public Luma page of the event and the
+  deck, read 21.12.2026.
+- Held back until Linda releases them: twelve slides (3, 6, 7, 12, 13, 15, 16,
+  19, 27, 37, 44, 48), the exit pass, the last page of the field notes and
+  page 2 of the practice canvas. The street address is not on the page;
+  registered guests find it on Luma.
+- New page "Prompt cards" (EN and DE, /prompts/): nine prompts for the parts
+  of the evening, each one message of at most 50 words (the build stops above
+  that). Each card has a QR code that opens the card on a phone, a copy
+  button and an "Open in Claude" link. Plus one optional prompt that lets
+  Claude read the event page, marked as costing more of the guest's usage,
+  with its own QR code. The page says what is not known: "Open in Claude"
+  with a typed-in prompt is documented by Anthropic for the desktop app only
+  and was not tried on a phone. Source for the advice on new chats and web
+  search: Anthropic's help page on usage and length limits, read 21.12.2026.
+- The QR codes hold addresses on this site, not prompts: `make qr` draws
+  them, `make check` fails when they do not match the cards.
+- `make event-slides` exports a deck for an event page; a "hold" list in
+  data/events/<event>.json keeps single slides out of the viewer and the PDF.
+- Start page: a strip under the hero with the event and the prompt cards.
+  Footer: links to both pages.
+- Not checked: whether the "Open in Claude" link fills in the prompt in the
+  phone app. Anthropic documents it for the desktop app only; the copy button
+  is the way that always works.
+
 ## v2.3  Visual-Home-Ambassador-Kit  ·  21.12.2026
 - Visitor statistics with Plausible Analytics: the site's script from
   plausible.io in the head of every page, in production builds only. No

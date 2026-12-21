@@ -13,6 +13,15 @@
     </div>
     <nav class="footer-nav" aria-label="{{ i18n "footer_nav_label" }}">
       <ul>
+        {{- with site.GetPage (i18n "events_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+        {{- with site.GetPage (i18n "event_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+        {{- with site.GetPage (i18n "prompts_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
         {{- with site.GetPage (i18n "prep_guide_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}

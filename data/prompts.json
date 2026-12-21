@@ -1,0 +1,122 @@
+{
+  "max_words": 50,
+  "cards": [
+    {
+      "id": "intro",
+      "en": {
+        "when": "While you arrive · field notes page 2",
+        "title": "My introduction, in 20 seconds",
+        "text": "I am [who you are]. I work on [what]. I use Claude for [what]. Write my introduction for a meetup: three short spoken sentences, plain words. End with one thing people can ask me about. Nothing else."
+      },
+      "de": {
+        "when": "Beim Ankommen · Field Notes Seite 2",
+        "title": "Meine Vorstellung, in 20 Sekunden",
+        "text": "Ich bin [wer Sie sind]. Ich arbeite an [woran]. Ich nutze Claude für [wofür]. Schreibe meine Vorstellung für ein Meetup: drei kurze gesprochene Sätze, einfache Wörter. Am Ende eine Sache, nach der man mich fragen kann. Sonst nichts."
+      }
+    },
+    {
+      "id": "trick",
+      "en": {
+        "when": "Round one · field notes page 3",
+        "title": "My best trick, said clearly",
+        "text": "My best trick with Claude: [describe it in your own words]. Give it a name of at most four words and one sentence that explains it to someone who has never seen it. Nothing else."
+      },
+      "de": {
+        "when": "Runde eins · Field Notes Seite 3",
+        "title": "Mein bester Trick, klar gesagt",
+        "text": "Mein bester Trick mit Claude: [in eigenen Worten]. Gib ihm einen Namen mit höchstens vier Wörtern und einen Satz, der ihn jemandem erklärt, der ihn nie gesehen hat. Sonst nichts."
+      }
+    },
+    {
+      "id": "stuck",
+      "en": {
+        "when": "Round one · field notes page 3",
+        "title": "Where I am stuck",
+        "text": "I am stuck here with Claude: [what does not work]. Do not solve it. Give me the one question I should ask the people at my table tonight, in one sentence."
+      },
+      "de": {
+        "when": "Runde eins · Field Notes Seite 3",
+        "title": "Wo ich feststecke",
+        "text": "Hier stecke ich mit Claude fest: [was nicht funktioniert]. Löse es nicht. Gib mir die eine Frage, die ich heute Abend den Leuten an meinem Tisch stellen soll, in einem Satz."
+      }
+    },
+    {
+      "id": "ask",
+      "en": {
+        "when": "Round two · field notes page 6",
+        "title": "My ask, in one sentence",
+        "text": "I need [one thing]. It matters because [why]. Someone could [tell me, show me, introduce me]. Write my ask as one sentence of at most 25 words, with a date, for a card on a wall. Nothing else."
+      },
+      "de": {
+        "when": "Runde zwei · Field Notes Seite 6",
+        "title": "Meine Bitte, in einem Satz",
+        "text": "Ich brauche [eine Sache]. Das ist mir wichtig, weil [warum]. Jemand könnte [mir sagen, zeigen, mich vorstellen]. Schreibe meine Bitte als einen Satz mit höchstens 25 Wörtern und einem Datum, für eine Karte an der Wand. Sonst nichts."
+      }
+    },
+    {
+      "id": "offer",
+      "en": {
+        "when": "Round two · field notes page 7",
+        "title": "My offer, in one sentence",
+        "text": "People usually ask me for [what]. Write my offer as one sentence of at most 20 words for a card on a wall, so a stranger knows when to come to me. Nothing else."
+      },
+      "de": {
+        "when": "Runde zwei · Field Notes Seite 7",
+        "title": "Mein Angebot, in einem Satz",
+        "text": "Meistens fragt man mich nach [wonach]. Schreibe mein Angebot als einen Satz mit höchstens 20 Wörtern für eine Karte an der Wand, damit Fremde wissen, wann sie zu mir kommen sollen. Sonst nichts."
+      }
+    },
+    {
+      "id": "evening",
+      "en": {
+        "when": "Last part · Practice Canvas box 9",
+        "title": "One evening for 2027",
+        "text": "Our group wants an evening about [topic]. Suggest a title, a format (meetup with talks, hands-on workshop, conversation or build day) and one question the evening should answer. Three lines, nothing else."
+      },
+      "de": {
+        "when": "Letzter Teil · Practice Canvas Feld 9",
+        "title": "Ein Abend für 2027",
+        "text": "Unsere Gruppe will einen Abend über [Thema]. Schlage einen Titel vor, ein Format (Meetup mit Vorträgen, Hands-on-Workshop, Conversation oder Build Day) und eine Frage, die der Abend beantworten soll. Drei Zeilen, sonst nichts."
+      }
+    },
+    {
+      "id": "plan",
+      "en": {
+        "when": "Before you leave · field notes page 11",
+        "title": "My plan until 21 January",
+        "text": "Tonight I learned [the one thing]. My wish until 21 January: [wish]. Give me one step for the next 24 hours, one for 7 days, and one obstacle with an if-then plan. Four short lines, nothing else."
+      },
+      "de": {
+        "when": "Bevor Sie gehen · Field Notes Seite 11",
+        "title": "Mein Plan bis 21. Jänner",
+        "text": "Heute Abend habe ich gelernt: [die eine Sache]. Mein Wunsch bis 21. Jänner: [Wunsch]. Gib mir einen Schritt für die nächsten 24 Stunden, einen für 7 Tage und ein Hindernis mit einem Wenn-dann-Plan. Vier kurze Zeilen, sonst nichts."
+      }
+    },
+    {
+      "id": "follow-up",
+      "en": {
+        "when": "Tomorrow · field notes pages 8 and 9",
+        "title": "A message to someone I met",
+        "text": "I met [first name] tonight at a Claude meetup. We talked about [topic]. I promised [next step]. Write a message of at most 50 words that names what we talked about and gives before it asks."
+      },
+      "de": {
+        "when": "Morgen · Field Notes Seiten 8 und 9",
+        "title": "Eine Nachricht an jemanden von heute",
+        "text": "Ich habe heute bei einem Claude-Meetup [Vorname] kennengelernt. Wir haben über [Thema] gesprochen. Ich habe [nächster Schritt] versprochen. Schreibe eine Nachricht mit höchstens 50 Wörtern, die unser Thema nennt und zuerst gibt, bevor sie bittet."
+      }
+    },
+    {
+      "id": "wild-card",
+      "en": {
+        "when": "Any break",
+        "title": "Wild card",
+        "text": "Give me one unusual question to ask a stranger at a Claude meetup in Vienna tonight. One line, no explanation."
+      },
+      "de": {
+        "when": "In jeder Pause",
+        "title": "Joker",
+        "text": "Gib mir eine ungewöhnliche Frage, die ich heute Abend bei einem Claude-Meetup in Wien einer fremden Person stellen kann. Eine Zeile, keine Erklärung."
+      }
+    }
+  ]
+}

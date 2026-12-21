@@ -17,7 +17,7 @@ PORT   ?= 1314
 BIND   ?= 127.0.0.1
 
 .DEFAULT_GOAL := help
-.PHONY: help dev serve build check linkcheck placeholders assets neutral-assets audit secrets preflight version clean kit
+.PHONY: help dev serve build check linkcheck placeholders assets neutral-assets audit secrets preflight version clean kit qr event-slides
 
 help: ## List available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sort | \
@@ -45,9 +45,17 @@ check: ## Build, fail on any warning/deprecation/error, then check every interna
 	else echo ">> OK: clean build"; fi
 	@$(MAKE) --no-print-directory linkcheck
 	@$(PYTHON) scripts/kit-zip.py --check
+	@$(PYTHON) scripts/qr.py --check
 
 kit: ## Rebuild the Ambassador kit zip from kit/claude-community-chapter-site/ (make check fails while it is out of date)
 	@$(PYTHON) scripts/kit-zip.py
+
+qr: ## Redraw the QR codes of the prompt cards and the event page (needs uv; make check fails while they are out of date)
+	@uv run --quiet --with segno $(PYTHON) scripts/qr.py
+
+event-slides: ## Export an event deck for its page: make event-slides EVENT=vienna-conversation DECK=/path/to/deck.pdf (needs uv)
+	@test -n "$(EVENT)" -a -n "$(DECK)" || { echo "usage: make event-slides EVENT=vienna-conversation DECK=/path/to/deck.pdf"; exit 1; }
+	@uv run --quiet --with pymupdf --with pillow $(PYTHON) scripts/event-assets.py "$(EVENT)" "$(DECK)"
 
 linkcheck: ## Check that every internal href/src in public/ resolves (including #fragments)
 	@$(PYTHON) scripts/linkcheck.py public

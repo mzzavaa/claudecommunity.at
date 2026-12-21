@@ -19,7 +19,7 @@ about:
   austria_heading: "Claude Community Austria"
   austria_paragraphs:
     - "On 4 October 2026, the global calendar listed no event in Austria. The nearest cities with Claude Community Events are Budapest, Munich and Nuremberg."
-    - "Claude Community Austria starts in Vienna. It is community-run and organised by Linda Mohamed, a [Claude Community Ambassador](https://claude.com/community/ambassadors)."
+    - "Claude Community Austria starts in Vienna. It is community-run and organised by Linda Mohamed, a [Claude Community Ambassador](https://claude.com/community/ambassadors), together with Daniel Baumgartner as co-organiser."
   side_label: "Links and sources"
   online_heading: "Join online"
   online:
@@ -60,4 +60,11 @@ organiser:
       url: "https://www.lindamohamed.com/about"
     - label: "LinkedIn"
       url: "https://www.linkedin.com/in/linda-mohamed/"
+
+co_organiser:
+  heading: "Co-organiser"
+  name: "Daniel Baumgartner"
+  text: "Daniel organises the Claude Community events in Vienna together with Linda and co-hosts them. Like Linda, he is a volunteer."
+  link_label: "Daniel on LinkedIn"
+  link: "https://www.linkedin.com/in/daniel-baumgartner-at-vie/"
 ---
