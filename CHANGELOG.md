@@ -1,5 +1,16 @@
 # claudecommunity.at
 
+## v3.9  Vienna-Conversation  ·  21.12.2026
+The registration slides show the numbers of the evening before the event.
+Source: the guest list on Luma, read on 21.12.2026 at 20:30, grouped without
+names.
+- Slides and deck from v13.2 (was v13.1). Slides 23 to 26 and 30 now count 63
+  registered people (was 50): who signed up, how often they use Claude Code,
+  where they work, what they want to talk about, and the sizes of the four
+  groups of round one. Agents are now the most named topic.
+- Slide 44 "What happens next" is published: everything on it is on the event
+  pages already. 39 of 48 slides are public, nine stay held back.
+
 ## v3.8  Vienna-Conversation  ·  21.12.2026
 Two more slides are published. Source: Linda, 21.12.2026, after Daniel
 Baumgartner agreed to his picture on the website.
