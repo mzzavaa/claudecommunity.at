@@ -248,7 +248,8 @@ hosts:
     - name: "Daniel Baumgartner"
       role: "Co-organiser"
       text: "Hosts the evening with Linda and leads one of the four groups."
-      initials: "DB"
+      photo: "images/organiser/daniel-baumgartner"
+      photo_alt: "Portrait of Daniel Baumgartner"
       link: "https://www.linkedin.com/in/daniel-baumgartner-at-vie/"
   note: "Three volunteers help with the name tags, two of the groups and the pictures."
 

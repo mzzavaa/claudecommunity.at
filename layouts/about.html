@@ -77,7 +77,10 @@
       {{- with $p.co_organiser }}
       <div class="co-organiser">
         <h3>{{ .heading }}</h3>
-        <p class="organiser-name">{{ .name }}</p>
+        <div class="co-organiser-who">
+          {{- if .photo }}{{ partial "avatar.html" (dict "person" . "size" 72) }}{{ end }}
+          <p class="organiser-name">{{ .name }}</p>
+        </div>
         <p>{{ .text }}</p>
         <p class="button-row"><a class="button button-secondary" href="{{ .link }}"{{ if partial "is-external.html" .link }} target="_blank"{{ end }}>{{ .link_label }}</a></p>
       </div>

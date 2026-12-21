@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v3.6  Vienna-Conversation  ·  21.12.2026
+Daniel Baumgartner is shown with his picture. Source: Linda, 21.12.2026, the
+picture she supplied for the deck.
+- "Meet your hosts" and the "Welcome" part of the agenda show his portrait in
+  place of the initials, and the co-organiser block on About shows it in small
+  (EN and DE). The file is 300 px, written without metadata.
+
 ## v3.5  Vienna-Conversation  ·  21.12.2026
 The optional last part is one group for everyone who wants to contribute.
 Source: Linda, 21.12.2026.

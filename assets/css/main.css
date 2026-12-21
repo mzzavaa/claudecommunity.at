@@ -1403,3 +1403,7 @@ a[target="_blank"]::after {
 }
 /* A finger has no hover: the title of an open part is not left underlined. */
 @media (hover: none) { .agenda-more > summary:hover { text-decoration: none; } }
+
+/* The co-organiser on the About page, with a small round picture. */
+.co-organiser-who { display: flex; align-items: center; gap: 14px; margin: 0.4em 0 0.6em; }
+.co-organiser-who .organiser-name { margin: 0; }
