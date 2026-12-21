@@ -1,5 +1,15 @@
 # claudecommunity.at
 
+## v3.8  Vienna-Conversation  ·  21.12.2026
+Two more slides are published. Source: Linda, 21.12.2026, after Daniel
+Baumgartner agreed to his picture on the website.
+- Slide 6 "Your hosts" and slide 48 "Thank you, Vienna" are off the hold list:
+  38 of 48 slides in the viewer and in the deck PDF. Slide 48 shows both
+  LinkedIn addresses as QR codes. Slide 6 is also in the pre-show rotation.
+- Still held back, ten slides: 3 and 7 (names of volunteers), 12 and 13 (the
+  January speaker), 15 (street address), 16 and 27 (the code of the live
+  poll), 19 (the exit pass), 37 (the submitted talks) and 44.
+
 ## v3.7  Vienna-Conversation  ·  21.12.2026
 The prompt cards work the way Linda meant them: the guest's own Claude leads
 through the evening and answers from what it knows about the guest. Source:
