@@ -1421,3 +1421,6 @@ a[target="_blank"]::after {
 .organizer-compact { grid-template-columns: 160px minmax(0, 1fr); }
 .organizer-rule { grid-column: 1 / -1; width: 100%; border: 0; border-top: 1px solid var(--line); margin: 0; }
 @media (max-width: 780px) { .organizer-compact { grid-template-columns: 1fr; } }
+
+/* Buttons use the font of the page. Browsers give them Arial otherwise (v3.15). */
+button, input, select, textarea { font-family: inherit; }

@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v3.15  ·  December 21, 2026
+Same font on every button. Source: Linda, December 21, 2026.
+- Previous, Next, Full screen and the copy buttons of the prompt cards were
+  shown in the browser's default button font. They now use the body font.
+
 ## v3.14  ·  December 21, 2026
 American English everywhere. Source: Linda, December 21, 2026.
 - Dates in the English text are in American order: "January 21, 2027".
