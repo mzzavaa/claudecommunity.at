@@ -18,6 +18,7 @@
     {{- with $p.kicker }}
     <p class="kicker">{{ . }}</p>
     {{- end }}
+    {{- partial "when.html" . }}
     <h1 id="event-title">{{ .Title }}</h1>
     <p class="lead">{{ $p.lead }}</p>
     <p class="button-row">
@@ -247,6 +248,9 @@
 </section>
 
 {{- with resources.Get "js/event.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- with resources.Get "js/when.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
 {{- end }}
 {{- end }}

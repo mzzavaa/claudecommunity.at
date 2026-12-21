@@ -1,5 +1,23 @@
 # claudecommunity.at
 
+## v3.2  Vienna-Conversation  ·  21.12.2026
+Every event says how far away it is.
+- A chip on each event card, on the event page and on the start page strip:
+  "in 30 minutes", "in 23 hours" when it is less than a day, "tomorrow",
+  "in 5 days", "in 4 weeks", "next month", "in 2 months". An event that only
+  has a month so far counts in months. A running event says "Happening now",
+  a past one "Just ended", "yesterday", "4 weeks ago".
+- Four bars show the distance: four within a day, three within a week, two
+  within a month, one for later. The overview explains them in one line.
+- The nearest event of all gets "Next up" and a pulsing dot, on every page
+  it appears on. The dot stands still for visitors who ask for less motion.
+- The browser fills the chips and refreshes them every minute, in English
+  and German (Intl.RelativeTimeFormat). Without JavaScript they stay hidden.
+- New front matter on event pages: `card.start` and `card.end` (date-time with
+  offset), or `card.month` while only the month is known. The Conversation ends
+  at 22:00 as in its agenda, the January meetup runs 17:00 to 22:00 as on Luma.
+  New: layouts/_partials/when.html, assets/js/when.js.
+
 ## v3.1  Vienna-Conversation  ·  21.12.2026
 An overview of all events with pages for January and February, an agenda whose
 parts open on a click, a pre-show for the room screen, and Daniel Baumgartner

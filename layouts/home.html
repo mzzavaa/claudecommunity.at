@@ -38,6 +38,7 @@
   <div class="container event-strip-inner">
     <div>
       <p class="kicker">{{ .Params.kicker }}</p>
+      {{- partial "when.html" . }}
       <h2 id="event-strip-title">{{ .Title }}</h2>
     </div>
     <p class="button-row">
@@ -240,5 +241,8 @@
     </ul>
   </div>
 </section>
+{{- end }}
+{{- with resources.Get "js/when.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
 {{- end }}
 {{- end }}

@@ -8,6 +8,7 @@ kicker: "February 2027 · Vienna"
 lead: "A hands-on workshop in Vienna. Details coming soon."
 card:
   date: "2027-02"
+  month: "2027-02"
   plate: "vienna-workshop"
   plate_alt: "Claude Community Vienna Workshop plate: a hand with simple shapes."
   when: "Workshop · February 2027"
