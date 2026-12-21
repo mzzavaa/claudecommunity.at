@@ -1,5 +1,13 @@
 # claudecommunity.at
 
+## v3.11  Vienna-Conversation  ·  21.12.2026
+Daniel with his picture on the start page. Source: Linda, 21.12.2026.
+- The organiser section of the start page showed Daniel as a text link only.
+  It now shows him the same way as Linda: his picture on the left in the same
+  size, his name, "Co-organiser", one sentence and the link to his LinkedIn
+  profile.
+- The heading of the section is "Organisers" (German: "Organisationsteam").
+
 ## v3.10  Vienna-Conversation  ·  21.12.2026
 Slides and handouts open in the browser. Source: Linda, 21.12.2026.
 - The button "Download the deck" under the slides is gone. A plain link opens
