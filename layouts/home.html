@@ -32,6 +32,27 @@
 </section>
 {{- end }}
 
+{{- /* The current event, when its page exists (i18n event_path). ------------ */}}
+{{- with site.GetPage (i18n "event_path") }}
+<section class="event-strip" aria-labelledby="event-strip-title">
+  <div class="container event-strip-inner">
+    <div>
+      <p class="kicker">{{ .Params.kicker }}</p>
+      <h2 id="event-strip-title">{{ .Title }}</h2>
+    </div>
+    <p class="button-row">
+      <a class="button button-accent" href="{{ .RelPermalink }}">{{ i18n "event_strip_label" }}</a>
+      {{- with site.GetPage (i18n "prompts_path") }}
+      <a class="button button-outline-light" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+      {{- end }}
+      {{- with site.GetPage (i18n "events_path") }}
+      <a class="button button-outline-light" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>
+      {{- end }}
+    </p>
+  </div>
+</section>
+{{- end }}
+
 {{- /* Three ways to take part --------------------------------------------- */}}
 {{- with $p.take_part }}
 {{- $luma := site.Params.luma_url }}
@@ -191,6 +212,12 @@
         <a class="button button-secondary" href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a>
         {{- end }}
       </p>
+      {{- with $about.Params.co_organiser }}
+      <div class="co-organiser">
+        <h3>{{ .heading }}</h3>
+        <p><a href="{{ .link }}"{{ if partial "is-external.html" .link }} target="_blank"{{ end }}>{{ .name }}</a></p>
+      </div>
+      {{- end }}
     </div>
   </div>
 </section>

@@ -1,0 +1,73 @@
+{{- define "main" }}
+{{- /* Pre-show for the room screen (layout: preshow). Slides of one event
+     rotate while doors are open, and a bar follows the agenda of that event
+     by the clock: what is running, what comes next and in how many minutes.
+     The slides come from static/events/<event>/slides/, the agenda from the
+     front matter of the event page (param event_page). A slide on the "hold"
+     list in data/events/<event>.json is never shown. */}}
+{{- $p := .Params }}
+{{- $key := $p.event }}
+{{- $data := index hugo.Data.events $key }}
+{{- $base := printf "events/%s" $key }}
+{{- $hold := $data.hold | default slice }}
+{{- $ev := site.GetPage $p.event_page }}
+{{- $agenda := $ev.Params.agenda }}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    {{- with $p.kicker }}
+    <p class="kicker">{{ . }}</p>
+    {{- end }}
+    <h1 id="page-title">{{ .Title }}</h1>
+    <p class="lead">{{ $p.lead }}</p>
+    <p class="button-row">
+      <button class="button button-primary preshow-full" type="button" hidden>{{ i18n "slides_full" }}</button>
+      <a class="button button-secondary" href="{{ $ev.RelPermalink }}">{{ $p.back_label }}</a>
+    </p>
+  </div>
+</section>
+
+<section class="section section-tint" aria-label="{{ .Title }}">
+  <div class="container">
+    <div class="preshow" data-preshow data-interval="{{ $p.interval | default 12 }}"
+      data-now="{{ $p.labels.now }}" data-next="{{ $p.labels.next }}" data-in="{{ $p.labels.in }}"
+      data-min="{{ $p.labels.min }}" data-before="{{ $p.labels.before }}" data-after="{{ $p.labels.after }}">
+      <ol class="preshow-track" aria-live="off">
+        {{- $n := 0 }}
+        {{- range $p.slides }}
+        {{- if not (in $hold .) }}
+        {{- $n = add $n 1 }}
+        <li{{ if eq $n 1 }} class="is-on"{{ end }}>
+          <img src="{{ printf "%s/slides/%02d.webp" $base . | relURL }}" width="1600" height="900" lang="en"
+            alt="{{ i18n "slide" }} {{ . }}: {{ index $data.slides (sub . 1) }}"{{ if gt $n 1 }} loading="lazy"{{ end }} decoding="async">
+        </li>
+        {{- end }}
+        {{- end }}
+      </ol>
+      <div class="preshow-bar">
+        <div class="preshow-status" aria-live="polite">
+          <span class="preshow-kicker" data-preshow-kicker>{{ $p.labels.before }}</span>
+          <span class="preshow-line" data-preshow-line>{{ $ev.Title }}</span>
+          <span class="preshow-next" data-preshow-next></span>
+        </div>
+        <span class="preshow-clock" data-preshow-clock aria-hidden="true"></span>
+        <img class="preshow-qr" src="{{ printf "qr/%s.svg" $p.qr | relURL }}" width="72" height="72" alt="{{ $p.qr_alt }}">
+      </div>
+      <ol data-preshow-agenda hidden>
+        {{- $items := $agenda.items }}
+        {{- range $i, $item := $items }}
+        {{- $end := $agenda.end }}
+        {{- with index $items (add $i 1) }}{{ $end = .time }}{{ end }}
+        <li data-time="{{ $item.time }}" data-start="{{ $agenda.date }}T{{ $item.time }}:00{{ $agenda.offset }}" data-end="{{ $agenda.date }}T{{ $end }}:00{{ $agenda.offset }}">{{ $item.label }}</li>
+        {{- end }}
+      </ol>
+    </div>
+    {{- range $p.notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+
+{{- with resources.Get "js/preshow.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}

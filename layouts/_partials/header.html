@@ -18,7 +18,7 @@
       <ul>
         {{- /* Real pages, not anchors on the start page. The current page gets aria-current. */}}
         {{- $cur := . }}
-        {{- range slice (slice "about_path" "nav_about") (slice "formats_path" "nav_formats") (slice "prep_guide_path" "nav_host") (slice "speak_path" "nav_speak") (slice "models_path" "nav_models") (slice "claude_page_path" "nav_this_site") }}
+        {{- range slice (slice "events_path" "nav_events") (slice "about_path" "nav_about") (slice "formats_path" "nav_formats") (slice "prep_guide_path" "nav_host") (slice "speak_path" "nav_speak") (slice "models_path" "nav_models") (slice "claude_page_path" "nav_this_site") }}
         {{- $label := i18n (index . 1) }}
         {{- with site.GetPage (i18n (index . 0)) }}
         <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur.RelPermalink }} aria-current="page"{{ end }}>{{ $label }}</a></li>

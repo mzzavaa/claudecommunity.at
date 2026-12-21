@@ -1,0 +1,252 @@
+{{- define "main" }}
+{{- /* One event (layout: event): facts, agenda, slides, handouts. Every block
+     is optional, so an event that is only announced uses the same layout
+     (front matter `soon`). The overview of all events is layouts/events.html. The texts
+     come from the front matter, so the English and German pages share this
+     layout. The slides and the deck come from data/events/<event>.json and
+     static/events/<event>/ (scripts/event-assets.py). The agenda marks the
+     running part on the day of the event (assets/js/event.js). */}}
+{{- $p := .Params }}
+{{- $key := $p.event }}
+{{- $data := dict }}
+{{- with $key }}{{ $data = index hugo.Data.events . }}{{ end }}
+{{- $base := printf "events/%s" $key }}
+{{- $prompts := site.GetPage (i18n "prompts_path") }}
+
+<section class="page-hero event-hero" aria-labelledby="event-title">
+  <div class="container">
+    {{- with $p.kicker }}
+    <p class="kicker">{{ . }}</p>
+    {{- end }}
+    <h1 id="event-title">{{ .Title }}</h1>
+    <p class="lead">{{ $p.lead }}</p>
+    <p class="button-row">
+      {{- with $p.agenda }}
+      <a class="button button-primary" href="#agenda">{{ .heading }}</a>
+      {{- end }}
+      {{- with $p.slides }}
+      <a class="button button-secondary" href="#slides">{{ .heading }}</a>
+      {{- end }}
+      {{- with $p.prompts }}
+      {{- with $prompts }}
+      <a class="button button-secondary" href="{{ .RelPermalink }}">{{ $p.prompts.label }}</a>
+      {{- end }}
+      {{- end }}
+      {{- with $p.register }}
+      <a class="button button-primary" href="{{ site.Params.luma_url }}"{{ if partial "is-external.html" site.Params.luma_url }} target="_blank"{{ end }}>{{ .label }}</a>
+      {{- end }}
+      {{- with site.GetPage (i18n "events_path") }}
+      <a class="button button-secondary" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>
+      {{- end }}
+    </p>
+    <ul class="event-facts">
+      {{- range $p.facts }}
+      <li>
+        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
+        <div>
+          <h2>{{ .label }}</h2>
+          <p>{{ .text | markdownify }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{- /* Details follow: an event that is announced but not planned out yet ----- */}}
+{{- with $p.soon }}
+<section class="section" aria-labelledby="soon-title">
+  <div class="container">
+    <div class="prose">
+      <p class="kicker">{{ .kicker }}</p>
+      <h2 id="soon-title" class="event-question">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* The question --------------------------------------------------------- */}}
+{{- with $p.question }}
+<section class="section" aria-labelledby="question-title">
+  <div class="container">
+    <div class="prose">
+      <p class="kicker">{{ .kicker }}</p>
+      <h2 id="question-title" class="event-question">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Agenda --------------------------------------------------------------- */}}
+{{- with $p.agenda }}
+{{- $day := .date }}
+{{- $offset := .offset }}
+<section id="agenda" class="section section-tint" aria-labelledby="agenda-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="agenda-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <ol class="agenda event-agenda" data-now-label="{{ .now_label }}">
+      {{- $items := .items }}
+      {{- $last := .end }}
+      {{- range $i, $item := $items }}
+      {{- $end := $last }}
+      {{- with index $items (add $i 1) }}{{ $end = .time }}{{ end }}
+      <li class="agenda-row{{ with $item.kind }} agenda-{{ . }}{{ end }}" data-start="{{ $day }}T{{ $item.time }}:00{{ $offset }}" data-end="{{ $day }}T{{ $end }}:00{{ $offset }}">
+        <span class="agenda-time">{{ $item.time }}</span>
+        <span class="agenda-icon">{{ partial "icon.html" $item.icon }}</span>
+        {{- if $item.more }}
+        <details class="agenda-label agenda-more">
+          <summary>{{ $item.label }}</summary>
+          <div class="agenda-more-body">
+            {{- range $item.more }}
+            <p>{{ . | markdownify }}</p>
+            {{- end }}
+          </div>
+        </details>
+        {{- else }}
+        <span class="agenda-label">{{ $item.label }}{{ with $item.detail }}<span class="agenda-detail">{{ . }}</span>{{ end }}</span>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ol>
+    {{- range .notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- /* Good to know --------------------------------------------------------- */}}
+{{- with $p.good_to_know }}
+<section class="section" aria-labelledby="know-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="know-title">{{ .heading }}</h2>
+    </div>
+    <ul class="need-grid">
+      {{- range .items }}
+      <li class="need-card">
+        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
+        <p>{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Slides --------------------------------------------------------------- */}}
+{{- with $p.slides }}
+{{- $hold := $data.hold | default slice }}
+{{- $shown := 0 }}
+{{- range $i, $alt := $data.slides }}{{ if not (in $hold (add $i 1)) }}{{ $shown = add $shown 1 }}{{ end }}{{ end }}
+<section id="slides" class="section section-tint" aria-labelledby="slides-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="slides-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <div class="slides" data-slides>
+      <ol class="slides-track" tabindex="0" aria-label="{{ .heading }}">
+        {{- $n := 0 }}
+        {{- range $i, $alt := $data.slides }}
+        {{- $num := add $i 1 }}
+        {{- if not (in $hold $num) }}
+        {{- $n = add $n 1 }}
+        <li id="slide-{{ $num }}">
+          <img src="{{ printf "%s/slides/%02d.webp" $base $num | relURL }}" width="1600" height="900" lang="en"
+            alt="{{ i18n "slide" }} {{ $num }}: {{ $alt }}"{{ if gt $n 1 }} loading="lazy"{{ end }} decoding="async">
+        </li>
+        {{- end }}
+        {{- end }}
+      </ol>
+      <div class="slides-bar" hidden>
+        <button class="button button-secondary slides-prev" type="button">{{ i18n "slides_prev" }}</button>
+        <span class="slides-count" aria-live="polite"><span data-slides-current>1</span> / {{ $shown }}</span>
+        <button class="button button-secondary slides-next" type="button">{{ i18n "slides_next" }}</button>
+        <button class="button button-secondary slides-full" type="button" hidden>{{ i18n "slides_full" }}</button>
+      </div>
+    </div>
+    <p class="button-row">
+      <a class="button button-primary" href="{{ printf "%s/%s" $base $data.deck | relURL }}" download>{{ .download_label }} ({{ $data.deck_version }}, PDF, {{ partial "filesize.html" (printf "static/%s/%s" $base $data.deck) }})</a>
+    </p>
+    {{- range .notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- /* Handouts and everything else to take along --------------------------- */}}
+{{- with $p.resources }}
+<section id="resources" class="section" aria-labelledby="resources-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="resources-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <ul class="tool-grid download-grid">
+      {{- range .items }}
+      {{- $file := printf "%s/downloads/%s" $base .file }}
+      <li class="tool-card">
+        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+        <p class="tool-link"><a href="{{ $file | relURL }}" download>{{ $p.resources.download_label }} ({{ .format }}, PDF, {{ partial "filesize.html" (printf "static/%s" $file) }})</a></p>
+      </li>
+      {{- end }}
+    </ul>
+    {{- range .notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- /* Prompt cards --------------------------------------------------------- */}}
+{{- with $p.prompts }}
+{{- with $prompts }}
+<section class="section section-tint" aria-labelledby="event-prompts-title">
+  <div class="container">
+    <div class="prose">
+      <h2 id="event-prompts-title">{{ $p.prompts.heading }}</h2>
+      <p class="lead">{{ $p.prompts.text }}</p>
+      <p class="button-row"><a class="button button-primary" href="{{ .RelPermalink }}">{{ $p.prompts.label }}</a></p>
+    </div>
+  </div>
+</section>
+{{- end }}
+{{- end }}
+
+{{- /* After the evening, and what comes next -------------------------------- */}}
+<section class="section section-ink" aria-labelledby="next-title">
+  <div class="container">
+    <div class="card-grid">
+      {{- with $p.after }}
+      <div class="card">
+        <h2>{{ .heading }}</h2>
+        <p>{{ .text }}</p>
+      </div>
+      {{- end }}
+      {{- with $p.next }}
+      <div class="card">
+        <h2 id="next-title">{{ .heading }}</h2>
+        <p>{{ .text }}</p>
+        <p class="button-row"><a class="button button-accent" href="{{ site.Params.luma_url }}"{{ if partial "is-external.html" site.Params.luma_url }} target="_blank"{{ end }}>{{ .label }}</a></p>
+      </div>
+      {{- end }}
+    </div>
+    {{- with $p.thanks }}
+    <p class="note">{{ . }}</p>
+    {{- end }}
+  </div>
+</section>
+
+{{- with resources.Get "js/event.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}

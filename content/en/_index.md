@@ -2,7 +2,7 @@
 # Home page copy (English). Every factual sentence is backed by a public
 # source; the sources are listed in README.md under "Where the facts come from".
 title: "Claude Community Austria"
-description: "Community-run Claude meetups in Austria, starting in Vienna. Organised by Linda Mohamed. Locations, speakers and workshops wanted."
+description: "Community-run Claude meetups in Austria, starting in Vienna. Organised by Linda Mohamed and Daniel Baumgartner. Locations, speakers and workshops wanted."
 translationKey: "home"
 
 # Prefilled emails. Subjects and bodies are used by the buttons below.
@@ -15,7 +15,7 @@ mail:
 
 hero:
   chapter: "First chapter: Vienna"
-  lead: "A community for people who build with Claude or want to learn how. Organised in Vienna by Linda Mohamed, Claude Community Ambassador."
+  lead: "A community for people who build with Claude or want to learn how. Organised in Vienna by Linda Mohamed, Claude Community Ambassador, and Daniel Baumgartner, co-organiser."
   image_alt: "Claude Community plate for Vienna: a hand-drawn globe under the arched words Claude Community, with Vienna below."
   buttons:
     - label: "Take part"

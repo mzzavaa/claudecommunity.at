@@ -180,6 +180,23 @@ done
 exiftool -overwrite_original -all= static/images/organiser/linda-mohamed-*.jpg
 ```
 
+## Event pages and prompt cards
+
+An event has one content file per language with `layout: "event"` (see `content/en/vienna-conversation.md`) and one data file, `data/events/<event>.json`: the name of the deck PDF, one alt text per slide and a `hold` list.
+
+- **Slides:** `make event-slides EVENT=vienna-conversation DECK=/path/to/deck.pdf` writes `static/events/<event>/slides/NN.webp` and the deck PDF (needs uv). A slide number in `hold` is left out of the viewer and cut from the PDF; run the target again after changing the list, and before the commit, so a held slide never enters the history. The alt texts in the data file are public too: keep the one of a held slide neutral.
+- **Handouts:** PDF files in `static/events/<event>/downloads/`, listed under `resources` in the content file. They are copies; the originals stay where Linda keeps them. A handout that is only partly released gets a copy with those pages only, and the page range in its file name.
+- **The running part:** on the day of the event, `assets/js/event.js` marks the agenda row whose time has come. `agenda.date`, `agenda.offset` and `agenda.end` in the front matter set the clock.
+- **The start page and the footer** show the event whose path is `event_path` in `i18n/*.toml`. For the next event, point it at the new page.
+- **Agenda details:** an agenda item with a `more` list opens on a click and shows those lines (plain `<details>`, works without JavaScript). On the evening the running part opens by itself.
+- **An event that is only announced** needs no data file: leave out `event`, `agenda`, `slides` and `resources`, and add a `soon` block (see `content/en/vienna-meetup-january.md`).
+- **The overview** (`layout: "events"`, `/events/` and `/de/termine/`) lists every page with `layout: "event"` in date order. It reads the `card` block of each event page: `date` for the order, `format` for the brand plate, `when`, `where`, `note`.
+- **The pre-show** (`layout: "preshow"`, see `content/en/vienna-conversation-preshow.md`) is for the room screen: the slides listed under `slides` rotate, and a bar follows the agenda of the event page named in `event_page` by the clock. A slide on the `hold` list is never shown, even if it is listed.
+
+The prompt cards (`layout: "prompts"`) come from `data/prompts.json`, in English and German. A prompt above `max_words` stops the build, so a card stays one short message. Every card has a QR code that opens `/prompts/#<id>`, never the prompt itself, so a prompt can change without a new code. `make qr` draws the codes into `static/qr/` and writes `data/qr.json`; `make check` fails while they do not match the cards.
+
+"Open in Claude" links to `https://claude.ai/new?q=<prompt>`. Anthropic documents a prefilled prompt for the desktop app ([Open Claude Desktop with a link](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link)) and, on phones, only for the Code tab ([Open the Claude mobile app with a link](https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link)); both read on 21.12.2026. For the browser and the phone app's chat it is not documented, which is why every card also has a copy button and the page says so.
+
 ## Privacy
 
 No cookies, no third-party fonts, no embeds. Since v2.3 the site counts visits with Plausible Analytics: one script from plausible.io in `layouts/_partials/head.html`, in production builds only (the local dev server loads nothing from another server). Plausible sets no cookie and stores nothing on the device; what it collects is described on the privacy pages under "Visitor statistics". That script and its requests to plausible.io are the only requests to another server until a visitor clicks an external link. What the script collects is set in the Plausible dashboard, not in this repository: on 21.12.2026 outbound links, file downloads and form submissions were switched on (the site has no form yet). When a setting changes there, or the first form is added, the privacy pages must follow. The Ambassador kit still tells other chapters to build without analytics; this site is the exception to its own kit. GitHub Pages logs visitor IP addresses for security (see the Datenschutz page). If a video is ever embedded, use a click-to-load facade with youtube-nocookie.com and add it to the Datenschutz page.
