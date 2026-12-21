@@ -158,8 +158,7 @@ agenda:
 
 contact:
   heading: "Fragen?"
-  text: "Um das Gastgeben zu planen, buchen Sie einen Termin. Für Fragen schreiben Sie an Daniel."
-  email_label: "E-Mail an Daniel"
+  text: "Um das Gastgeben zu planen, buchen Sie einen Termin. Mit Fragen melden Sie sich bei einem von uns."
   booking_label: "Termin zum Gastgeben buchen"
   subject: "Frage: Claude Community Wien"
 ---

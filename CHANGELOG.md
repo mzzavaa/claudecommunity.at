@@ -1,5 +1,15 @@
 # claudecommunity.at
 
+## v3.16  ·  December 22, 2026
+Reach out to one of us. Source: Linda, December 22, 2026.
+- Wherever the site offers contact, both organizers are shown as small
+  profiles: picture, role, email and social links. Linda also has the
+  15-minute call. This corrects v3.13, which sent questions only to Daniel.
+- Places: call for speakers, prep guide, contact section of the start page,
+  January and February pages. The same links stand in the host cards of the
+  event page and in the profiles on the start page and the About page.
+- Links live in one file, data/people.json.
+
 ## v3.15  ·  December 21, 2026
 Same font on every button. Source: Linda, December 21, 2026.
 - Previous, Next, Full screen and the copy buttons of the prompt cards were

@@ -68,9 +68,9 @@
       <a class="button button-outline-light" href="{{ .RelPermalink }}">{{ $p.cta.vote_label }}</a>
       {{- end }}
       {{- end }}
-      <a class="button button-outline-light" href="{{ partial "mailto.html" (dict "to" site.Params.email_daniel "subject" $p.cta.subject) }}">{{ $p.cta.question_label }}</a>
     </p>
   </div>
+  {{- partial "reach-out.html" (dict "subject" $p.cta.subject) }}
   </div>
 </section>
 {{- end }}

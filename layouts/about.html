@@ -70,11 +70,13 @@
       </ul>
       <p>{{ .claude_text | markdownify }}</p>
       <p class="button-row">
-        <a class="button button-secondary" href="{{ partial "mailto.html" (dict "subject" "Claude Community Austria") }}">{{ i18n "email_linda" }}</a>
         {{- range .links }}
+        {{- if ne .label "LinkedIn" }}
         <a class="button button-secondary" href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a>
         {{- end }}
+        {{- end }}
       </p>
+      {{- partial "person-links.html" (dict "who" "linda" "subject" "Claude Community Austria") }}
       {{- with $p.co_organizer }}
       <div class="co-organizer">
         <h3>{{ .heading }}</h3>
@@ -83,7 +85,7 @@
           <p class="organizer-name">{{ .name }}</p>
         </div>
         <p>{{ .text }}</p>
-        <p class="button-row"><a class="button button-secondary" href="{{ partial "mailto.html" (dict "to" site.Params.email_daniel "subject" "Claude Community Austria") }}">{{ i18n "email_daniel" }}</a> <a class="button button-secondary" href="{{ .link }}"{{ if partial "is-external.html" .link }} target="_blank"{{ end }}>{{ .link_label }}</a></p>
+        {{- partial "person-links.html" (dict "who" "daniel" "subject" "Claude Community Austria") }}
       </div>
       {{- end }}
     </div>

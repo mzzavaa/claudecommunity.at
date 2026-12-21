@@ -1,0 +1,16 @@
+{{- /* Both organizers as small profiles: picture, role, email, call, social.
+     Call: partial "reach-out.html" (dict "subject" "...") */}}
+{{- $subject := .subject }}
+<ul class="reach-out">
+  {{- range slice "linda" "daniel" }}
+  {{- $x := index hugo.Data.people . }}
+  <li class="reach-card">
+    {{- partial "avatar.html" (dict "person" (dict "name" $x.name "photo" $x.photo) "size" 72) }}
+    <div>
+      <p class="reach-name">{{ $x.name }}</p>
+      <p class="reach-role">{{ i18n $x.role }}</p>
+      {{- partial "person-links.html" (dict "who" . "subject" $subject) }}
+    </div>
+  </li>
+  {{- end }}
+</ul>
