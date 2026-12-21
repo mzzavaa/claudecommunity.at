@@ -1,5 +1,22 @@
 # claudecommunity.at
 
+## v3.5  Vienna-Conversation  ·  21.12.2026
+The optional last part is one group for everyone who wants to contribute.
+Source: Linda, 21.12.2026.
+- Agenda, 20:40: "Last part: your part in this community". Everyone who wants
+  to contribute comes together in one group; only if they are many, they
+  split by how they want to help (host, speak, volunteer, something else).
+  They talk about how to contribute, who should meet whom, and ideas for the
+  next events. It replaces the four topic groups that each planned an evening.
+- Slides and deck from v13.1 (was v13.0): the poll "Your part, if you want
+  one" is slide 42 now and the new slide "Come together" is slide 43. The same
+  twelve slides are held back.
+- Practice Canvas v5.1, page 1 (was v5.0): box 9 is "How we could contribute".
+- Prompt card "evening" (same address, same QR code): now "My part in this
+  community", one sentence for the sign-up poster.
+- Read again by text recognition after the export: no Slido code, no e-mail
+  address, no phone number, no names other than the two organisers.
+
 ## v3.4  Vienna-Conversation  ·  21.12.2026
 The agenda panels are shorter on a phone. Nothing changes on a wide screen.
 - On a phone an opened part is about 40 per cent shorter (all ten parts

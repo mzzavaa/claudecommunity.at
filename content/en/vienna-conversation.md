@@ -190,20 +190,26 @@ agenda:
       icon: "calendar"
       kind: "stage"
       optional: true
-      label: "Last part: each group plans one evening for 2027"
+      label: "Last part: your part in this community"
       detail:
-        lead: "Contributing is optional. Stay for it if you want a part in what comes next."
+        lead: "Optional. Everyone who wants to contribute comes together in one group."
         groups:
-          label: "New groups once more, by topic"
+          label: "Only if we are many: we split by how you want to help"
           items:
-            - "Beyond code"
-            - "Daily workflow"
-            - "What is new"
-            - "Agents"
-        steps:
-          - icon: "list"
-            title: "Plan one evening for 2027"
-            text: "A title, a format, who could speak and who could host."
+            - "Host"
+            - "Speak"
+            - "Volunteer"
+            - "Something else"
+          note: "Want to help? Put your first name on the poster at the wall."
+        questions:
+          label: "What we talk about"
+          items:
+            - icon: "speech"
+              text: "How could you contribute?"
+            - icon: "share"
+              text: "Who should meet whom?"
+            - icon: "bulb"
+              text: "Ideas for the next events"
     - time: "21:00"
       icon: "clock"
       open: true
@@ -280,7 +286,7 @@ resources:
     - icon: "people"
       title: "Practice Canvas"
       format: "A3, page 1 of 2"
-      file: "Claude-Conversation-Vienna_Practice-Canvas_v5.0_A3_Page-1.pdf"
+      file: "Claude-Conversation-Vienna_Practice-Canvas_v5.1_A3_Page-1.pdf"
       text: "One per station. What the groups know about working with Claude: what works, what does not, tools worth stealing and the three best tips."
     - icon: "speech"
       title: "Wall cards"
