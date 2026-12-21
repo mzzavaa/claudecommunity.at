@@ -190,20 +190,26 @@ agenda:
       icon: "calendar"
       kind: "stage"
       optional: true
-      label: "Letzter Teil: jede Gruppe plant einen Abend für 2027"
+      label: "Letzter Teil: Ihr Teil in dieser Community"
       detail:
-        lead: "Mitmachen ist freiwillig. Bleiben Sie, wenn Sie einen Teil von dem übernehmen möchten, was als Nächstes kommt."
+        lead: "Freiwillig. Alle, die etwas beitragen möchten, kommen in einer Gruppe zusammen."
         groups:
-          label: "Noch einmal neue Gruppen, nach Thema"
+          label: "Nur wenn wir viele sind: wir teilen uns danach, wie Sie helfen möchten"
           items:
-            - "Beyond Code"
-            - "Daily Workflow"
-            - "What is new"
-            - "Agents"
-        steps:
-          - icon: "list"
-            title: "Planen Sie einen Abend für 2027"
-            text: "Titel, Format, wer sprechen und wer Gastgeber sein könnte."
+            - "Host"
+            - "Sprechen"
+            - "Mithelfen"
+            - "Etwas anderes"
+          note: "Sie möchten helfen? Schreiben Sie Ihren Vornamen auf das Plakat an der Wand."
+        questions:
+          label: "Worüber wir reden"
+          items:
+            - icon: "speech"
+              text: "Wie könnten Sie beitragen?"
+            - icon: "share"
+              text: "Wer sollte wen kennenlernen?"
+            - icon: "bulb"
+              text: "Ideen für die nächsten Events"
     - time: "21:00"
       icon: "clock"
       open: true
@@ -280,7 +286,7 @@ resources:
     - icon: "people"
       title: "Practice Canvas"
       format: "A3, Seite 1 von 2"
-      file: "Claude-Conversation-Vienna_Practice-Canvas_v5.0_A3_Page-1.pdf"
+      file: "Claude-Conversation-Vienna_Practice-Canvas_v5.1_A3_Page-1.pdf"
       text: "Eines pro Station. Was die Gruppen über die Arbeit mit Claude wissen: was funktioniert, was nicht, Werkzeuge zum Abschauen und die drei besten Tipps."
     - icon: "speech"
       title: "Karten für die Wand"

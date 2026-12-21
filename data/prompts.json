@@ -69,14 +69,14 @@
     {
       "id": "evening",
       "en": {
-        "when": "Last part · Practice Canvas box 9",
-        "title": "One evening for 2027",
-        "text": "Our group wants an evening about [topic]. Suggest a title, a format (meetup with talks, hands-on workshop, conversation or build day) and one question the evening should answer. Three lines, nothing else."
+        "when": "Last part · optional · Practice Canvas box 9",
+        "title": "My part in this community",
+        "text": "I could [host, speak or volunteer] for the Claude Community in Vienna. What I can offer: [what]. Write it as one sentence of at most 20 words for a sign-up poster, so the organisers know what to ask me for. Nothing else."
       },
       "de": {
-        "when": "Letzter Teil · Practice Canvas Feld 9",
-        "title": "Ein Abend für 2027",
-        "text": "Unsere Gruppe will einen Abend über [Thema]. Schlage einen Titel vor, ein Format (Meetup mit Vorträgen, Hands-on-Workshop, Conversation oder Build Day) und eine Frage, die der Abend beantworten soll. Drei Zeilen, sonst nichts."
+        "when": "Letzter Teil · freiwillig · Practice Canvas Feld 9",
+        "title": "Mein Teil in dieser Community",
+        "text": "Ich könnte für die Claude Community in Wien [Host sein, sprechen oder mithelfen]. Was ich anbieten kann: [was]. Schreibe das als einen Satz mit höchstens 20 Wörtern für ein Plakat zum Eintragen, damit die Organisatoren wissen, worum sie mich bitten können. Sonst nichts."
       }
     },
     {
