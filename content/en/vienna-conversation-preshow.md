@@ -10,7 +10,7 @@ event: "vienna-conversation"
 event_page: "/vienna-conversation"
 back_label: "Back to the event page"
 interval: 12
-slides: [1, 2, 4, 5, 8, 9, 10, 11, 14, 17, 18, 21, 22, 45]
+slides: [1, 2, 4, 5, 6, 8, 9, 10, 11, 14, 17, 18, 21, 22, 45]
 qr: "page-event-en"
 qr_alt: "QR code to the page of the event, claudecommunity.at/vienna-conversation"
 labels:
