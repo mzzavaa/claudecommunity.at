@@ -1,5 +1,13 @@
 # claudecommunity.at
 
+## v3.10  Vienna-Conversation  ·  21.12.2026
+Slides and handouts open in the browser. Source: Linda, 21.12.2026.
+- The button "Download the deck" under the slides is gone. A plain link opens
+  the whole deck in a new tab.
+- Each handout has a plain link "Open" that opens it in a new tab. No download
+  button, no file size. The paper format stays as a small line under the title.
+- layouts/_partials/filesize.html is no longer used and was removed.
+
 ## v3.9  Vienna-Conversation  ·  21.12.2026
 The registration slides show the numbers of the evening before the event.
 Source: the guest list on Luma, read on 21.12.2026 at 20:30, grouped without

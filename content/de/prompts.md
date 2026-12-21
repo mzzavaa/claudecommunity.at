@@ -41,7 +41,7 @@ everything:
   link:
     when: "Kostenlos"
     title: "Als Link"
-    text: "Die Agenda und die veröffentlichten Folien und Unterlagen stehen auf der Eventseite, zum Lesen und zum Herunterladen."
+    text: "Die Agenda und die veröffentlichten Folien und Unterlagen stehen auf der Eventseite, zum Öffnen und Lesen."
     label: "Unterlagen öffnen"
     qr_alt: "QR-Code, der die Unterlagen des Abends am Handy öffnet."
   claude:

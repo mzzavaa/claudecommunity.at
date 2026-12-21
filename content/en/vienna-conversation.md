@@ -266,7 +266,7 @@ good_to_know:
 slides:
   heading: "Slides"
   text: "The deck of the evening, slide by slide. Use the arrow keys, or swipe."
-  download_label: "Download the deck"
+  open_label: "Open the whole deck in a new tab"
   notes:
     - "Some slides of the deck are not published here."
     - "For the room screen while doors are open: the [pre-show](/vienna-conversation-preshow/) rotates the slides and follows the agenda by the clock."
@@ -274,7 +274,7 @@ slides:
 resources:
   heading: "Handouts"
   text: "What lies on your seat and hangs on the wall. The field notes are free to copy for your own community."
-  download_label: "Download"
+  open_label: "Open"
   notes:
     - "The exit pass, the last page of the field notes and the second page of the practice canvas are not published here."
     - "The handouts and the deck are pictures of the printed pages, without a text layer. A screen reader cannot read them. The slides in the viewer have a description each."

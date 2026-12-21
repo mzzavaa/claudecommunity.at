@@ -1412,3 +1412,7 @@ a[target="_blank"]::after {
 .prompt-start { max-width: 56rem; }
 .prompt-text-long { white-space: pre-line; max-height: 22rem; overflow: auto; }
 .prompt-start .prompt-number { background: var(--fg); color: var(--bg); }
+
+/* Slides and handouts open in the browser (v3.10): a plain link, no button, no file size. */
+.slides-open { margin: 18px 0 0 !important; }
+.tool-format { color: var(--muted); font-size: 0.9rem; margin: -0.2em 0 0.7em !important; }
