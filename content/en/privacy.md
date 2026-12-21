@@ -1,8 +1,8 @@
 ---
 title: "Privacy"
 translationKey: "privacy"
-description: "Privacy policy of claudecommunity.at: no analytics, no tracking, hosted on GitHub Pages."
-updated: "Last updated: 11 November 2026"
+description: "Privacy policy of claudecommunity.at: visitor statistics without cookies by Plausible, hosted on GitHub Pages."
+updated: "Last updated: 21 December 2026"
 ---
 
 ## Who is responsible
@@ -20,10 +20,10 @@ This policy covers claudecommunity.at. It does not cover other websites this sit
 ## In short
 
 {{% voting off %}}
-This website sets no cookies. It uses no analytics and no tracking tools. It loads no fonts, scripts or images from other servers. The Lora font is hosted on this website.
+This website sets no cookies. It counts visits with Plausible Analytics, which works without cookies and stores nothing on your device (see [Visitor statistics](#statistics)). The Plausible script is the only thing loaded from another server. Fonts and images are hosted on this website.
 {{% /voting %}}
 {{% voting on %}}
-This website uses no analytics and no tracking tools. It loads no fonts, scripts or images from other servers. The Lora font is hosted on this website. The one exception is the voting page: only if you agree there, it sets one cookie and sends your votes to the counting service (see [Voting on talks](#voting)).
+This website counts visits with Plausible Analytics, which works without cookies and stores nothing on your device (see [Visitor statistics](#statistics)). The Plausible script is the only thing loaded from another server on every page. Fonts and images are hosted on this website. The one cookie is on the voting page: only if you agree there, it sets one cookie and sends your votes to the counting service (see [Voting on talks](#voting)).
 {{% /voting %}}
 
 ## Light and dark mode
@@ -39,6 +39,20 @@ The website is served by GitHub Pages, a service of GitHub, Inc. in the United S
 Legal basis: Art. 6(1)(f) GDPR, legitimate interest in serving the website securely.
 
 GitHub processes this data under the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). According to that statement, GitHub participates in the EU-U.S. Data Privacy Framework and also relies on the European Commission's standard contractual clauses for transfers. US law may give authorities access rights that do not have an equivalent in EU law, and enforcing your rights there can be harder.
+
+## Visitor statistics with Plausible {#statistics}
+
+To see which pages are read and where visitors come from, this website uses Plausible Analytics, a service of Plausible Insights OÜ in Tartu, Estonia. Each page loads a small script from plausible.io.
+
+According to Plausible ([Plausible Data Policy](https://plausible.io/data-policy)), the script sets no cookies and stores nothing on your device. For each page view, and again while the page is open, it sends requests to Plausible with the address of the page, the page you came from, and how far and how long the page was read. On this website it also records clicks on links to other websites and downloads of files, each with the address of the link or file.
+
+Like every request on the web, these carry your IP address and your browser's identification (User-Agent). According to Plausible, they are used to work out the browser, the operating system, the type of device and the country, region and city, and to tell visitors apart for one day through a hash value whose key is deleted every 24 hours. The IP address itself is not stored. Visitors are not recognised on the next day, on another device or on another website.
+
+According to Plausible, the data is processed and stored in the European Union, on servers of European companies, and does not leave the EU.
+
+Legal basis: Art. 6(1)(f) GDPR, legitimate interest in knowing which pages are used, so the website can be improved.
+
+If you do not want your visits counted, you can block the script in your browser, or set the entry `plausible_ignore` to `true` in your browser's local storage for this website. The website works the same without the script.
 
 {{% voting on %}}
 ## Voting on talks {#voting}
@@ -81,6 +95,8 @@ This website links to other websites, for example claude.com, Discord, Reddit, L
 Email enquiries: as long as needed for the conversation or any resulting work.
 
 Server logs: as set by GitHub, see the GitHub General Privacy Statement.
+
+Visitor statistics: kept in Plausible as long as the Plausible subscription for this website is active. They hold no IP addresses.
 
 ## Your rights
 

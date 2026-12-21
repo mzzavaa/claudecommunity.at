@@ -63,6 +63,15 @@
 <meta name="twitter:image" content="{{ $og }}">
 <meta name="twitter:image:alt" content="{{ $ogAlt }}">
 
+{{- /* Visitor statistics by Plausible: no cookie, nothing stored on the
+     device (see the privacy page, "Visitor statistics"). Production builds
+     only, so the local dev server sends nothing to another server. The script is this
+     site's own from the Plausible dashboard. */}}
+{{- if hugo.IsProduction }}
+<script async src="https://plausible.io/js/pa-6KVm8EmV6OW2mvdm1u7_1.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+{{- end }}
+
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ cond $plates "images/brand/apple-touch-icon.png" "images/neutral/apple-touch-icon.png" | relURL }}">
 <link rel="preload" href="{{ "fonts/lora-variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>

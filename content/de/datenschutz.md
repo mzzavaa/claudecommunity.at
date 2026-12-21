@@ -1,8 +1,8 @@
 ---
 title: "Datenschutz"
 translationKey: "privacy"
-description: "Datenschutzerklärung von claudecommunity.at: keine Analyse- und Tracking-Werkzeuge, Hosting über GitHub Pages."
-updated: "Stand: 11. November 2026"
+description: "Datenschutzerklärung von claudecommunity.at: Besuchsstatistik ohne Cookies mit Plausible, Hosting über GitHub Pages."
+updated: "Stand: 21. Dezember 2026"
 ---
 
 ## Verantwortliche
@@ -20,10 +20,10 @@ Diese Erklärung gilt für claudecommunity.at. Sie gilt nicht für verlinkte ext
 ## Das Wichtigste
 
 {{% voting off %}}
-Diese Website setzt keine Cookies. Sie verwendet keine Analyse- und keine Tracking-Werkzeuge. Sie lädt keine Schriften, Skripte oder Bilder von fremden Servern. Die Schrift Lora liegt auf dieser Website selbst.
+Diese Website setzt keine Cookies. Sie zählt Besuche mit Plausible Analytics, das ohne Cookies auskommt und nichts auf Ihrem Gerät speichert (siehe [Besuchsstatistik](#statistik)). Das Skript von Plausible ist das Einzige, das von einem fremden Server geladen wird. Schriften und Bilder liegen auf dieser Website selbst.
 {{% /voting %}}
 {{% voting on %}}
-Diese Website verwendet keine Analyse- und keine Tracking-Werkzeuge. Sie lädt keine Schriften, Skripte oder Bilder von fremden Servern. Die Schrift Lora liegt auf dieser Website selbst. Die einzige Ausnahme ist die Abstimmungsseite: Nur wenn Sie dort zustimmen, setzt sie ein Cookie und sendet Ihre Stimmen an den Zähldienst (siehe [Abstimmung über Vorträge](#abstimmung)).
+Diese Website zählt Besuche mit Plausible Analytics, das ohne Cookies auskommt und nichts auf Ihrem Gerät speichert (siehe [Besuchsstatistik](#statistik)). Das Skript von Plausible ist das Einzige, das auf jeder Seite von einem fremden Server geladen wird. Schriften und Bilder liegen auf dieser Website selbst. Das einzige Cookie gibt es auf der Abstimmungsseite: Nur wenn Sie dort zustimmen, setzt sie ein Cookie und sendet Ihre Stimmen an den Zähldienst (siehe [Abstimmung über Vorträge](#abstimmung)).
 {{% /voting %}}
 
 ## Hell- und Dunkelmodus
@@ -39,6 +39,20 @@ Die Website wird über GitHub Pages ausgeliefert, einen Dienst der GitHub, Inc. 
 Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an der sicheren Auslieferung der Website.
 
 GitHub verarbeitet diese Daten nach dem [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) (Englisch). Laut dieser Erklärung nimmt GitHub am EU-US Data Privacy Framework teil und stützt Übermittlungen außerdem auf die Standardvertragsklauseln der Europäischen Kommission. US-Recht kann Behörden Zugriffsrechte einräumen, für die es im EU-Recht keine Entsprechung gibt, und die Durchsetzung Ihrer Rechte kann dort schwieriger sein.
+
+## Besuchsstatistik mit Plausible {#statistik}
+
+Um zu sehen, welche Seiten gelesen werden und woher Besucherinnen und Besucher kommen, verwendet diese Website Plausible Analytics, einen Dienst der Plausible Insights OÜ in Tartu, Estland. Jede Seite lädt dafür ein kleines Skript von plausible.io.
+
+Laut Plausible ([Plausible Data Policy](https://plausible.io/data-policy), Englisch) setzt das Skript keine Cookies und speichert nichts auf Ihrem Gerät. Bei jedem Seitenaufruf und solange die Seite geöffnet ist, sendet es Anfragen an Plausible: die Adresse der aufgerufenen Seite, die Adresse der Seite, von der Sie gekommen sind, und wie weit und wie lange die Seite gelesen wurde. Auf dieser Website erfasst es außerdem Klicks auf Links zu anderen Websites und das Herunterladen von Dateien, jeweils mit der Adresse des Links oder der Datei.
+
+Wie jede Anfrage im Web enthalten auch diese Ihre IP-Adresse und die Kennung Ihres Browsers (User-Agent). Laut Plausible werden daraus Browser, Betriebssystem, Gerätetyp sowie Land, Region und Stadt abgeleitet, und Besucherinnen und Besucher werden einen Tag lang über einen Hashwert unterschieden, dessen Schlüssel alle 24 Stunden gelöscht wird. Die IP-Adresse selbst wird nicht gespeichert. Am nächsten Tag, auf einem anderen Gerät oder auf einer anderen Website werden Sie nicht wiedererkannt.
+
+Laut Plausible werden die Daten in der Europäischen Union verarbeitet und gespeichert, auf Servern europäischer Unternehmen, und verlassen die EU nicht.
+
+Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse daran, zu wissen, welche Seiten genutzt werden, um die Website zu verbessern.
+
+Wenn Sie nicht möchten, dass Ihre Besuche gezählt werden, können Sie das Skript in Ihrem Browser blockieren oder im lokalen Speicher Ihres Browsers für diese Website den Eintrag `plausible_ignore` auf `true` setzen. Die Website funktioniert ohne das Skript genauso.
 
 {{% voting on %}}
 ## Abstimmung über Vorträge {#abstimmung}
@@ -81,6 +95,8 @@ Diese Website verlinkt auf andere Websites, zum Beispiel claude.com, Discord, Re
 Anfragen per E-Mail: so lange, wie es für die Kommunikation oder eine daraus entstehende Zusammenarbeit erforderlich ist.
 
 Serverprotokolle: nach den Vorgaben von GitHub, siehe GitHub General Privacy Statement.
+
+Besuchsstatistik: bei Plausible gespeichert, solange das Plausible-Abonnement für diese Website läuft. Sie enthält keine IP-Adressen.
 
 ## Ihre Rechte
 

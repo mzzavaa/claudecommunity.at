@@ -182,7 +182,7 @@ exiftool -overwrite_original -all= static/images/organiser/linda-mohamed-*.jpg
 
 ## Privacy
 
-No cookies, no analytics, no trackers, no third-party fonts or scripts. The site makes no request to any other server until a visitor clicks an external link. GitHub Pages logs visitor IP addresses for security (see the Datenschutz page). If a video is ever embedded, use a click-to-load facade with youtube-nocookie.com and add it to the Datenschutz page.
+No cookies, no third-party fonts, no embeds. Since v2.3 the site counts visits with Plausible Analytics: one script from plausible.io in `layouts/_partials/head.html`, in production builds only (the local dev server loads nothing from another server). Plausible sets no cookie and stores nothing on the device; what it collects is described on the privacy pages under "Visitor statistics". That script and its requests to plausible.io are the only requests to another server until a visitor clicks an external link. What the script collects is set in the Plausible dashboard, not in this repository: on 21.12.2026 outbound links, file downloads and form submissions were switched on (the site has no form yet). When a setting changes there, or the first form is added, the privacy pages must follow. The Ambassador kit still tells other chapters to build without analytics; this site is the exception to its own kit. GitHub Pages logs visitor IP addresses for security (see the Datenschutz page). If a video is ever embedded, use a click-to-load facade with youtube-nocookie.com and add it to the Datenschutz page.
 
 ## Where the facts come from
 

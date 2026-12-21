@@ -1,5 +1,19 @@
 # claudecommunity.at
 
+## v2.3  Visual-Home-Ambassador-Kit  ·  21.12.2026
+- Visitor statistics with Plausible Analytics: the site's script from
+  plausible.io in the head of every page, in production builds only. No
+  cookie, nothing stored on the device.
+- Privacy and Datenschutz: new section "Visitor statistics with Plausible"
+  (what is sent, what Plausible derives from it, where it is stored, legal
+  basis, how to opt out), "In short" and "How long data is kept" brought in
+  line, date set to 21 December 2026. Sources: Plausible Data Policy and
+  Privacy Policy, read 21.12.2026.
+- Footer: "No cookies, no analytics." is now "No cookies. Visitor statistics
+  without cookies, by Plausible." (EN and DE). README privacy section updated.
+- Not changed: the Ambassador kit still says "no analytics" for other
+  chapter sites.
+
 ## v2.2  Visual-Home-Ambassador-Kit  ·  13.11.2026
 - First publish to GitHub Pages. The Impressum and Imprint no longer show
   their open-items line; the items stay listed in the README.
