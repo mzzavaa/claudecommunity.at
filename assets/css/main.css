@@ -1407,3 +1407,8 @@ a[target="_blank"]::after {
 /* The co-organiser on the About page, with a small round picture. */
 .co-organiser-who { display: flex; align-items: center; gap: 14px; margin: 0.4em 0 0.6em; }
 .co-organiser-who .organiser-name { margin: 0; }
+
+/* The starter prompt (v3.7): longer than a card, so it keeps its line breaks. */
+.prompt-start { max-width: 56rem; }
+.prompt-text-long { white-space: pre-line; max-height: 22rem; overflow: auto; }
+.prompt-start .prompt-number { background: var(--fg); color: var(--bg); }

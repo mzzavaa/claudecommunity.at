@@ -307,7 +307,7 @@ resources:
 
 prompts:
   heading: "Prompt-Karten für den Abend"
-  text: "Neun kurze Prompts für die Teile des Abends, jeder eine Nachricht lang. Scannen Sie eine Karte mit dem Handy oder öffnen Sie die Seite am Handy."
+  text: "Lassen Sie sich von Ihrem eigenen Claude durch den Abend führen: eine Startnachricht, dann eine kurze Karte pro Teil. Claude antwortet aus dem, was es über Sie weiß, es gibt also nichts auszufüllen."
   label: "Prompt-Karten"
 
 after:

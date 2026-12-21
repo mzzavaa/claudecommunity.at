@@ -3,32 +3,37 @@ title: "Prompt-Karten"
 linkTitle: "Prompt-Karten"
 translationKey: "prompts"
 layout: "prompts"
-description: "Neun kurze Prompts für die Claude Conversation in Wien. Karte mit dem Handy scannen, Prompt kopieren oder in Claude öffnen. Jeder ist eine einzige kurze Nachricht."
+description: "Ihr eigenes Claude als Begleitung durch die Claude Conversation Wien: eine Startnachricht, dann eine kurze Karte pro Teil des Abends. Claude antwortet aus dem, was es über Sie weiß."
 kicker: "Claude Conversation Wien · 22. Dezember 2026"
-lead: "Neun Prompts für die Teile des Abends. Scannen Sie eine Karte mit dem Handy oder öffnen Sie diese Seite am Handy. Füllen Sie die Klammern aus, senden Sie ab und lesen Sie die Antwort jemandem vor."
+lead: "Lassen Sie sich von Ihrem eigenen Claude durch den Abend führen. Eine Startnachricht sagt ihm, wie der Abend abläuft. Dann schicken Sie pro Teil eine kurze Karte, und Claude antwortet aus dem, was es über Sie weiß. Nichts zum Ausfüllen."
 
 how:
   heading: "So funktioniert es"
   steps:
-    - icon: "screen"
-      title: "Scannen oder öffnen"
-      text: "Auf einem großen Bildschirm hat jede Karte einen QR-Code. Er öffnet diese Seite am Handy, bei dieser Karte. Dafür brauchen Sie keine App."
     - icon: "clipboard"
-      title: "Kopieren oder öffnen"
-      text: "„Prompt kopieren“ legt ihn in die Zwischenablage. „In Claude öffnen“ öffnet Claude in einem neuen Tab. Ob der Prompt dort schon eingetippt ist, hängt von Ihrer App ab, siehe unten."
+      title: "Einmal starten"
+      text: "Öffnen Sie einen neuen Chat in Ihrem eigenen Claude und schicken Sie die Startnachricht. Sie enthält den Plan des Abends."
     - icon: "send"
-      title: "Ausfüllen und senden"
-      text: "Ersetzen Sie die Wörter in [Klammern] durch Ihre eigenen. Eine Nachricht, eine kurze Antwort."
-  notes:
-    - "Die Karten sind absichtlich klein. Jeder Prompt ist eine Nachricht mit höchstens 50 Wörtern und verlangt eine Antwort von wenigen Zeilen. So verbraucht eine Karte wenig von Ihrem Claude-Kontingent."
-    - "Fügen Sie jede Karte in einen neuen Chat ein, mit ausgeschalteter Websuche. Ein langer Chat und eine Suche verbrauchen beide mehr, wie Anthropic auf der Seite über [Nutzungslimits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) (Englisch) erklärt."
-    - "„In Claude öffnen“ wurde nicht auf jedem Handy ausprobiert. Wenn Claude ohne den Prompt aufgeht, gehen Sie zurück, kopieren Sie ihn und fügen Sie ihn ein. Anthropic dokumentiert einen Link mit eingetipptem Prompt nur für die [Desktop-App](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link) (Englisch), und in einer anderen Form als hier verwendet. Für den Browser und die Handy-App ist er nicht dokumentiert."
+      title: "Eine Karte nach der anderen"
+      text: "Schicken Sie bei jedem Teil seine Karte im selben Chat, oder schreiben Sie einfach \"weiter\"."
+    - icon: "speech"
+      title: "Laut sagen"
+      text: "Claude antwortet aus Ihrem eigenen Verlauf. Lesen Sie es, ändern Sie, was nicht zu Ihnen passt, und sagen Sie es einem Menschen."
+start:
+  heading: "Hier beginnen"
+  text: "Schicken Sie das einmal, in einem neuen Chat. Claude erklärt Ihnen, wie der Abend abläuft, und gibt Ihnen Ihre Vorstellung."
+  after: "Bleiben Sie danach in diesem Chat."
 
 cards:
   heading: "Die Karten"
-  text: "In der Reihenfolge des Abends. Die Zeile über jedem Titel sagt, wann Sie die Karte verwenden und wohin das Ergebnis in Ihren Field Notes gehört."
+  text: "In der Reihenfolge des Abends, im selben Chat wie die Startnachricht. Die Zeile über jedem Titel sagt, wann Sie die Karte schicken und wohin die Antwort in Ihren Field Notes gehört."
   notes:
-    - "Die Prompts wurden mit Claude Code, einem KI-Agenten, aus den Field Notes und den Folien des Abends geschrieben. Was Claude auf dieser Website macht, steht auf einer [eigenen Seite](/de/claude-auf-dieser-seite/)."
+    - "Claude antwortet aus dem, was es über Sie weiß: aus seinem Gedächtnis und aus Ihren früheren Chats, wo Ihr Plan sie durchsuchen kann. Die Hilfeseite von Anthropic zu [Chat-Suche und Gedächtnis](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) sagt, welcher Plan was hat (gelesen am 21.12.2026). Wenn Ihr Claude noch nichts über Sie weiß, stellt es Ihnen zuerst drei kurze Fragen."
+    - "Alles passiert in Ihrem eigenen Claude-Konto. Nichts davon erreicht diese Website. Lesen Sie eine Antwort, bevor Sie sie vorlesen: sie kommt aus Ihren eigenen Chats. Die Startnachricht bittet Claude, alles Vertrauliche wegzulassen, aber Sie entscheiden, was der Raum hört."
+    - "Bleiben Sie den Abend über in einem Chat, ohne Websuche. Jede Karte ist eine Nachricht mit höchstens 50 Wörtern, so verbraucht der Abend wenig von Ihrem Claude-Kontingent, wie die Seite von Anthropic zu [Nutzungslimits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) erklärt."
+    - "\"In Claude öffnen\" wurde nicht auf jedem Handy ausprobiert, und die Startnachricht und die Karten wurden am 21.12.2026 geschrieben, ohne Test in jeder Claude-App. Wenn Claude ohne den Prompt aufgeht, gehen Sie zurück, kopieren Sie ihn und fügen Sie ihn ein. Anthropic beschreibt einen Link mit eingetipptem Prompt nur für die [Desktop-App](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link)."
+
+    - "Die Startnachricht und die Karten wurden mit Claude, einem KI-Modell, aus den Field Notes und den Folien des Abends geschrieben. Was Claude auf dieser Website macht, steht auf einer [eigenen Seite](/de/claude-auf-dieser-seite/)."
 
 everything:
   heading: "Alles vom Abend"

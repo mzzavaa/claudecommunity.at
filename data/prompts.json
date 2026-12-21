@@ -1,17 +1,30 @@
 {
   "max_words": 50,
+  "start_max_words": 300,
+  "start": {
+    "en": {
+      "when": "Start here · once, in a new chat",
+      "title": "My companion for the evening",
+      "text": "I am at the Vienna Claude Conversation tonight, 22 December 2026, the first Claude Community event in Vienna. Be my companion for the evening.\n\nUse what you know about me: your memory of me, and my past chats if you can search them. If you know nothing about me yet, ask me three short questions first. No web search is needed.\n\nThe evening, one part after another:\n17:00 Arrive. My introduction in 20 seconds, and who I want to find.\n18:10 Round one, in groups by what we do. My best trick or setup, what did not work, tools worth stealing.\n19:00 Break. Meet people, and note one next step per person.\n19:20 Round two, in new groups. Formats and topics I would come for, what I need and what I can give. I write one ask and one offer for the wall.\n20:00 Every group presents.\n20:40 Optional last part. How I could contribute.\n21:00 Open end. My plan until 21 January.\n\nRules: answer from how I really use you, not with general advice. Short sentences I can say out loud. Leave out anything confidential: no client names, no employer internals, nothing private.\n\nEach time I send the next card, or just write \"next\", give me the part that is due: what happens now in two lines, then what I could say.\n\nStart now: tell me in five lines how tonight works, then give me my introduction."
+    },
+    "de": {
+      "when": "Hier beginnen · einmal, in einem neuen Chat",
+      "title": "Meine Begleitung durch den Abend",
+      "text": "Ich bin heute Abend, am 22. Dezember 2026, bei der Claude Conversation Wien, dem ersten Event der Claude Community in Wien. Begleite mich durch den Abend.\n\nNutze, was du über mich weißt: dein Gedächtnis über mich, und meine früheren Chats, falls du sie durchsuchen kannst. Wenn du noch nichts über mich weißt, stelle mir zuerst drei kurze Fragen. Eine Websuche ist nicht nötig.\n\nDer Abend, ein Teil nach dem anderen:\n17:00 Ankommen. Meine Vorstellung in 20 Sekunden, und wen ich finden möchte.\n18:10 Runde eins, in Gruppen nach dem, was wir tun. Mein bester Trick oder mein Setup, was nicht funktioniert hat, Tools zum Abschauen.\n19:00 Pause. Menschen kennenlernen, und pro Person einen nächsten Schritt notieren.\n19:20 Runde zwei, in neuen Gruppen. Formate und Themen, für die ich kommen würde, was ich brauche und was ich geben kann. Ich schreibe eine Frage und ein Angebot für die Wand.\n20:00 Jede Gruppe präsentiert.\n20:40 Freiwilliger letzter Teil. Wie ich beitragen könnte.\n21:00 Offenes Ende. Mein Plan bis 21. Jänner.\n\nRegeln: Antworte aus dem, wie ich dich wirklich nutze, nicht mit allgemeinen Ratschlägen. Kurze Sätze, die ich laut sagen kann. Lass alles Vertrauliche weg: keine Kundennamen, keine Interna meines Arbeitgebers, nichts Privates.\n\nJedes Mal, wenn ich die nächste Karte schicke oder nur \"weiter\" schreibe, gib mir den Teil, der dran ist: in zwei Zeilen, was jetzt passiert, dann was ich sagen könnte.\n\nFang jetzt an: Erkläre mir in fünf Zeilen, wie der Abend abläuft, und gib mir dann meine Vorstellung."
+    }
+  },
   "cards": [
     {
       "id": "intro",
       "en": {
         "when": "While you arrive · field notes page 2",
         "title": "My introduction, in 20 seconds",
-        "text": "I am [who you are]. I work on [what]. I use Claude for [what]. Write my introduction for a meetup: three short spoken sentences, plain words. End with one thing people can ask me about. Nothing else."
+        "text": "My introduction for tonight, from what you know about me: three short spoken sentences, plain words. End with one thing people can ask me about. Then name two kinds of people I should look for in this room."
       },
       "de": {
         "when": "Beim Ankommen · Field Notes Seite 2",
         "title": "Meine Vorstellung, in 20 Sekunden",
-        "text": "Ich bin [wer Sie sind]. Ich arbeite an [woran]. Ich nutze Claude für [wofür]. Schreibe meine Vorstellung für ein Meetup: drei kurze gesprochene Sätze, einfache Wörter. Am Ende eine Sache, nach der man mich fragen kann. Sonst nichts."
+        "text": "Meine Vorstellung für heute Abend, aus dem, was du über mich weißt: drei kurze gesprochene Sätze, einfache Worte. Ende mit einer Sache, nach der man mich fragen kann. Nenne dann zwei Arten von Menschen, die ich in diesem Raum suchen sollte."
       }
     },
     {
@@ -19,25 +32,51 @@
       "en": {
         "when": "Round one · field notes page 3",
         "title": "My best trick, said clearly",
-        "text": "My best trick with Claude: [describe it in your own words]. Give it a name of at most four words and one sentence that explains it to someone who has never seen it. Nothing else."
+        "text": "Round one. From how I really use you: my best trick or setup. Give it a name of at most four words and one sentence that explains it to someone who has never seen it. Add one tool I rely on."
       },
       "de": {
         "when": "Runde eins · Field Notes Seite 3",
         "title": "Mein bester Trick, klar gesagt",
-        "text": "Mein bester Trick mit Claude: [in eigenen Worten]. Gib ihm einen Namen mit höchstens vier Wörtern und einen Satz, der ihn jemandem erklärt, der ihn nie gesehen hat. Sonst nichts."
+        "text": "Runde eins. Aus dem, wie ich dich wirklich nutze: mein bester Trick oder mein Setup. Gib ihm einen Namen mit höchstens vier Wörtern und einen Satz, der ihn jemandem erklärt, der ihn nie gesehen hat. Nenne dazu ein Tool, auf das ich mich verlasse."
       }
     },
     {
       "id": "stuck",
       "en": {
         "when": "Round one · field notes page 3",
-        "title": "Where I am stuck",
-        "text": "I am stuck here with Claude: [what does not work]. Do not solve it. Give me the one question I should ask the people at my table tonight, in one sentence."
+        "title": "Where I get stuck",
+        "text": "Still round one. Where do I get stuck with you again and again? Do not solve it. Give me the one question I should ask my table tonight, in one sentence."
       },
       "de": {
         "when": "Runde eins · Field Notes Seite 3",
-        "title": "Wo ich feststecke",
-        "text": "Hier stecke ich mit Claude fest: [was nicht funktioniert]. Löse es nicht. Gib mir die eine Frage, die ich heute Abend den Leuten an meinem Tisch stellen soll, in einem Satz."
+        "title": "Wo ich hängen bleibe",
+        "text": "Noch Runde eins. Wo bleibe ich mit dir immer wieder hängen? Löse es nicht. Gib mir die eine Frage, die ich heute an meinem Tisch stellen sollte, in einem Satz."
+      }
+    },
+    {
+      "id": "wild-card",
+      "en": {
+        "when": "First break · field notes pages 8 and 9",
+        "title": "What to ask a stranger",
+        "text": "The break. Give me three questions I could ask a stranger here, that fit what I work on. One line each, no explanation."
+      },
+      "de": {
+        "when": "Erste Pause · Field Notes Seiten 8 und 9",
+        "title": "Was ich Fremde fragen kann",
+        "text": "Die Pause. Gib mir drei Fragen, die ich hier einer fremden Person stellen könnte und die zu dem passen, woran ich arbeite. Je eine Zeile, keine Erklärung."
+      }
+    },
+    {
+      "id": "topics",
+      "en": {
+        "when": "Round two · Practice Canvas boxes 5 and 6",
+        "title": "Topics and formats I would come for",
+        "text": "Round two. From what I do with you: three topics that would be worth an evening for me, at my level. Then the format that fits me best: talks, hands-on workshop, conversation or build day. One line each."
+      },
+      "de": {
+        "when": "Runde zwei · Practice Canvas Felder 5 und 6",
+        "title": "Themen und Formate, für die ich kommen würde",
+        "text": "Runde zwei. Aus dem, was ich mit dir mache: drei Themen, die für mich auf meinem Niveau einen Abend wert wären. Dann das Format, das am besten zu mir passt: Vorträge, Hands-on-Workshop, Conversation oder Build Day. Je eine Zeile."
       }
     },
     {
@@ -45,12 +84,12 @@
       "en": {
         "when": "Round two · field notes page 6",
         "title": "My ask, in one sentence",
-        "text": "I need [one thing]. It matters because [why]. Someone could [tell me, show me, introduce me]. Write my ask as one sentence of at most 25 words, with a date, for a card on a wall. Nothing else."
+        "text": "My ask for the wall. From what I am working on right now: the one thing someone in this room could help me with. One sentence of at most 25 words, with a date. Nothing else."
       },
       "de": {
         "when": "Runde zwei · Field Notes Seite 6",
-        "title": "Meine Bitte, in einem Satz",
-        "text": "Ich brauche [eine Sache]. Das ist mir wichtig, weil [warum]. Jemand könnte [mir sagen, zeigen, mich vorstellen]. Schreibe meine Bitte als einen Satz mit höchstens 25 Wörtern und einem Datum, für eine Karte an der Wand. Sonst nichts."
+        "title": "Meine Frage, in einem Satz",
+        "text": "Meine Frage für die Wand. Aus dem, woran ich gerade arbeite: die eine Sache, bei der mir jemand in diesem Raum helfen könnte. Ein Satz mit höchstens 25 Wörtern, mit einem Datum. Sonst nichts."
       }
     },
     {
@@ -58,12 +97,12 @@
       "en": {
         "when": "Round two · field notes page 7",
         "title": "My offer, in one sentence",
-        "text": "People usually ask me for [what]. Write my offer as one sentence of at most 20 words for a card on a wall, so a stranger knows when to come to me. Nothing else."
+        "text": "My offer for the wall. From what I do well and get asked about: one sentence of at most 20 words, so a stranger knows when to come to me. Nothing else."
       },
       "de": {
         "when": "Runde zwei · Field Notes Seite 7",
         "title": "Mein Angebot, in einem Satz",
-        "text": "Meistens fragt man mich nach [wonach]. Schreibe mein Angebot als einen Satz mit höchstens 20 Wörtern für eine Karte an der Wand, damit Fremde wissen, wann sie zu mir kommen sollen. Sonst nichts."
+        "text": "Mein Angebot für die Wand. Aus dem, was ich gut kann und wonach man mich fragt: ein Satz mit höchstens 20 Wörtern, damit Fremde wissen, wann sie zu mir kommen sollen. Sonst nichts."
       }
     },
     {
@@ -71,12 +110,12 @@
       "en": {
         "when": "Last part · optional · Practice Canvas box 9",
         "title": "My part in this community",
-        "text": "I could [host, speak or volunteer] for the Claude Community in Vienna. What I can offer: [what]. Write it as one sentence of at most 20 words for a sign-up poster, so the organisers know what to ask me for. Nothing else."
+        "text": "The optional last part. How could I contribute to this community: host, speak, volunteer or something else? One honest suggestion that fits me. If I could give a talk, add a title."
       },
       "de": {
         "when": "Letzter Teil · freiwillig · Practice Canvas Feld 9",
         "title": "Mein Teil in dieser Community",
-        "text": "Ich könnte für die Claude Community in Wien [Host sein, sprechen oder mithelfen]. Was ich anbieten kann: [was]. Schreibe das als einen Satz mit höchstens 20 Wörtern für ein Plakat zum Eintragen, damit die Organisatoren wissen, worum sie mich bitten können. Sonst nichts."
+        "text": "Der freiwillige letzte Teil. Wie könnte ich zu dieser Community beitragen: als Host, mit einem Vortrag, durch Mithelfen oder mit etwas anderem? Ein ehrlicher Vorschlag, der zu mir passt. Wenn ich einen Vortrag halten könnte, nenne einen Titel."
       }
     },
     {
@@ -84,38 +123,25 @@
       "en": {
         "when": "Before you leave · field notes page 11",
         "title": "My plan until 21 January",
-        "text": "Tonight I learned [the one thing]. My wish until 21 January: [wish]. Give me one step for the next 24 hours, one for 7 days, and one obstacle with an if-then plan. Four short lines, nothing else."
+        "text": "Before I leave. Ask me in one question what stuck with me tonight. Then give me one step for the next 24 hours, one for 7 days and one until 21 January. Three lines."
       },
       "de": {
         "when": "Bevor Sie gehen · Field Notes Seite 11",
         "title": "Mein Plan bis 21. Jänner",
-        "text": "Heute Abend habe ich gelernt: [die eine Sache]. Mein Wunsch bis 21. Jänner: [Wunsch]. Gib mir einen Schritt für die nächsten 24 Stunden, einen für 7 Tage und ein Hindernis mit einem Wenn-dann-Plan. Vier kurze Zeilen, sonst nichts."
+        "text": "Bevor ich gehe. Frage mich in einer Frage, was mir heute Abend geblieben ist. Gib mir dann einen Schritt für die nächsten 24 Stunden, einen für 7 Tage und einen bis 21. Jänner. Drei Zeilen."
       }
     },
     {
       "id": "follow-up",
       "en": {
         "when": "Tomorrow · field notes pages 8 and 9",
-        "title": "A message to someone I met",
-        "text": "I met [first name] tonight at a Claude meetup. We talked about [topic]. I promised [next step]. Write a message of at most 50 words that names what we talked about and gives before it asks."
+        "title": "Messages to the people I met",
+        "text": "Tomorrow. Ask me who I met and what I promised, one person at a time. Write each a message of at most 60 words: friendly, plain, with the next step and a date."
       },
       "de": {
         "when": "Morgen · Field Notes Seiten 8 und 9",
-        "title": "Eine Nachricht an jemanden von heute",
-        "text": "Ich habe heute bei einem Claude-Meetup [Vorname] kennengelernt. Wir haben über [Thema] gesprochen. Ich habe [nächster Schritt] versprochen. Schreibe eine Nachricht mit höchstens 50 Wörtern, die unser Thema nennt und zuerst gibt, bevor sie bittet."
-      }
-    },
-    {
-      "id": "wild-card",
-      "en": {
-        "when": "Any break",
-        "title": "Wild card",
-        "text": "Give me one unusual question to ask a stranger at a Claude meetup in Vienna tonight. One line, no explanation."
-      },
-      "de": {
-        "when": "In jeder Pause",
-        "title": "Joker",
-        "text": "Gib mir eine ungewöhnliche Frage, die ich heute Abend bei einem Claude-Meetup in Wien einer fremden Person stellen kann. Eine Zeile, keine Erklärung."
+        "title": "Nachrichten an die Menschen, die ich getroffen habe",
+        "text": "Morgen. Frage mich, wen ich getroffen und was ich versprochen habe, eine Person nach der anderen. Schreibe jeder eine Nachricht mit höchstens 60 Wörtern: freundlich, einfach, mit dem nächsten Schritt und einem Datum."
       }
     }
   ]
