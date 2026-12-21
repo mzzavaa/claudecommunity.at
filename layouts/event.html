@@ -204,18 +204,20 @@
         <h3>{{ .name }}</h3>
         <p class="host-role">{{ .role }}</p>
         <p>{{ .text }}</p>
-        {{- with .email_param }}
-        <p class="tool-link"><a href="{{ partial "mailto.html" (dict "to" (index site.Params .) "subject" $p.title) }}">{{ partial "icon.html" "send" }}<span>{{ i18n (cond (eq . "email_daniel") "email_daniel" "email_linda") }}</span></a></p>
-        {{- end }}
-        {{- with .link }}
-        <p class="tool-link"><a href="{{ . }}"{{ if partial "is-external.html" . }} target="_blank"{{ end }}>{{ partial "icon.html" "external" }}<span>LinkedIn</span></a></p>
-        {{- end }}
+        {{- partial "person-links.html" (dict "who" .who "subject" $p.title) }}
       </li>
       {{- end }}
     </ul>
     {{- with .note }}
     <p class="note prose">{{ . }}</p>
     {{- end }}
+  </div>
+</section>
+{{- else }}
+<section id="contact" class="section" aria-labelledby="reach-title">
+  <div class="container">
+    <h2 id="reach-title">{{ i18n "reach_title" }}</h2>
+    {{- partial "reach-out.html" (dict "subject" $p.title) }}
   </div>
 </section>
 {{- end }}

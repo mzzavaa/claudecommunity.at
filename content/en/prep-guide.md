@@ -158,8 +158,7 @@ agenda:
 
 contact:
   heading: "Questions?"
-  text: "To plan hosting, book a call. For questions, write to Daniel."
-  email_label: "Email Daniel"
+  text: "To plan hosting, book a call. For questions, reach out to one of us."
   booking_label: "Book a call about hosting"
   subject: "Question: Claude Community Vienna"
 ---

@@ -244,15 +244,13 @@ hosts:
       text: "Opens the evening and leads one of the four groups."
       photo: "images/organizer/linda-mohamed"
       photo_alt: "Portrait of Linda Mohamed"
-      email_param: "email"
-      link: "https://www.linkedin.com/in/linda-mohamed/"
+      who: "linda"
     - name: "Daniel Baumgartner"
       role: "Co-organizer"
       text: "Hosts the evening with Linda and leads one of the four groups."
       photo: "images/organizer/daniel-baumgartner"
       photo_alt: "Portrait of Daniel Baumgartner"
-      email_param: "email_daniel"
-      link: "https://www.linkedin.com/in/daniel-baumgartner-at-vie/"
+      who: "daniel"
   note: "Three volunteers help with the name tags, two of the groups and the pictures."
 
 good_to_know:

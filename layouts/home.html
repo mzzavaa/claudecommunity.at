@@ -70,7 +70,7 @@
           {{- if $luma }}
           <a class="button button-primary" href="{{ $luma }}"{{ if partial "is-external.html" $luma }} target="_blank"{{ end }}>{{ .register_label }}</a>
           {{- else }}
-          <a class="button button-primary" href="{{ partial "mailto.html" (merge $mail.notify (dict "to" site.Params.email_daniel)) }}">{{ .notify_label }}</a>
+          <a class="button button-primary" href="#contact">{{ .notify_label }}</a>
           {{- end }}
         </p>
         {{- /* Skip the pointer to the global calendar when the button already goes there. */}}
@@ -209,11 +209,13 @@
       </ul>
       <p class="button-row">
         <a class="button button-secondary" href="{{ $about.RelPermalink }}#organizer">{{ $p.organizer.more }}</a>
-        <a class="button button-secondary" href="{{ partial "mailto.html" $mail.question }}">{{ i18n "email_linda" }}</a>
         {{- range $o.links }}
+        {{- if ne .label "LinkedIn" }}
         <a class="button button-secondary" href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a>
         {{- end }}
+        {{- end }}
       </p>
+      {{- partial "person-links.html" (dict "who" "linda" "subject" $mail.question.subject) }}
     </div>
     {{- with $about.Params.co_organizer }}
     <hr class="organizer-rule">
@@ -225,7 +227,7 @@
       <p class="organizer-name">{{ .name }}</p>
       <p class="organizer-role">{{ .heading }}</p>
       <p>{{ .text }}</p>
-      <p class="button-row"><a class="button button-secondary" href="{{ partial "mailto.html" (dict "to" site.Params.email_daniel "subject" $mail.question.subject) }}">{{ i18n "email_daniel" }}</a> <a class="button button-secondary" href="{{ .link }}"{{ if partial "is-external.html" .link }} target="_blank"{{ end }}>{{ .link_label }}</a></p>
+      {{- partial "person-links.html" (dict "who" "daniel" "subject" $mail.question.subject) }}
     </div>
     {{- end }}
   </div>
@@ -241,11 +243,10 @@
       <h2 id="contact-title">{{ .heading }}</h2>
       <p class="lead">{{ .text }}</p>
     </div>
-    <ul class="contact-tiles">
-      <li><a class="contact-tile" href="{{ partial "mailto.html" (dict "to" site.Params.email_daniel "subject" $mail.question.subject) }}"><span class="icon-list-icon">{{ partial "icon.html" "send" }}</span><span>{{ .question_label }}</span></a></li>
+    {{- partial "reach-out.html" (dict "subject" $mail.question.subject) }}
+    <ul class="contact-tiles contact-tiles-two">
       <li><a class="contact-tile" href="{{ site.Params.booking_15min }}" target="_blank"><span class="icon-list-icon">{{ partial "icon.html" "phone-call" }}</span><span>{{ .booking_label }}</span></a></li>
       <li><a class="contact-tile" href="{{ site.Params.sessionize_url }}" target="_blank"><span class="icon-list-icon">{{ partial "icon.html" "clipboard" }}</span><span>{{ .talk_label }}</span></a></li>
-      <li><a class="contact-tile" href="{{ partial "mailto.html" $mail.ambassador }}"><span class="icon-list-icon">{{ partial "icon.html" "user" }}</span><span>{{ .ambassador_label }}</span></a></li>
     </ul>
   </div>
 </section>

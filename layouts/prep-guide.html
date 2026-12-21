@@ -162,9 +162,9 @@
     <p class="lead">{{ .text }}</p>
     <p class="button-row">
       <a class="button button-accent" href="{{ site.Params.booking_15min }}"{{ if partial "is-external.html" site.Params.booking_15min }} target="_blank"{{ end }}>{{ .booking_label }}</a>
-      <a class="button button-outline-light" href="{{ partial "mailto.html" (dict "to" site.Params.email_daniel "subject" .subject) }}">{{ .email_label }}</a>
     </p>
     </div>
+    {{- partial "reach-out.html" (dict "subject" .subject) }}
   </div>
 </section>
 {{- end }}

@@ -45,8 +45,7 @@ steps:
 
 cta:
   heading: "Bereit zum Einreichen?"
-  text: "Vorträge und Workshops laufen über Sessionize. Für Fragen schreiben Sie an Daniel."
+  text: "Vorträge und Workshops laufen über Sessionize. Noch Fragen? Melden Sie sich bei einem von uns."
   vote_label: "Über die Vorträge abstimmen"
-  question_label: "E-Mail an Daniel"
   subject: "Frage: Claude Community Wien"
 ---

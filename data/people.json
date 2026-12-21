@@ -1,0 +1,27 @@
+{
+  "linda": {
+    "name": "Linda Mohamed",
+    "photo": "images/organizer/linda-mohamed",
+    "email": "email",
+    "email_label": "email_linda",
+    "role": "role_linda",
+    "booking": true,
+    "links": [
+      { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/linda-mohamed/" },
+      { "icon": "instagram", "label": "Instagram", "url": "https://www.instagram.com/mrs_lee_g" },
+      { "icon": "youtube", "label": "YouTube", "url": "https://www.youtube.com/@mrs_lee_g" },
+      { "icon": "tiktok", "label": "TikTok", "url": "https://www.tiktok.com/@mrs_lee_g" },
+      { "icon": "github", "label": "GitHub", "url": "https://github.com/mzzavaa" }
+    ]
+  },
+  "daniel": {
+    "name": "Daniel Baumgartner",
+    "photo": "images/organizer/daniel-baumgartner",
+    "email": "email_daniel",
+    "email_label": "email_daniel",
+    "role": "role_daniel",
+    "links": [
+      { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/daniel-baumgartner-at-vie/" }
+    ]
+  }
+}
