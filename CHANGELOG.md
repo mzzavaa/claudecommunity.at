@@ -1,5 +1,9 @@
 # claudecommunity.at
 
+## v3.18  ·  December 22, 2026
+American spelling in the older entries of this changelog too. Source: Linda,
+December 22, 2026. No change to the pages.
+
 ## v3.17  ·  December 22, 2026
 One row of icons per person. Source: Linda, December 22, 2026.
 - Website, email, LinkedIn, Instagram and YouTube are icons in one row. The
@@ -47,23 +51,23 @@ Email buttons for both organizers. Source: Linda, 21.12.2026.
 
 ## v3.12  ·  21.12.2026
 American spelling in the English text of the site. Source: Linda, 21.12.2026.
-- The English pages were written in British spelling (organiser, programme,
-  colours), while the deck title, Luma and the Claude Community programme
+- The English pages were written in British spelling (with s in "organize", "programme",
+  colors), while the deck title, Luma and the Claude Community program
   material use American spelling. All visible English text now uses American
   spelling: organizer, co-organizer, organized, program, colors, license,
   recognized. 25 lines in 10 files.
 - Not changed: the German pages, front matter keys, CSS classes, the image
-  folder and the anchor #organiser, so no link breaks.
+  folder and the anchor of the section, so no link breaks.
 - Still British: the description of one slide, which quotes the slide. It
   changes with the next deck version.
 
 ## v3.11  Vienna-Conversation  ·  21.12.2026
 Daniel with his picture on the start page. Source: Linda, 21.12.2026.
-- The organiser section of the start page showed Daniel as a text link only.
+- The organizer section of the start page showed Daniel as a text link only.
   It now shows him the same way as Linda: his picture on the left in the same
-  size, his name, "Co-organiser", one sentence and the link to his LinkedIn
+  size, his name, "Co-organizer", one sentence and the link to his LinkedIn
   profile.
-- The heading of the section is "Organisers" (German: "Organisationsteam").
+- The heading of the section is "Organizers" (German: "Organisationsteam").
 
 ## v3.10  Vienna-Conversation  ·  21.12.2026
 Slides and handouts open in the browser. Source: Linda, 21.12.2026.
@@ -119,7 +123,7 @@ the user filling out the empty fields", "one after another").
 Daniel Baumgartner is shown with his picture. Source: Linda, 21.12.2026, the
 picture she supplied for the deck.
 - "Meet your hosts" and the "Welcome" part of the agenda show his portrait in
-  place of the initials, and the co-organiser block on About shows it in small
+  place of the initials, and the co-organizer block on About shows it in small
   (EN and DE). The file is 300 px, written without metadata.
 
 ## v3.5  Vienna-Conversation  ·  21.12.2026
@@ -137,11 +141,11 @@ Source: Linda, 21.12.2026.
 - Prompt card "evening" (same address, same QR code): now "My part in this
   community", one sentence for the sign-up poster.
 - Read again by text recognition after the export: no Slido code, no e-mail
-  address, no phone number, no names other than the two organisers.
+  address, no phone number, no names other than the two organizers.
 
 ## v3.4  Vienna-Conversation  ·  21.12.2026
 The agenda panels are shorter on a phone. Nothing changes on a wide screen.
-- On a phone an opened part is about 40 per cent shorter (all ten parts
+- On a phone an opened part is about 40 percent shorter (all ten parts
   together: 6,485 px before, 4,017 px after at 390 px width), with the same
   content. The panel uses the full width of the row. The chip with the time
   span is left out there, because the row already shows the time and the
@@ -197,7 +201,7 @@ Every event says how far away it is.
 ## v3.1  Vienna-Conversation  ·  21.12.2026
 An overview of all events with pages for January and February, an agenda whose
 parts open on a click, a pre-show for the room screen, and Daniel Baumgartner
-as co-organiser.
+as co-organizer.
 - New page "Events" (EN /events/, DE /termine/): one card per event in date
   order, with the brand plate of its format, the date, the place and a link to
   its page. The cards read the `card` block in the front matter of each event
@@ -226,8 +230,8 @@ as co-organiser.
   it starts, the time, and the QR code of the event page. Full screen button,
   arrow keys, space bar pauses. A slide on the hold list can never be shown.
   New: layouts/preshow.html, assets/js/preshow.js.
-- Daniel Baumgartner is named as co-organiser, not as Ambassador: start page
-  hero and organiser section, About (own block with a link to his LinkedIn
+- Daniel Baumgartner is named as co-organizer, not as Ambassador: start page
+  hero and organizer section, About (own block with a link to his LinkedIn
   profile, the one on the deck), the footer line and the page descriptions,
   EN and DE. No portrait of him.
 - Personal data check of what is published, 21.12.2026: the 36 slides, the
@@ -299,9 +303,9 @@ Ambassadors.
 - Start page rebuilt: a compact hero, three ways to take part (attend, speak,
   host), how a meetup comes together in five steps with icons, the evening as
   a bar from the prep guide agenda, the community in short with three
-  figures and the format plates as tiles, the organiser in short, contact
+  figures and the format plates as tiles, the organizer in short, contact
   tiles. About 4,200 px tall on a 1440 px screen.
-- New pages: About (the Claude Community, Austria, the full organiser
+- New pages: About (the Claude Community, Austria, the full organizer
   profile), Formats, and Speak (what you can submit, from submission to
   stage). EN and DE. Their copy moved from the start page unchanged.
 - Header links real pages instead of anchors on the start page: About,
@@ -339,7 +343,7 @@ Ambassadors.
 - Own line icons (`layouts/_partials/icon.html`). No Claude logo, nothing cut
   out of the plates.
 - Fixed light mode muted text: `--muted` referred to itself and fell back to
-  the body colour.
+  the body color.
 
 ## v1.9  Vienna-Chapter-Launch  ·  12.11.2026
 - Contact address is now letstalk@lindamohamed.com instead of
@@ -409,7 +413,7 @@ Ambassadors.
   is hidden while the button already goes there.
 
 ## v1.2  Vienna-Chapter-Launch  ·  11.11.2026
-- Organiser photo replaced with Linda's official portrait, shown as a circle.
+- Organizer photo replaced with Linda's official portrait, shown as a circle.
   Served at 300, 600 and 900 px as WebP with a JPEG fallback, converted to
   sRGB, metadata stripped. The old 474 px `linda.jpg` is removed.
 - Linda named as Claude Community Ambassador (EN and DE): hero, Claude
@@ -423,15 +427,15 @@ Ambassadors.
   v0.6.4 to v0.8.1 (SHA-pinned), zizmor 1.30.1 to 1.32.0.
 
 ## v1.1  Vienna-Chapter-Launch  ·  05.10.2026
-- Organiser facts corrected (EN and DE): founding member, no longer
+- Organizer facts corrected (EN and DE): founding member, no longer
   chairwoman, of Förderverein AWS Community DACH; founded and leads the AWS
   Women's User Group Vienna; vice chairwoman of the netidee funding advisory
-  board; supports the Platform Engineering Vienna meetup. "Co-organiser of
+  board; supports the Platform Engineering Vienna meetup. "Co-organizer of
   the AWS User Groups in Austria" removed.
 
 ## v1.0  Vienna-Chapter-Launch  ·  04.10.2026
 First build of the Claude Community Austria website, Vienna chapter, in English and German.
-- One-page home: what the Claude Community is (with sources), how to get involved (submit a build, the Ambassador program), the five formats with the Vienna plates, meetups and registration on Luma, organiser Linda Mohamed, sponsors wanted, speakers and workshop hosts wanted, contact.
+- One-page home: what the Claude Community is (with sources), how to get involved (submit a build, the Ambassador program), the five formats with the Vienna plates, meetups and registration on Luma, organizer Linda Mohamed, sponsors wanted, speakers and workshop hosts wanted, contact.
 - Luma switch: `params.luma_url` in hugo.toml. Empty shows "Luma calendar coming soon" with a notify mailto; set shows "Register on Luma".
 - Brand plates switch: `params.brand_plates`. True uses the Vienna plates from the city-community-assets skill; false gives a text-only hero and format cards with a neutral og image and touch icon. Open decision for Linda before going live.
 - Impressum and Datenschutz in German, Imprint and Privacy in English. Operator details from the lindamohamed.com Impressum. Two TODO lines left for Linda (chamber membership and VAT number, basic orientation under § 25 MedienG); the deploy refuses to publish while they are there.
