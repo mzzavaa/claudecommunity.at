@@ -28,7 +28,7 @@ Sources: [Models overview](https://platform.claude.com/docs/en/models/overview),
 
 ## Mythos: the limited tier
 
-Mythos is the same underlying model as Fable "with the safeguards lifted in some areas". Mythos 5.2 has the same specifications and price as Fable 5.2. It is only available to organisations verified through Anthropic's programmes, such as the Cyber Verification Program.
+Mythos is the same underlying model as Fable "with the safeguards lifted in some areas". Mythos 5.2 has the same specifications and price as Fable 5.2. It is only available to organizations verified through Anthropic's programs, such as the Cyber Verification Program.
 
 Sources: [Claude Mythos access](https://support.claude.com/en/articles/14604842), [Introducing Claude Fable 5 and Claude Mythos 5](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 

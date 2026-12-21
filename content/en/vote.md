@@ -21,4 +21,4 @@ count_many: "%d votes"
 forget_label: "Remove my voting cookie"
 ---
 
-Every talk here was submitted on [Sessionize](https://sessionize.com/claude-community-vienna/), and its speaker agreed to show the title and abstract for community voting. Speaker names are left out, so the talks are judged on their content. You can vote for as many talks as you like, once each. The votes help with the choice, and the final programme is put together by the organiser.
+Every talk here was submitted on [Sessionize](https://sessionize.com/claude-community-vienna/), and its speaker agreed to show the title and abstract for community voting. Speaker names are left out, so the talks are judged on their content. You can vote for as many talks as you like, once each. The votes help with the choice, and the final program is put together by the organizer.

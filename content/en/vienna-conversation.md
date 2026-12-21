@@ -237,16 +237,16 @@ pacman:
 
 hosts:
   heading: "Meet your hosts"
-  text: "The two people who organise the Claude Community events in Vienna. Both are volunteers."
+  text: "The two people who organize the Claude Community events in Vienna. Both are volunteers."
   people:
     - name: "Linda Mohamed"
-      role: "Organiser, Claude Community Ambassador"
+      role: "Organizer, Claude Community Ambassador"
       text: "Opens the evening and leads one of the four groups."
       photo: "images/organiser/linda-mohamed"
       photo_alt: "Portrait of Linda Mohamed"
       link: "https://www.linkedin.com/in/linda-mohamed/"
     - name: "Daniel Baumgartner"
-      role: "Co-organiser"
+      role: "Co-organizer"
       text: "Hosts the evening with Linda and leads one of the four groups."
       photo: "images/organiser/daniel-baumgartner"
       photo_alt: "Portrait of Daniel Baumgartner"

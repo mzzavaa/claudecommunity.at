@@ -46,7 +46,7 @@ To see which pages are read and where visitors come from, this website uses Plau
 
 According to Plausible ([Plausible Data Policy](https://plausible.io/data-policy)), the script sets no cookies and stores nothing on your device. For each page view, and again while the page is open, it sends requests to Plausible with the address of the page, the page you came from, and how far and how long the page was read. On this website it also records clicks on links to other websites and downloads of files, each with the address of the link or file.
 
-Like every request on the web, these carry your IP address and your browser's identification (User-Agent). According to Plausible, they are used to work out the browser, the operating system, the type of device and the country, region and city, and to tell visitors apart for one day through a hash value whose key is deleted every 24 hours. The IP address itself is not stored. Visitors are not recognised on the next day, on another device or on another website.
+Like every request on the web, these carry your IP address and your browser's identification (User-Agent). According to Plausible, they are used to work out the browser, the operating system, the type of device and the country, region and city, and to tell visitors apart for one day through a hash value whose key is deleted every 24 hours. The IP address itself is not stored. Visitors are not recognized on the next day, on another device or on another website.
 
 According to Plausible, the data is processed and stored in the European Union, on servers of European companies, and does not leave the EU.
 

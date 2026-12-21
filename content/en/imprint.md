@@ -10,7 +10,7 @@ The [German version](/de/impressum/) of this imprint is the original. This page 
 
 **Media owner and website operator:** Linda Mohamed
 
-**Location of the trade licence and address:**\
+**Location of the trade license and address:**\
 Grazerstrasse 15\
 7551 Stegersbach\
 Austria

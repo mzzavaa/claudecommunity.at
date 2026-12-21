@@ -2,7 +2,7 @@
 # Home page copy (English). Every factual sentence is backed by a public
 # source; the sources are listed in README.md under "Where the facts come from".
 title: "Claude Community Austria"
-description: "Community-run Claude meetups in Austria, starting in Vienna. Organised by Linda Mohamed and Daniel Baumgartner. Locations, speakers and workshops wanted."
+description: "Community-run Claude meetups in Austria, starting in Vienna. Organized by Linda Mohamed and Daniel Baumgartner. Locations, speakers and workshops wanted."
 translationKey: "home"
 
 # Prefilled emails. Subjects and bodies are used by the buttons below.
@@ -15,7 +15,7 @@ mail:
 
 hero:
   chapter: "First chapter: Vienna"
-  lead: "A community for people who build with Claude or want to learn how. Organised in Vienna by Linda Mohamed, Claude Community Ambassador, and Daniel Baumgartner, co-organiser."
+  lead: "A community for people who build with Claude or want to learn how. Organized in Vienna by Linda Mohamed, Claude Community Ambassador, and Daniel Baumgartner, co-organizer."
   image_alt: "Claude Community plate for Vienna: a hand-drawn globe under the arched words Claude Community, with Vienna below."
   buttons:
     - label: "Take part"
@@ -58,8 +58,8 @@ flow:
       text: "Speakers submit talks and workshops on Sessionize."
     - icon: "people"
       title: "Choose"
-      text: "The organiser puts the programme together."
-      text_vote: "The organiser puts the programme together. The community's votes help."
+      text: "The organizer puts the program together."
+      text_vote: "The organizer puts the program together. The community's votes help."
     - icon: "building"
       title: "Host"
       text: "A host provides the room, agreed in a call."
@@ -88,7 +88,7 @@ community:
   formats_more: "All formats"
 
 organiser:
-  heading: "Organisers"
+  heading: "Organizers"
   more: "More about Linda"
 
 contact:
