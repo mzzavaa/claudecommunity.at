@@ -20,7 +20,7 @@ tools:
   items:
     - icon: "phone-call"
       title: "Ein Termin"
-      text: "Um ein Meetup auszurichten oder mitzuveranstalten, buchen Sie einen Termin mit Linda. Dort werden Datum, Location und die Details vereinbart."
+      text: "Um ein Meetup auszurichten oder mitzuveranstalten, buchen Sie einen Termin. Dort werden Datum, Location und die Details vereinbart."
       link: "booking"
       label: "Termin zum Gastgeben buchen"
     - icon: "clipboard"
@@ -158,8 +158,8 @@ agenda:
 
 contact:
   heading: "Fragen?"
-  text: "Um das Gastgeben zu planen, buchen Sie einen Termin mit Linda. Für Fragen schreiben Sie eine E-Mail."
-  email_label: "Frage per E-Mail stellen"
+  text: "Um das Gastgeben zu planen, buchen Sie einen Termin. Für Fragen schreiben Sie an Daniel."
+  email_label: "E-Mail an Daniel"
   booking_label: "Termin zum Gastgeben buchen"
   subject: "Frage: Claude Community Wien"
 ---

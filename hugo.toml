@@ -37,7 +37,10 @@ disableKinds = ["taxonomy", "term", "rss"]
   # footer keeps "No cookies". Set to the Worker URL to switch voting on.
   vote_api = ""
 
+  # email: Linda (profile buttons, "Claude Ambassador" contact, imprint, privacy).
+  # email_daniel: Daniel (profile buttons and every general question).
   email = "letstalk@lindamohamed.com"
+  email_daniel = "d.baumgartner@gmx.at"
   booking_15min = "https://bookings.cloud.microsoft/book/Letstalk@lindamohamed.com/s/POplTzMhzk6R8is_QQprWA2/"
   linkedin = "https://www.linkedin.com/in/linda-mohamed/"
   organiser_site = "https://www.lindamohamed.com/"

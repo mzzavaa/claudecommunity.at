@@ -45,8 +45,8 @@ steps:
 
 cta:
   heading: "Ready to submit?"
-  text: "Talks and workshops go through Sessionize. Questions go by email."
+  text: "Talks and workshops go through Sessionize. For questions, write to Daniel."
   vote_label: "Vote on the talks"
-  question_label: "Ask a question by email"
+  question_label: "Email Daniel"
   subject: "Question: Claude Community Vienna"
 ---

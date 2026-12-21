@@ -1,5 +1,15 @@
 # claudecommunity.at
 
+## v3.13  ·  21.12.2026
+Email buttons for both organizers. Source: Linda, 21.12.2026.
+- "Email Linda" and "Email Daniel" on the start page, the About page and the
+  host cards of the event page. Daniel's address: email_daniel in hugo.toml.
+- The generic email button is gone. General questions (contact section, prep
+  guide, call for speakers) go to Daniel. Linda is named in the contact
+  section only for people looking for a Claude Ambassador.
+- "Book a call with Linda" now reads "book a call".
+- Privacy page: one sentence on where mail to Daniel goes. Imprint unchanged.
+
 ## v3.12  ·  21.12.2026
 American spelling in the English text of the site. Source: Linda, 21.12.2026.
 - The English pages were written in British spelling (organiser, programme,
