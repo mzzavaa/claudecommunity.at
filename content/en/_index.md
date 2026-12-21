@@ -58,8 +58,8 @@ flow:
       text: "Speakers submit talks and workshops on Sessionize."
     - icon: "people"
       title: "Choose"
-      text: "The organizer puts the program together."
-      text_vote: "The organizer puts the program together. The community's votes help."
+      text: "The organizers put the program together."
+      text_vote: "The organizers put the program together. The community's votes help."
     - icon: "building"
       title: "Host"
       text: "A host provides the room, agreed in a call."
@@ -89,7 +89,7 @@ community:
 
 organizer:
   heading: "Organizers"
-  more: "More about Linda"
+  more: "More about us"
 
 contact:
   heading: "Contact"

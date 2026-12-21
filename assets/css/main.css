@@ -1451,3 +1451,11 @@ button, input, select, textarea { font-family: inherit; }
 .person-links { gap: 2px 18px; margin-top: 8px; }
 .person-social { margin: 0 0 0 -9px; }
 .person-social .icon { width: 24px; height: 24px; }
+
+/* Organizers: one row per person, same size and structure for everyone (v3.19). */
+.organizer-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: start; padding: 36px 0; border-top: 1px solid var(--line); }
+h2 + .organizer-row { border-top: 0; padding-top: 12px; }
+.organizer-row .organizer-photo { display: block; width: 200px; height: 200px; max-width: none; object-fit: cover; }
+.organizer-row .organizer-name { margin: 0; }
+.organizer-row .fact-list { margin-bottom: 0.8em; }
+@media (max-width: 780px) { .organizer-row { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; } .organizer-row .organizer-photo { width: 140px; height: 140px; } }

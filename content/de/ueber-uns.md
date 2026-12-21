@@ -19,7 +19,7 @@ about:
   austria_heading: "Claude Community Austria"
   austria_paragraphs:
     - "Am 4. Oktober 2026 listete der weltweite Kalender kein Event in Österreich. Die nächstgelegenen Städte mit Claude Community Events sind Budapest, München und Nürnberg."
-    - "Claude Community Austria startet in Wien. Sie ist community-geführt und wird von Linda Mohamed organisiert, einer [Claude Community Ambassador](https://claude.com/community/ambassadors), gemeinsam mit Daniel Baumgartner als Co-Organisator."
+    - "Claude Community Austria startet in Wien. Sie ist community-geführt und wird von Linda Mohamed, einer [Claude Community Ambassador](https://claude.com/community/ambassadors), und Daniel Baumgartner, Co-Organisator, organisiert."
   side_label: "Links und Quellen"
   online_heading: "Online dabei sein"
   online:
@@ -38,28 +38,34 @@ about:
     - label: "Weltweiter Eventkalender, luma.com/claudecommunity"
       url: "https://luma.com/claudecommunity"
 
-organizer:
-  heading: "Organisatorin"
-  name: "Linda Mohamed"
-  role: "Claude Community Ambassador, selbständige AI & Cloud Consultant und AWS Community Hero in Wien."
-  photo_alt: "Porträt von Linda Mohamed"
-  intro: "Linda hat mehr als 13 Jahre Erfahrung in Softwareentwicklung, Product Ownership, Automatisierung, Cloud-Plattformen und Enterprise Consulting."
-  facts:
-    - "[Claude Community Ambassador](https://claude.com/community/ambassadors) für Wien"
-    - "AWS Community Hero seit 2023"
-    - "Leiterin der AWS User Group Vienna seit 2020, auf mehr als 2.000 Mitglieder ausgebaut"
-    - "Hat die AWS Women's User Group Vienna gegründet und leitet sie"
-    - "Unterstützt das Platform Engineering Vienna Meetup"
-    - "Stellvertretende Vorsitzende des Förderbeirats von netidee, der österreichischen Internet-Förderaktion"
-    - "Gründungsmitglied des Fördervereins AWS Community DACH e.V., des Non-Profit-Vereins, der den AWS Community Day DACH organisiert"
-    - "Speakerin bei AWS re:Invent 2024 und 2025, AWS Summit Berlin und WeAreDevelopers"
-    - "Unterrichtet ab Herbst 2026 AI Solutions Engineering an der FH Burgenland"
-  claude_text: "Zu Claude veröffentlicht sie einen [Claude-Überblick](https://www.lindamohamed.com/claude-ueberblick) auf Basis ihrer Kursfolien an der FH Burgenland und schreibt über [ihren Claude-Code-Workflow](https://www.lindamohamed.com/blog/claude-limits-workaround-notion-workflow) (Englisch)."
-
-co_organizer:
-  heading: "Co-Organisator"
-  name: "Daniel Baumgartner"
-  photo: "images/organizer/daniel-baumgartner"
-  photo_alt: "Porträt von Daniel Baumgartner"
-  text: "Daniel unterstützt die Events der Claude Community in Wien als Co-Organisator. Er findet Locations, hilft bei der Auswahl der Vortragenden und kümmert sich um die Organisation rund um jedes Event."
+organizers_heading: "Organisationsteam"
+organizers:
+  - who: "linda"
+    name: "Linda Mohamed"
+    role: "Organisatorin, Claude Ambassador"
+    photo: "images/organizer/linda-mohamed"
+    photo_large: "images/organizer/linda-mohamed-600"
+    photo_alt: "Porträt von Linda Mohamed"
+    intro: "Linda ist selbständige AI & Cloud Consultant mit mehr als 13 Jahren Erfahrung in Softwareentwicklung, Product Ownership, Automatisierung, Cloud-Plattformen und Enterprise Consulting."
+    facts:
+      - "[Claude Community Ambassador](https://claude.com/community/ambassadors) für Wien"
+      - "AWS Community Hero seit 2023"
+      - "Leiterin der AWS User Group Vienna seit 2020, auf mehr als 2.000 Mitglieder ausgebaut"
+      - "Hat die AWS Women's User Group Vienna gegründet und leitet sie"
+      - "Unterstützt das Platform Engineering Vienna Meetup"
+      - "Stellvertretende Vorsitzende des Förderbeirats von netidee, der österreichischen Internet-Förderaktion"
+      - "Gründungsmitglied des Fördervereins AWS Community DACH e.V., des Non-Profit-Vereins, der den AWS Community Day DACH organisiert"
+      - "Speakerin bei AWS re:Invent 2024 und 2025, AWS Summit Berlin und WeAreDevelopers"
+      - "Unterrichtet ab Herbst 2026 AI Solutions Engineering an der FH Burgenland"
+    more_text: "Zu Claude veröffentlicht sie einen [Claude-Überblick](https://www.lindamohamed.com/claude-ueberblick) auf Basis ihrer Kursfolien an der FH Burgenland und schreibt über [ihren Claude-Code-Workflow](https://www.lindamohamed.com/blog/claude-limits-workaround-notion-workflow) (Englisch)."
+  - who: "daniel"
+    name: "Daniel Baumgartner"
+    role: "Co-Organisator"
+    photo: "images/organizer/daniel-baumgartner"
+    photo_alt: "Porträt von Daniel Baumgartner"
+    intro: "Daniel unterstützt die Events der Claude Community in Wien als Co-Organisator."
+    facts:
+      - "Findet Locations für die Events"
+      - "Hilft bei der Auswahl der Vortragenden"
+      - "Kümmert sich um die Organisation rund um jedes Event"
 ---

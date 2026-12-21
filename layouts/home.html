@@ -186,45 +186,16 @@
 </section>
 {{- end }}
 
-{{- /* Organizer, in short. The full profile is on the About page. --------- */}}
+{{- /* Organizers, in short. The full profiles are on the About page. ------- */}}
 {{- with $about }}
-{{- with .Params.organizer }}
-{{- $o := . }}
-<section id="organizer" class="section section-tint" aria-labelledby="organizer-title">
-  <div class="container organizer organizer-compact">
-    {{- $photo := "images/organizer/linda-mohamed-%d.%s" }}
-    {{- $sizes := "(max-width: 780px) 140px, 160px" }}
-    <picture>
-      <source type="image/webp" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "webp" | relURL }} {{ $w }}w{{ end }}">
-      <img class="organizer-photo" src="{{ printf $photo 600 "jpg" | relURL }}" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "jpg" | relURL }} {{ $w }}w{{ end }}" width="600" height="600" alt="{{ $o.photo_alt }}" loading="lazy" decoding="async">
-    </picture>
-    <div class="prose">
-      <h2 id="organizer-title">{{ $p.organizer.heading }}</h2>
-      <p class="organizer-name">{{ $o.name }}</p>
-      <p class="organizer-role">{{ $o.role }}</p>
-      <ul class="fact-list">
-        {{- range first 3 $o.facts }}
-        <li>{{ . | markdownify }}</li>
-        {{- end }}
-      </ul>
-      <p class="button-row">
-        <a class="button button-secondary" href="{{ $about.RelPermalink }}#organizer">{{ $p.organizer.more }}</a>
-      </p>
-      {{- partial "person-links.html" (dict "who" "linda" "subject" $mail.question.subject) }}
-    </div>
-    {{- with $about.Params.co_organizer }}
-    <hr class="organizer-rule">
-    <picture>
-      <source type="image/webp" srcset="{{ printf "%s-300.webp" .photo | relURL }}">
-      <img class="organizer-photo" src="{{ printf "%s-300.jpg" .photo | relURL }}" width="300" height="300" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
-    </picture>
-    <div class="prose">
-      <p class="organizer-name">{{ .name }}</p>
-      <p class="organizer-role">{{ .heading }}</p>
-      <p>{{ .text }}</p>
-      {{- partial "person-links.html" (dict "who" "daniel" "subject" $mail.question.subject) }}
-    </div>
-    {{- end }}
+{{- with .Params.organizers }}
+<section id="organizers" class="section section-tint" aria-labelledby="organizers-title">
+  <div class="container">
+    <h2 id="organizers-title">{{ $p.organizer.heading }}</h2>
+    {{- partial "organizers.html" (dict "people" . "subject" $mail.question.subject "short" true) }}
+    <p class="button-row">
+      <a class="button button-secondary" href="{{ $about.RelPermalink }}#organizers">{{ $p.organizer.more }}</a>
+    </p>
   </div>
 </section>
 {{- end }}
