@@ -1,10 +1,10 @@
 ---
 title: "Vienna Claude Code Meetup"
-linkTitle: "21 January: Meetup"
+linkTitle: "January 21: Meetup"
 translationKey: "vienna-meetup-january"
 layout: "event"
-description: "The first Claude Community meetup in Vienna, Thursday 21 January 2027 from 17:00, hosted at the Raiffeisen Bank International office: two talks on Claude Code at enterprise scale. Speakers and registration follow."
-kicker: "Thursday, 21 January 2027 · Vienna"
+description: "The first Claude Community meetup in Vienna, Thursday, January 21, 2027, from 17:00, hosted at the Raiffeisen Bank International office: two talks on Claude Code at enterprise scale. Speakers and registration follow."
+kicker: "Thursday, January 21, 2027 · Vienna"
 lead: "The first meetup of the Claude Community in Vienna: two talks on Claude Code at enterprise scale, and time to talk."
 card:
   date: "2027-01-21"
@@ -12,14 +12,14 @@ card:
   end: "2027-01-21T22:00:00+01:00"
   plate: "vienna-meetup"
   plate_alt: "Claude Community Vienna Meetup plate: two hands in a high five."
-  when: "Meetup · Thursday, 21 January 2027"
+  when: "Meetup · Thursday, January 21, 2027"
   where: "Hosted at the Raiffeisen Bank International office, Vienna"
   status: "Speakers, agenda and registration follow."
 
 facts:
   - icon: "calendar"
     label: "When"
-    text: "Thursday, 21 January 2027, from 17:00."
+    text: "Thursday, January 21, 2027, from 17:00."
   - icon: "pin"
     label: "Where"
     text: "Hosted at the Raiffeisen Bank International office in Vienna. The address comes with the registration."
@@ -40,6 +40,6 @@ soon:
 
 next:
   heading: "What happens next"
-  text: "February is a hands-on workshop. Everything after that comes out of the Conversation on 22 December."
+  text: "February is a hands-on workshop. Everything after that comes out of the Conversation on December 22."
   label: "Events on Luma"
 ---

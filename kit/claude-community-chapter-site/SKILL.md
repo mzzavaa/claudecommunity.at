@@ -19,7 +19,7 @@ Ask the Ambassador, with options where possible. Never guess these.
 
 1. City and country. The country decides the legal notice (Step 7).
 2. Languages. One, or English plus the local language.
-3. The organiser's name as it should appear, and whether they act as a
+3. The organizer's name as it should appear, and whether they act as a
    private person, a sole trader, a company or an association. This also
    decides the legal notice.
 4. Contact: which email address goes on the site. Recommend a separate
@@ -30,7 +30,7 @@ Ask the Ambassador, with options where possible. Never guess these.
    speakers if there is one.
 7. Whether they want the official city plates on the site (Step 5).
 
-Everything the site says about the organiser comes from their answers.
+Everything the site says about the organizer comes from their answers.
 Nothing is copied from another chapter's site, including this one.
 
 ## Step 2: the stack
@@ -41,7 +41,7 @@ Nothing is copied from another chapter's site, including this one.
   scripts in `assets/js/` with no libraries.
 - Copy in the front matter of `content/<lang>/*.md`, so the templates stay
   the same for every language.
-- Fonts self-hosted as WOFF2 with their licence file. Never load fonts,
+- Fonts self-hosted as WOFF2 with their license file. Never load fonts,
   scripts or styles from a third-party CDN: every request to another server
   sends the visitor's IP address there.
 - Hosting on GitHub Pages, deployed by GitHub Actions. HTTPS enforced.
@@ -53,7 +53,7 @@ scrolling, and real pages in the header navigation:
 
 - **Start page:** the city, one sentence on what the chapter is, the next
   meetup or the calendar, three ways to take part (attend, speak, host),
-  the organiser in short, contact.
+  the organizer in short, contact.
 - **About:** what the Claude Community is, quoted from Anthropic's own pages
   with links: `https://claude.com/community` and
   `https://claude.com/community/ambassadors`.
@@ -92,7 +92,7 @@ Anthropic's trademark guidelines apply:
 ## Step 5: images and icons
 
 - The official city plates that Ambassadors receive may be used whole. Only
-  resize them. Never crop them, recolour them, cut icons out of them or
+  resize them. Never crop them, recolor them, cut icons out of them or
   place text over them.
 - Offer a switch (`brand_plates = false`) that replaces the plates with
   plain text, in case the Ambassador is not sure yet.
@@ -126,7 +126,7 @@ The goal is a site that needs no cookie banner.
 ## Step 7: the legal notice
 
 Which legal notice a site needs depends on the country, and on whether the
-organiser acts privately or in business. Explain this to the Ambassador,
+organizer acts privately or in business. Explain this to the Ambassador,
 point to the official sources, and let them decide. Do not write their
 address or registration details from memory, and do not copy another
 site's legal notice. This section is guidance, not legal advice.
@@ -167,7 +167,7 @@ In every case:
 - Publish only what the law requires. If a home address would have to be
   published, tell the Ambassador before writing it and let them choose,
   for example a business address.
-- The EU online dispute resolution platform was shut down on 20 July 2025.
+- The EU online dispute resolution platform was shut down on July 20, 2025.
   Do not link to it.
 - Until the Ambassador has confirmed every line, the legal notice carries a
   `TODO`, and the deploy is blocked.
@@ -189,9 +189,9 @@ In every case:
 
 ## Step 9: standards and checks
 
-- Accessibility to WCAG 2.2 AA: a skip link, visible focus, colour contrast
+- Accessibility to WCAG 2.2 AA: a skip link, visible focus, color contrast
   of at least 4.5:1, alt text on every image, `lang` on every page, no
-  information in colour alone, `prefers-reduced-motion` respected.
+  information in color alone, `prefers-reduced-motion` respected.
 - Works at 320 px wide with no sideways scrolling, and uses the width of
   large screens.
 - Light and dark mode from the system setting, with an optional switch.
@@ -220,11 +220,11 @@ publishes.
 
 ## Never
 
-- Personal details of anyone other than the organiser, and of the organiser
+- Personal details of anyone other than the organizer, and of the organizer
   only what they chose to publish.
 - Analytics, trackers, third-party fonts or embeds.
 - "Official" or any other wording that implies Anthropic runs or endorses
   the site.
-- A cropped, recoloured or redrawn plate or logo.
+- A cropped, recolored or redrawn plate or logo.
 - A legal notice copied from another site.
 - A deploy while a `TODO` is visible.

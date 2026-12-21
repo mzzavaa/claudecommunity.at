@@ -4,7 +4,7 @@ linkTitle: "Prompt cards"
 translationKey: "prompts"
 layout: "prompts"
 description: "Your own Claude as a companion for the Vienna Claude Conversation: one starter message, then one short card per part of the evening. Claude answers from what it knows about you."
-kicker: "Vienna Claude Conversation · 22 December 2026"
+kicker: "Vienna Claude Conversation · December 22, 2026"
 lead: "Let your own Claude take you through the evening. One starter message tells it how tonight works. Then you send one short card per part, and Claude answers from what it knows about you. Nothing to fill in."
 
 how:
@@ -47,7 +47,7 @@ everything:
   claude:
     when: "Optional · on your own usage"
     title: "Let Claude read it"
-    prompt: "Read the page at EVENT_URL and give me an overview in five lines. It is the page of the Vienna Claude Conversation on 22 December 2026, with the agenda and a line on every published slide and handout. Then ask me what I want to do with it."
+    prompt: "Read the page at EVENT_URL and give me an overview in five lines. It is the page of the Vienna Claude Conversation on December 22, 2026, with the agenda and a line on every published slide and handout. Then ask me what I want to do with it."
     cost: "Claude reads a web page for this, so it uses more of your usage than a card. Web access has to be switched on in Claude. Claude gets the text of the page and one line per slide. The slides and handouts themselves are pictures, and Claude does not read those from the page."
     qr_alt: "QR code that opens this prompt on a phone."
 

@@ -1,5 +1,5 @@
 /* Claude Community Austria
-   Colours from the Claude Community plates: terracotta #D97757 and ink #141413,
+   Colors from the Claude Community plates: terracotta #D97757 and ink #141413,
    plus the plate off-white #FAF9F5, white and neutral greys.
    Headings: Lora (SIL OFL 1.1), self-hosted. Body: system sans-serif stack.
    Layout breakpoint: 780px. The header switches to the menu button earlier,
@@ -457,25 +457,25 @@ main:focus { outline: none; }
 .luma-box h3 { margin-bottom: 0.4em; }
 .luma-box .button-row { margin-top: 1em; }
 
-/* Organiser --------------------------------------------------------------- */
+/* Organizer --------------------------------------------------------------- */
 
-.organiser {
+.organizer {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   gap: 56px;
   align-items: start;
 }
-.organiser-photo {
+.organizer-photo {
   width: 100%;
   border-radius: 50%;
   border: 6px solid var(--terracotta);
 }
-.organiser-name {
+.organizer-name {
   font-family: var(--font-serif);
   font-size: 1.6rem;
   margin-bottom: 0.1em;
 }
-.organiser-role { color: var(--muted); font-size: 1.05rem; }
+.organizer-role { color: var(--muted); font-size: 1.05rem; }
 .fact-list { padding-left: 1.2em; margin: 0 0 1.2em; }
 .fact-list li { margin-bottom: 0.35em; }
 .fact-list li::marker { color: var(--terracotta); }
@@ -609,8 +609,8 @@ main:focus { outline: none; }
   .format-card-note { flex-direction: column; align-items: flex-start; padding: 22px; }
   .format-note-text { font-size: 1.2rem; }
 
-  .organiser { grid-template-columns: 1fr; gap: 24px; }
-  .organiser-photo { max-width: 200px; }
+  .organizer { grid-template-columns: 1fr; gap: 24px; }
+  .organizer-photo { max-width: 200px; }
 
   .card-grid { grid-template-columns: 1fr; gap: 16px; }
   .card { padding: 22px; }
@@ -987,9 +987,9 @@ a[target="_blank"]::after {
 .format-tile-text { border-top: 4px solid var(--terracotta); }
 .format-tile-text span { padding: 18px 12px; }
 
-/* Organiser in short */
-.organiser-compact { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: center; }
-.organiser-compact .fact-list { margin-bottom: 1em; }
+/* Organizer in short */
+.organizer-compact { grid-template-columns: 200px minmax(0, 1fr); gap: 40px; align-items: center; }
+.organizer-compact .fact-list { margin-bottom: 1em; }
 
 /* Contact tiles */
 .contact-tiles {
@@ -1057,8 +1057,8 @@ a[target="_blank"]::after {
   .flow-step h3 { align-self: end; }
   .format-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .format-tile span { padding: 6px 8px 8px; font-size: 0.85rem; }
-  .organiser-compact { grid-template-columns: 1fr; gap: 20px; }
-  .organiser-compact .organiser-photo { max-width: 140px; }
+  .organizer-compact { grid-template-columns: 1fr; gap: 20px; }
+  .organizer-compact .organizer-photo { max-width: 140px; }
   .contact-tiles, .kind-grid, .cover-grid { grid-template-columns: 1fr; }
 }
 
@@ -1103,7 +1103,7 @@ a[target="_blank"]::after {
 .slides-track li { flex: 0 0 100%; scroll-snap-align: start; }
 .slides-track img { display: block; width: 100%; height: auto; }
 /* The ring goes around the whole viewer, on the page ground: a ring on the
-   slide itself cannot be seen on every slide colour. */
+   slide itself cannot be seen on every slide color. */
 .slides-track:focus-visible { outline: none; }
 .slides:has(.slides-track:focus-visible) { outline: 3px solid var(--fg); outline-offset: 3px; }
 .slides-bar {
@@ -1152,7 +1152,7 @@ a[target="_blank"]::after {
 .prompt-foot { display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; margin-top: auto; }
 .prompt-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .prompt-cost { flex-basis: 100%; margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
-/* A QR code stays dark on white in both colour modes, or cameras cannot read it. */
+/* A QR code stays dark on white in both color modes, or cameras cannot read it. */
 .prompt-qr { flex-shrink: 0; width: 132px; height: 132px; background: #fff; border-radius: 8px; padding: 4px; }
 .share-row { display: flex; gap: 40px; align-items: center; justify-content: space-between; }
 .share-qr { width: 200px; height: 200px; }
@@ -1230,10 +1230,10 @@ a[target="_blank"]::after {
 @media (prefers-reduced-motion: reduce) { .preshow-track li { transition: none; } }
 @media (max-width: 780px) { .preshow-bar { flex-wrap: wrap; gap: 10px 16px; padding: 14px 16px; } .preshow-qr { display: none; } }
 
-/* Co-organiser (About page and start page). --------------------------------- */
-.co-organiser { margin-top: 1.6em; padding-top: 1.2em; border-top: 1px solid var(--line); }
-.co-organiser h3 { font-size: 1rem; margin: 0 0 0.3em; }
-.co-organiser p { margin: 0 0 0.4em; }
+/* Co-organizer (About page and start page). --------------------------------- */
+.co-organizer { margin-top: 1.6em; padding-top: 1.2em; border-top: 1px solid var(--line); }
+.co-organizer h3 { font-size: 1rem; margin: 0 0 0.3em; }
+.co-organizer p { margin: 0 0 0.4em; }
 
 /* How far away an event is (layouts/_partials/when.html, assets/js/when.js). */
 .when {
@@ -1404,9 +1404,9 @@ a[target="_blank"]::after {
 /* A finger has no hover: the title of an open part is not left underlined. */
 @media (hover: none) { .agenda-more > summary:hover { text-decoration: none; } }
 
-/* The co-organiser on the About page, with a small round picture. */
-.co-organiser-who { display: flex; align-items: center; gap: 14px; margin: 0.4em 0 0.6em; }
-.co-organiser-who .organiser-name { margin: 0; }
+/* The co-organizer on the About page, with a small round picture. */
+.co-organizer-who { display: flex; align-items: center; gap: 14px; margin: 0.4em 0 0.6em; }
+.co-organizer-who .organizer-name { margin: 0; }
 
 /* The starter prompt (v3.7): longer than a card, so it keeps its line breaks. */
 .prompt-start { max-width: 56rem; }
@@ -1417,7 +1417,7 @@ a[target="_blank"]::after {
 .slides-open { margin: 18px 0 0 !important; }
 .tool-format { color: var(--muted); font-size: 0.9rem; margin: -0.2em 0 0.7em !important; }
 
-/* Both organisers on the start page, each with a picture of the same size (v3.11). */
-.organiser-compact { grid-template-columns: 160px minmax(0, 1fr); }
-.organiser-rule { grid-column: 1 / -1; width: 100%; border: 0; border-top: 1px solid var(--line); margin: 0; }
-@media (max-width: 780px) { .organiser-compact { grid-template-columns: 1fr; } }
+/* Both organizers on the start page, each with a picture of the same size (v3.11). */
+.organizer-compact { grid-template-columns: 160px minmax(0, 1fr); }
+.organizer-rule { grid-column: 1 / -1; width: 100%; border: 0; border-top: 1px solid var(--line); margin: 0; }
+@media (max-width: 780px) { .organizer-compact { grid-template-columns: 1fr; } }

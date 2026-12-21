@@ -26,9 +26,15 @@ def build() -> bytes:
     return buf.getvalue()
 
 
+def contents(raw: bytes) -> list:
+    """File names, dates and texts. The compressed bytes differ between zlib builds."""
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        return [(i.filename, i.date_time, i.external_attr, z.read(i)) for i in z.infolist()]
+
+
 data = build()
 if "--check" in sys.argv:
-    if not OUT.exists() or OUT.read_bytes() != data:
+    if not OUT.exists() or contents(OUT.read_bytes()) != contents(data):
         print(">> FAIL: kit zip is out of date. Run `make kit`.")
         sys.exit(1)
     print(">> OK: kit zip matches the skill")

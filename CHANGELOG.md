@@ -1,5 +1,17 @@
 # claudecommunity.at
 
+## v3.14  ·  December 21, 2026
+American English everywhere. Source: Linda, December 21, 2026.
+- Dates in the English text are in American order: "January 21, 2027".
+  Times stay in 24-hour format, as in the agenda and on Luma.
+- Slides and deck v13.3, field notes v5.3, practice canvas v5.2 and wall
+  poster v1.3 with American spelling and dates.
+- Prompt cards, README and the Ambassador kit skill follow.
+- Internal names too: "organizer" in keys, classes, the image folder and the
+  anchor #organizer. Old entries of this changelog stay as they were.
+- scripts/kit-zip.py --check compares the contents of the zip, not the
+  compressed bytes, which differ between zlib builds.
+
 ## v3.13  ·  21.12.2026
 Email buttons for both organizers. Source: Linda, 21.12.2026.
 - "Email Linda" and "Email Daniel" on the start page, the About page and the

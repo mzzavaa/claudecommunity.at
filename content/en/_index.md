@@ -84,12 +84,12 @@ community:
       label: "cities"
     - value: "5"
       label: "formats"
-  stats_note: "Countries and cities as counted on [claude.com/community](https://claude.com/community) on 4 October 2026. Formats as tagged on the [global calendar](https://luma.com/claudecommunity)."
+  stats_note: "Countries and cities as counted on [claude.com/community](https://claude.com/community) on October 4, 2026. Formats as tagged on the [global calendar](https://luma.com/claudecommunity)."
   more: "About the Claude Community"
   formats_heading: "The formats"
   formats_more: "All formats"
 
-organiser:
+organizer:
   heading: "Organizers"
   more: "More about Linda"
 

@@ -186,44 +186,44 @@
 </section>
 {{- end }}
 
-{{- /* Organiser, in short. The full profile is on the About page. --------- */}}
+{{- /* Organizer, in short. The full profile is on the About page. --------- */}}
 {{- with $about }}
-{{- with .Params.organiser }}
+{{- with .Params.organizer }}
 {{- $o := . }}
-<section id="organiser" class="section section-tint" aria-labelledby="organiser-title">
-  <div class="container organiser organiser-compact">
-    {{- $photo := "images/organiser/linda-mohamed-%d.%s" }}
+<section id="organizer" class="section section-tint" aria-labelledby="organizer-title">
+  <div class="container organizer organizer-compact">
+    {{- $photo := "images/organizer/linda-mohamed-%d.%s" }}
     {{- $sizes := "(max-width: 780px) 140px, 160px" }}
     <picture>
       <source type="image/webp" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "webp" | relURL }} {{ $w }}w{{ end }}">
-      <img class="organiser-photo" src="{{ printf $photo 600 "jpg" | relURL }}" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "jpg" | relURL }} {{ $w }}w{{ end }}" width="600" height="600" alt="{{ $o.photo_alt }}" loading="lazy" decoding="async">
+      <img class="organizer-photo" src="{{ printf $photo 600 "jpg" | relURL }}" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "jpg" | relURL }} {{ $w }}w{{ end }}" width="600" height="600" alt="{{ $o.photo_alt }}" loading="lazy" decoding="async">
     </picture>
     <div class="prose">
-      <h2 id="organiser-title">{{ $p.organiser.heading }}</h2>
-      <p class="organiser-name">{{ $o.name }}</p>
-      <p class="organiser-role">{{ $o.role }}</p>
+      <h2 id="organizer-title">{{ $p.organizer.heading }}</h2>
+      <p class="organizer-name">{{ $o.name }}</p>
+      <p class="organizer-role">{{ $o.role }}</p>
       <ul class="fact-list">
         {{- range first 3 $o.facts }}
         <li>{{ . | markdownify }}</li>
         {{- end }}
       </ul>
       <p class="button-row">
-        <a class="button button-secondary" href="{{ $about.RelPermalink }}#organiser">{{ $p.organiser.more }}</a>
+        <a class="button button-secondary" href="{{ $about.RelPermalink }}#organizer">{{ $p.organizer.more }}</a>
         <a class="button button-secondary" href="{{ partial "mailto.html" $mail.question }}">{{ i18n "email_linda" }}</a>
         {{- range $o.links }}
         <a class="button button-secondary" href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a>
         {{- end }}
       </p>
     </div>
-    {{- with $about.Params.co_organiser }}
-    <hr class="organiser-rule">
+    {{- with $about.Params.co_organizer }}
+    <hr class="organizer-rule">
     <picture>
       <source type="image/webp" srcset="{{ printf "%s-300.webp" .photo | relURL }}">
-      <img class="organiser-photo" src="{{ printf "%s-300.jpg" .photo | relURL }}" width="300" height="300" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
+      <img class="organizer-photo" src="{{ printf "%s-300.jpg" .photo | relURL }}" width="300" height="300" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
     </picture>
     <div class="prose">
-      <p class="organiser-name">{{ .name }}</p>
-      <p class="organiser-role">{{ .heading }}</p>
+      <p class="organizer-name">{{ .name }}</p>
+      <p class="organizer-role">{{ .heading }}</p>
       <p>{{ .text }}</p>
       <p class="button-row"><a class="button button-secondary" href="{{ partial "mailto.html" (dict "to" site.Params.email_daniel "subject" $mail.question.subject) }}">{{ i18n "email_daniel" }}</a> <a class="button button-secondary" href="{{ .link }}"{{ if partial "is-external.html" .link }} target="_blank"{{ end }}>{{ .link_label }}</a></p>
     </div>

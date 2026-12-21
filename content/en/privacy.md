@@ -2,7 +2,7 @@
 title: "Privacy"
 translationKey: "privacy"
 description: "Privacy policy of claudecommunity.at: visitor statistics without cookies by Plausible, hosted on GitHub Pages."
-updated: "Last updated: 21 December 2026"
+updated: "Last updated: December 21, 2026"
 ---
 
 ## Who is responsible
@@ -92,7 +92,7 @@ This website links to other websites, for example claude.com, Discord, Reddit, L
 
 ## How long data is kept
 
-Email enquiries: as long as needed for the conversation or any resulting work.
+Email inquiries: as long as needed for the conversation or any resulting work.
 
 Server logs: as set by GitHub, see the GitHub General Privacy Statement.
 

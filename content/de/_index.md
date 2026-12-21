@@ -86,7 +86,7 @@ community:
   formats_heading: "Die Formate"
   formats_more: "Alle Formate"
 
-organiser:
+organizer:
   heading: "Organisationsteam"
   more: "Mehr über Linda"
 
