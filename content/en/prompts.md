@@ -3,32 +3,37 @@ title: "Prompt cards"
 linkTitle: "Prompt cards"
 translationKey: "prompts"
 layout: "prompts"
-description: "Nine short prompts for the Vienna Claude Conversation. Scan a card with your phone and the prompt is ready to copy or to open in Claude. Each one is a single short message."
+description: "Your own Claude as a companion for the Vienna Claude Conversation: one starter message, then one short card per part of the evening. Claude answers from what it knows about you."
 kicker: "Vienna Claude Conversation · 22 December 2026"
-lead: "Nine prompts for the parts of the evening. Scan a card with your phone, or open this page on it. Fill in the brackets, send, and read the answer out loud to a person."
+lead: "Let your own Claude take you through the evening. One starter message tells it how tonight works. Then you send one short card per part, and Claude answers from what it knows about you. Nothing to fill in."
 
 how:
   heading: "How it works"
   steps:
-    - icon: "screen"
-      title: "Scan or open"
-      text: "On a large screen every card has a QR code. It opens this page on your phone, at that card. No app is needed for that."
     - icon: "clipboard"
-      title: "Copy or open"
-      text: "\"Copy the prompt\" puts it on your clipboard. \"Open in Claude\" opens Claude in a new tab. Whether the prompt is already typed in there depends on your app, see below."
+      title: "Start once"
+      text: "Open a new chat in your own Claude and send the starter. It holds the plan of the evening."
     - icon: "send"
-      title: "Fill in and send"
-      text: "Replace the words in [brackets] with your own. One message, one short answer."
-  notes:
-    - "The cards are small on purpose. Every prompt is one message of at most 50 words and asks for an answer of a few lines, so one card uses little of your Claude usage."
-    - "Paste each card into a new chat, with web search switched off. A long chat and a search both use more, as Anthropic's page on [usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) explains."
-    - "\"Open in Claude\" has not been tried on every phone. If Claude opens without the prompt, go back, copy it and paste it. Anthropic documents a link with a typed-in prompt for the [desktop app](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link) only, and in another form than the one used here. For the browser and the phone app it is not documented."
+      title: "One card after another"
+      text: "At each part, send its card in the same chat, or just write \"next\"."
+    - icon: "speech"
+      title: "Say it out loud"
+      text: "Claude answers from your own history. Read it, change what is not you, and say it to a person."
+start:
+  heading: "Start here"
+  text: "Send this once, in a new chat. Claude tells you how the evening works and gives you your introduction."
+  after: "Then stay in this chat."
 
 cards:
   heading: "The cards"
-  text: "In the order of the evening. The line above each title says when to use it and where it goes in your field notes."
+  text: "In the order of the evening, in the same chat as the starter. The line above each title says when to send it and where the answer goes in your field notes."
   notes:
-    - "The prompts were written with Claude Code, an AI agent, from the field notes and the slides of the evening. What Claude does on this website is described on [its own page](/claude-on-this-site/)."
+    - "Claude answers from what it knows about you: its memory, and your past chats where your plan can search them. Anthropic's help page on [chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) says which plans have what (read 21.12.2026). If your Claude knows nothing about you yet, it asks you three short questions first."
+    - "It all happens in your own Claude account. Nothing of it reaches this website. Read an answer before you read it out: it comes from your own chats, and the starter asks Claude to leave out anything confidential, but you decide what the room hears."
+    - "Stay in one chat for the evening, without web search. Every card is one message of at most 50 words, so the evening uses little of your Claude usage, as Anthropic's page on [usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work) explains."
+    - "\"Open in Claude\" has not been tried on every phone, and the starter and the cards were written on 21.12.2026 without a test in every Claude app. If Claude opens without the prompt, go back, copy it and paste it. Anthropic documents a link with a typed-in prompt for the [desktop app](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link) only."
+
+    - "The starter and the cards were written with Claude, an AI model, from the field notes and the slides of the evening. What Claude does on this website is described on [its own page](/claude-on-this-site/)."
 
 everything:
   heading: "Everything from the evening"

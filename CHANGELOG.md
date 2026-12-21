@@ -1,5 +1,26 @@
 # claudecommunity.at
 
+## v3.7  Vienna-Conversation  ·  21.12.2026
+The prompt cards work the way Linda meant them: the guest's own Claude leads
+through the evening and answers from what it knows about the guest. Source:
+Linda, 21.12.2026 ("so that Claude answers from conversation history and not
+the user filling out the empty fields", "one after another").
+- New starter, card 0: one message of about 240 words for a new chat. It holds
+  the plan of the evening, tells Claude to use its memory of the guest and the
+  past chats where it can search them, to ask three questions when it knows
+  nothing yet, to leave out anything confidential, and to give the next part
+  whenever the guest sends the next card or writes "next".
+- The cards have no brackets to fill in any more. Ten cards in the order of
+  the evening, each at most 50 words, sent in the same chat. One is new
+  ("Topics and formats I would come for", with its QR code); the wild card is
+  now "What to ask a stranger" for the first break; the last one writes the
+  messages for the day after by asking who the guest met.
+- "How it works" is three steps: start once, one card after another, say it
+  out loud. The notes say where the answers come from, with Anthropic's help
+  page on chat search and memory as the source for which plan has what (read
+  21.12.2026), that everything stays in the guest's own account, and that the
+  prompts were written today and not tried in every Claude app.
+
 ## v3.6  Vienna-Conversation  ·  21.12.2026
 Daniel Baumgartner is shown with his picture. Source: Linda, 21.12.2026, the
 picture she supplied for the deck.

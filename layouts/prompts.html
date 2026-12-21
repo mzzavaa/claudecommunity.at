@@ -1,9 +1,12 @@
 {{- define "main" }}
 {{- /* Prompt cards (layout: prompts). The prompts are in data/prompts.json,
-     in English and German. Each card has a QR code that opens this page at
-     that card (scripts/qr.py), a copy button and a link that opens Claude
-     with the prompt typed in. A prompt longer than max_words stops the
-     build: the cards are meant to cost little. */}}
+     in English and German: one starter that sets up the guest's own Claude
+     for the evening, then one short card per part, sent in the same chat.
+     Claude answers from what it knows about the guest, so no card has blanks
+     to fill in. Each card has a QR code that opens this page at that card
+     (scripts/qr.py), a copy button and a link that opens Claude with the
+     prompt typed in. A card longer than max_words, or a starter longer than
+     start_max_words, stops the build: the cards are meant to cost little. */}}
 {{- $p := .Params }}
 {{- $lang := site.Language.Lang }}
 {{- $max := hugo.Data.prompts.max_words }}
@@ -34,6 +37,46 @@
       </li>
       {{- end }}
     </ol>
+    {{- range .notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- /* The starter: one message that tells the guest's own Claude how the
+     evening runs and to answer from what it knows about them. The cards
+     below are sent after it, in the same chat. */}}
+{{- with $p.start }}
+{{- $s := index hugo.Data.prompts.start $lang }}
+{{- $swords := countwords $s.text }}
+{{- if gt $swords hugo.Data.prompts.start_max_words }}
+{{- errorf "The starter prompt (%s) has %d words, the limit in data/prompts.json is %d" $lang $swords hugo.Data.prompts.start_max_words }}
+{{- end }}
+{{- $sopen := printf "https://claude.ai/new?q=%s" (replace (urlquery $s.text) "+" "%20") }}
+<section id="start" class="section" aria-labelledby="start-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="start-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <div class="prompt-card prompt-start">
+      <div class="prompt-head">
+        <span class="prompt-number" aria-hidden="true">0</span>
+        <div>
+          <p class="prompt-when">{{ $s.when }}</p>
+          <h3>{{ $s.title }}</h3>
+        </div>
+      </div>
+      <p class="prompt-text prompt-text-long" id="prompt-start">{{ $s.text }}</p>
+      <div class="prompt-foot">
+        <div class="prompt-actions">
+          <button class="button button-primary prompt-copy" type="button" data-copy="prompt-start" data-copied="{{ i18n "prompt_copied" }}" data-failed="{{ i18n "prompt_copy_failed" }}" hidden>{{ i18n "prompt_copy" }}</button>
+          <a class="button button-secondary" href="{{ $sopen }}" target="_blank">{{ i18n "prompt_open" }}</a>
+          <p class="prompt-cost">{{ i18n "prompt_cost" (dict "Words" $swords) }} {{ .after }}</p>
+        </div>
+      </div>
+    </div>
     {{- range .notes }}
     <p class="note prose">{{ . | markdownify }}</p>
     {{- end }}

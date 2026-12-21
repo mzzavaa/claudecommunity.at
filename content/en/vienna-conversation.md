@@ -307,7 +307,7 @@ resources:
 
 prompts:
   heading: "Prompt cards for the evening"
-  text: "Nine short prompts for the parts of the evening, each one message long. Scan a card with your phone, or open the page on it."
+  text: "Let your own Claude take you through the evening: one starter message, then one short card per part. Claude answers from what it knows about you, so there is nothing to fill in."
   label: "Prompt cards"
 
 after:
