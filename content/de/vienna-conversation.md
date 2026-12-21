@@ -266,7 +266,7 @@ good_to_know:
 slides:
   heading: "Folien"
   text: "Die Präsentation des Abends, Folie für Folie, auf Englisch. Mit den Pfeiltasten oder durch Wischen."
-  download_label: "Präsentation herunterladen"
+  open_label: "Ganze Präsentation in neuem Tab öffnen"
   notes:
     - "Einige Folien der Präsentation sind hier nicht veröffentlicht."
     - "Für den Bildschirm im Raum während des Einlasses: die [Pre-Show](/de/vienna-conversation-preshow/) wechselt die Folien und folgt der Agenda nach der Uhr."
@@ -274,7 +274,7 @@ slides:
 resources:
   heading: "Unterlagen"
   text: "Was auf Ihrem Platz liegt und an der Wand hängt, auf Englisch. Die Field Notes dürfen Sie für Ihre eigene Community kopieren."
-  download_label: "Herunterladen"
+  open_label: "Öffnen"
   notes:
     - "Der Exit Pass, die letzte Seite der Field Notes und die zweite Seite des Practice Canvas sind hier nicht veröffentlicht."
     - "Die Unterlagen und die Präsentation sind Bilder der gedruckten Seiten, ohne Textebene. Ein Screenreader kann sie nicht vorlesen. Die Folien im Viewer haben je eine Beschreibung."

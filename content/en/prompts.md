@@ -41,7 +41,7 @@ everything:
   link:
     when: "Free"
     title: "As a link"
-    text: "The agenda and the published slides and handouts are on the event page, to read and to download."
+    text: "The agenda and the published slides and handouts are on the event page, to open and read."
     label: "Open the handouts"
     qr_alt: "QR code that opens the handouts of the evening on a phone."
   claude:

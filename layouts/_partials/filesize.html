@@ -1,7 +1,0 @@
-{{- /* Size of a file in the project, as "2.6 MB" or "489 KB". Call: partial "filesize.html" "static/path/file.pdf" */ -}}
-{{- $size := (os.Stat .).Size -}}
-{{- if ge $size 1000000 -}}
-{{ lang.FormatNumber 1 (div (float $size) 1000000) }} MB
-{{- else -}}
-{{ lang.FormatNumber 0 (div (float $size) 1000) }} KB
-{{- end -}}

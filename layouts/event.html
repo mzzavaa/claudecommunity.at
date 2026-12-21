@@ -268,9 +268,9 @@
         <button class="button button-secondary slides-full" type="button" hidden>{{ i18n "slides_full" }}</button>
       </div>
     </div>
-    <p class="button-row">
-      <a class="button button-primary" href="{{ printf "%s/%s" $base $data.deck | relURL }}" download>{{ .download_label }} ({{ $data.deck_version }}, PDF, {{ partial "filesize.html" (printf "static/%s/%s" $base $data.deck) }})</a>
-    </p>
+    {{- with .open_label }}
+    <p class="tool-link slides-open"><a href="{{ printf "%s/%s" $base $data.deck | relURL }}" target="_blank">{{ . }}</a></p>
+    {{- end }}
     {{- range .notes }}
     <p class="note prose">{{ . | markdownify }}</p>
     {{- end }}
@@ -292,8 +292,11 @@
       <li class="tool-card">
         <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
         <h3>{{ .title }}</h3>
+        {{- with .format }}
+        <p class="tool-format">{{ . }}</p>
+        {{- end }}
         <p>{{ .text }}</p>
-        <p class="tool-link"><a href="{{ $file | relURL }}" download>{{ $p.resources.download_label }} ({{ .format }}, PDF, {{ partial "filesize.html" (printf "static/%s" $file) }})</a></p>
+        <p class="tool-link"><a href="{{ $file | relURL }}" target="_blank" aria-label="{{ $p.resources.open_label }}: {{ .title }}">{{ $p.resources.open_label }}</a></p>
       </li>
       {{- end }}
     </ul>
