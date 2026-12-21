@@ -1,5 +1,13 @@
 # claudecommunity.at
 
+## v3.17  ·  December 22, 2026
+One row of icons per person. Source: Linda, December 22, 2026.
+- Website, email, LinkedIn, Instagram and YouTube are icons in one row. The
+  15-minute call stays a text link. TikTok, GitHub and the separate website
+  button are gone.
+- Daniel's text says what he does: venues, speaker selection and the
+  organization around the events.
+
 ## v3.16  ·  December 22, 2026
 Reach out to one of us. Source: Linda, December 22, 2026.
 - Wherever the site offers contact, both organizers are shown as small

@@ -209,11 +209,6 @@
       </ul>
       <p class="button-row">
         <a class="button button-secondary" href="{{ $about.RelPermalink }}#organizer">{{ $p.organizer.more }}</a>
-        {{- range $o.links }}
-        {{- if ne .label "LinkedIn" }}
-        <a class="button button-secondary" href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a>
-        {{- end }}
-        {{- end }}
       </p>
       {{- partial "person-links.html" (dict "who" "linda" "subject" $mail.question.subject) }}
     </div>

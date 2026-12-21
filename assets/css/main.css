@@ -1448,3 +1448,6 @@ button, input, select, textarea { font-family: inherit; }
 @media (max-width: 480px) { .reach-card { gap: 14px; padding: 16px; } .reach-card .avatar { width: 60px; height: 60px; } }
 .reach-card > picture { flex: none; }
 .reach-card > div { min-width: 0; }
+.person-links { gap: 2px 18px; margin-top: 8px; }
+.person-social { margin: 0 0 0 -9px; }
+.person-social .icon { width: 24px; height: 24px; }

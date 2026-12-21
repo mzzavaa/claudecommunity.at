@@ -247,7 +247,7 @@ hosts:
       who: "linda"
     - name: "Daniel Baumgartner"
       role: "Co-Organisator"
-      text: "Ist mit Linda Gastgeber des Abends und leitet eine der vier Gruppen."
+      text: "Findet Locations, hilft bei der Auswahl der Vortragenden und organisiert rund um das Event. Leitet eine der vier Gruppen."
       photo: "images/organizer/daniel-baumgartner"
       photo_alt: "Porträt von Daniel Baumgartner"
       who: "daniel"

@@ -7,12 +7,23 @@
     "role": "role_linda",
     "booking": true,
     "links": [
-      { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/linda-mohamed/" },
-      { "icon": "instagram", "label": "Instagram", "url": "https://www.instagram.com/mrs_lee_g" },
-      { "icon": "youtube", "label": "YouTube", "url": "https://www.youtube.com/@mrs_lee_g" },
-      { "icon": "tiktok", "label": "TikTok", "url": "https://www.tiktok.com/@mrs_lee_g" },
-      { "icon": "github", "label": "GitHub", "url": "https://github.com/mzzavaa" }
-    ]
+      {
+        "icon": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/linda-mohamed/"
+      },
+      {
+        "icon": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/mrs_lee_g"
+      },
+      {
+        "icon": "youtube",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@mrs_lee_g"
+      }
+    ],
+    "website": "https://www.lindamohamed.com/"
   },
   "daniel": {
     "name": "Daniel Baumgartner",
@@ -21,7 +32,11 @@
     "email_label": "email_daniel",
     "role": "role_daniel",
     "links": [
-      { "icon": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/daniel-baumgartner-at-vie/" }
+      {
+        "icon": "linkedin",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/daniel-baumgartner-at-vie/"
+      }
     ]
   }
 }
