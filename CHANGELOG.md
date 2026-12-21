@@ -1,5 +1,13 @@
 # claudecommunity.at
 
+## v3.19  ·  December 22, 2026
+Both organizers with the same weight. Source: Linda, December 22, 2026.
+- Start page and About page draw both profiles from one template,
+  layouts/_partials/organizers.html: same picture size, same order of name,
+  role, facts and icons. On About, Daniel had a small picture in a side block.
+- "The organizers put the program together", and "More about us".
+- Slides and deck v13.4: both names in the same size and color.
+
 ## v3.18  ·  December 22, 2026
 American spelling in the older entries of this changelog too. Source: Linda,
 December 22, 2026. No change to the pages.

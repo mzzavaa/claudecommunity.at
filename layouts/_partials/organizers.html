@@ -1,0 +1,28 @@
+{{- /* Both organizers from one template, so size, order and structure are always
+     the same. Data: `organizers` in the front matter of the About page.
+     Call: partial "organizers.html" (dict "people" .. "subject" .. "short" true) */}}
+{{- $ctx := . }}
+{{- range $i, $o := .people }}
+<article class="organizer-row">
+  <picture>
+    <source type="image/webp" srcset="{{ printf "%s-300.webp" $o.photo | relURL }}{{ with $o.photo_large }} 1x, {{ printf "%s.webp" . | relURL }} 2x{{ end }}">
+    <img class="organizer-photo" src="{{ printf "%s-300.jpg" $o.photo | relURL }}" width="300" height="300" alt="{{ $o.photo_alt }}" loading="lazy" decoding="async">
+  </picture>
+  <div class="prose">
+    <h3 class="organizer-name">{{ $o.name }}</h3>
+    <p class="organizer-role">{{ $o.role }}</p>
+    {{- if not $ctx.short }}
+    <p>{{ $o.intro }}</p>
+    {{- end }}
+    <ul class="fact-list">
+      {{- range (cond (eq $ctx.short true) (first 3 $o.facts) $o.facts) }}
+      <li>{{ . | markdownify }}</li>
+      {{- end }}
+    </ul>
+    {{- if not $ctx.short }}{{ with $o.more_text }}
+    <p>{{ . | markdownify }}</p>
+    {{- end }}{{ end }}
+    {{- partial "person-links.html" (dict "who" $o.who "subject" $ctx.subject) }}
+  </div>
+</article>
+{{- end }}

@@ -55,8 +55,8 @@ flow:
       text: "Vortragende reichen Vorträge und Workshops auf Sessionize ein."
     - icon: "people"
       title: "Auswählen"
-      text: "Die Organisatorin stellt das Programm zusammen."
-      text_vote: "Die Organisatorin stellt das Programm zusammen. Die Stimmen der Community helfen dabei."
+      text: "Das Organisationsteam stellt das Programm zusammen."
+      text_vote: "Das Organisationsteam stellt das Programm zusammen. Die Stimmen der Community helfen dabei."
     - icon: "building"
       title: "Gastgeben"
       text: "Ein Gastgeber stellt den Raum, vereinbart in einem Termin."
@@ -86,7 +86,7 @@ community:
 
 organizer:
   heading: "Organisationsteam"
-  more: "Mehr über Linda"
+  more: "Mehr über uns"
 
 contact:
   heading: "Kontakt"

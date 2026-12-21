@@ -21,4 +21,4 @@ count_many: "%d Stimmen"
 forget_label: "Mein Abstimmungs-Cookie löschen"
 ---
 
-Alle Vorträge hier wurden auf [Sessionize](https://sessionize.com/claude-community-vienna/) eingereicht, und die Vortragenden haben zugestimmt, dass Titel und Kurzbeschreibung für die Abstimmung gezeigt werden. Die Namen der Vortragenden stehen nicht dabei, damit die Vorträge nach ihrem Inhalt bewertet werden. Sie können für beliebig viele Vorträge stimmen, für jeden einmal. Die Stimmen helfen bei der Auswahl, das Programm stellt die Organisatorin zusammen.
+Alle Vorträge hier wurden auf [Sessionize](https://sessionize.com/claude-community-vienna/) eingereicht, und die Vortragenden haben zugestimmt, dass Titel und Kurzbeschreibung für die Abstimmung gezeigt werden. Die Namen der Vortragenden stehen nicht dabei, damit die Vorträge nach ihrem Inhalt bewertet werden. Sie können für beliebig viele Vorträge stimmen, für jeden einmal. Die Stimmen helfen bei der Auswahl, das Programm stellt das Organisationsteam zusammen.
