@@ -2,12 +2,12 @@
 title: "What Claude does on this site"
 translationKey: "claude-on-this-site"
 description: "How claudecommunity.at is built and maintained with Claude Code and Claude Cowork, what Linda does, and what runs regularly."
-updated: "Last updated: 12 November 2026"
+updated: "Last updated: November 12, 2026"
 ---
 
 ## What this page is
 
-This site is built and maintained in Claude Code. The visuals were made in Claude Cowork with Claude Opus 5.5. Claude Code has run on Claude Opus 5.5 since 11 November 2026. Linda decides what goes on the site and reviews every page.
+This site is built and maintained in Claude Code. The visuals were made in Claude Cowork with Claude Opus 5.5. Claude Code has run on Claude Opus 5.5 since November 11, 2026. Linda decides what goes on the site and reviews every page.
 
 ## What Claude Code did
 

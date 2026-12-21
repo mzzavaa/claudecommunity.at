@@ -43,11 +43,11 @@ disableKinds = ["taxonomy", "term", "rss"]
   email_daniel = "d.baumgartner@gmx.at"
   booking_15min = "https://bookings.cloud.microsoft/book/Letstalk@lindamohamed.com/s/POplTzMhzk6R8is_QQprWA2/"
   linkedin = "https://www.linkedin.com/in/linda-mohamed/"
-  organiser_site = "https://www.lindamohamed.com/"
-  organiser_site_at = "https://lindamohamed.at/"
+  organizer_site = "https://www.lindamohamed.com/"
+  organizer_site_at = "https://lindamohamed.at/"
   # Set to true once https://lindamohamed.at/ is live. Until then the footer
   # leaves the link out, so the site never ships a dead link.
-  organiser_site_at_live = false
+  organizer_site_at_live = false
 
   # Open Graph images. The plate is square (1080x1080, Twitter "summary"),
   # the neutral image is 1200x630 (Twitter "summary_large_image").

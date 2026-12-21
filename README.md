@@ -1,8 +1,8 @@
 # claudecommunity.at
 
-Website of **Claude Community Austria**, starting with the Vienna chapter. It is community-run and organised by Linda Mohamed. English at `/`, German at `/de/`.
+Website of **Claude Community Austria**, starting with the Vienna chapter. It is community-run and organized by Linda Mohamed. English at `/`, German at `/de/`.
 
-The site introduces the Claude Community and its event formats and shows where meetups are published (Luma). It introduces the organiser and asks for locations to host meetups, speakers and workshops.
+The site introduces the Claude Community and its event formats and shows where meetups are published (Luma). It introduces the organizer and asks for locations to host meetups, speakers and workshops.
 
 Hugo Extended 0.169.0, custom layouts in this repo, no theme, no Hugo modules, no npm. The only JavaScript is a small mobile menu toggle.
 
@@ -26,13 +26,13 @@ Run `make` to list them.
 | `make version` | Toolchain versions |
 | `make clean` | Removes `public/`, `resources/_gen/`, `.hugo_build.lock` |
 
-## How the content is organised
+## How the content is organized
 
 ```
 hugo.toml                  site config, languages, params (Luma switch, email, links)
 content/en/_index.md       English start page: all section copy lives in the front matter
 content/de/_index.md       German start page, same structure ("Sie" throughout)
-content/en/about.md        About: the Claude Community, Austria, the full organiser profile   content/de/ueber-uns.md
+content/en/about.md        About: the Claude Community, Austria, the full organizer profile   content/de/ueber-uns.md
 content/en/formats.md      Formats with plates and sources                                  content/de/formate.md
 content/en/speak.md        Speak at a meetup                                                content/de/vortragen.md
 content/en/ambassador-kit.md  The Ambassador kit page                                       content/de/ambassador-kit.md
@@ -48,8 +48,8 @@ assets/css/main.css        all styles (layout breakpoint 780px, menu button from
 assets/js/nav.js           mobile menu toggle
 static/images/brand/       Vienna plates for the web (generated, see below)
 static/images/neutral/     neutral og image and touch icon (scripts/neutral-assets.py)
-static/images/organiser/   organiser photo, linda-mohamed-{300,600,900}.{webp,jpg}
-static/fonts/              Lora variable font (WOFF2) and its OFL licence
+static/images/organizer/   organizer photo, linda-mohamed-{300,600,900}.{webp,jpg}
+static/fonts/              Lora variable font (WOFF2) and its OFL license
 static/CNAME               claudecommunity.at
 assets-src/vienna/         the six 1080x1080 PNGs straight from the generator
 scripts/                   linkcheck.py, brand-assets.sh, neutral-assets.py
@@ -57,11 +57,11 @@ scripts/                   linkcheck.py, brand-assets.sh, neutral-assets.py
 
 Pages that are translations of each other share a `translationKey` in their front matter (`home`, `imprint`, `privacy`, `prep-guide`, `claude-on-this-site`, `claude-models`). Hugo uses it for the language switch in the header and for the `hreflang` alternates in the `<head>`.
 
-To change copy, edit the front matter of the page. The start page (`content/<lang>/_index.md`) has one block per section: `hero`, `take_part` (attend, speak, host), `flow` (how a meetup comes together), `community`, `organiser` (only the labels) and `contact`. The prefilled email subjects and bodies are under `mail`.
+To change copy, edit the front matter of the page. The start page (`content/<lang>/_index.md`) has one block per section: `hero`, `take_part` (attend, speak, host), `flow` (how a meetup comes together), `community`, `organizer` (only the labels) and `contact`. The prefilled email subjects and bodies are under `mail`.
 
 The start page keeps nothing twice. It reads:
 
-- the organiser profile from the About page (`organiser` in `about.md`, first three facts),
+- the organizer profile from the About page (`organizer` in `about.md`, first three facts),
 - the format names and plates from the Formats page (`formats.items` in `formats.md`),
 - the evening bar from the prep guide agenda (`agenda.items`, each with `minutes`). Slot widths follow the minutes, with a minimum width so short slots stay readable.
 
@@ -83,7 +83,7 @@ That one line is the only change needed.
 
 ## Community voting
 
-`/vote/` (EN) and `/de/abstimmen/` (DE) let visitors vote on talks submitted on Sessionize. Shown are only the title and abstract, and only of talks whose speakers ticked a consent box. Sessionize has no public voting and its API returns only accepted sessions, so the data comes from the organiser's Sessionize export.
+`/vote/` (EN) and `/de/abstimmen/` (DE) let visitors vote on talks submitted on Sessionize. Shown are only the title and abstract, and only of talks whose speakers ticked a consent box. Sessionize has no public voting and its API returns only accepted sessions, so the data comes from the organizer's Sessionize export.
 
 How it works:
 
@@ -91,7 +91,7 @@ How it works:
 - Hugo publishes the same list at `/vote/sessions.json`. The Worker checks every vote against it.
 - Nothing contacts the Worker and no cookie is set until the visitor clicks "Accept and vote". Then the page stores `cc_voter`, a random id (180 days), and one vote per talk is accepted for that id. Talks are shown in a random order per visit.
 - The Worker (`worker/`, Cloudflare Workers + D1, no dependencies) stores round, session, a salted SHA-256 hash of the id and the time. No IP address.
-- Limit: anyone can vote again from a private window or after removing the cookie. Good enough to see what people want to hear, not for anything that must be exact. The page says that the organiser puts the programme together.
+- Limit: anyone can vote again from a private window or after removing the cookie. Good enough to see what people want to hear, not for anything that must be exact. The page says that the organizer puts the program together.
 - `params.vote_api` is the switch. Empty: the page says voting opens soon, the Datenschutz/Privacy voting section and the footer cookie note are hidden (`layouts/_shortcodes/voting.html`). Set: all of it appears, including a TODO line on the privacy pages that blocks the deploy until the Cloudflare DPA is accepted.
 
 Consent checkbox on Sessionize (Call for Speakers form, add a required or optional checkbox field):
@@ -154,30 +154,30 @@ The plates come from the Claude Community city asset skill (`city-community-asse
 uv run --with pillow python3 scripts/generate.py "Vienna" --out assets-src/vienna
 ```
 
-inside the skill folder, then writes lossless WebP versions at 540 and 1080 px wide to `static/images/brand/`, plus a PNG of the City plate for Open Graph previews and a 180 px Apple touch icon. The plates are only resized, never cropped or recoloured. The script finds the skill under `~/.claude/skills`. Override with `SKILL_DIR=/path/to/city-community-assets make assets`. Needs `uv` and `cwebp` (`brew install webp`).
+inside the skill folder, then writes lossless WebP versions at 540 and 1080 px wide to `static/images/brand/`, plus a PNG of the City plate for Open Graph previews and a 180 px Apple touch icon. The plates are only resized, never cropped or recolored. The script finds the skill under `~/.claude/skills`. Override with `SKILL_DIR=/path/to/city-community-assets make assets`. Needs `uv` and `cwebp` (`brew install webp`).
 
 The Anthropic Serif and Sans font files in the skill are licensed for the generator only. They are not part of this website. Headings use Lora (the skill's bundled OFL fallback, converted to WOFF2 without other changes), body text uses the system sans-serif stack.
 
-Colours: terracotta `#D97757` and ink `#141413` from the plates, the plate off-white `#FAF9F5`, white and neutral greys.
+Colors: terracotta `#D97757` and ink `#141413` from the plates, the plate off-white `#FAF9F5`, white and neutral grays.
 
-Dark mode follows the operating system (`prefers-color-scheme`) until the visitor uses the switch in the header (`assets/js/theme.js`). The choice is kept in localStorage (`cc-theme`) only while it differs from the system setting, and an inline script in `head.html` applies it before the page paints. That storage is strictly necessary for a function the visitor asked for (§ 165 (3) TKG), so it needs no consent; the privacy pages describe it. Without JavaScript the switch is hidden and the system setting applies. Colours are theme tokens at the top of `assets/css/main.css` (`--bg`, `--fg`, `--surface`, `--line`, `--muted`, `--deep` and the button tokens); the hero stays terracotta with ink in both modes because the plates are drawn on terracotta.
+Dark mode follows the operating system (`prefers-color-scheme`) until the visitor uses the switch in the header (`assets/js/theme.js`). The choice is kept in localStorage (`cc-theme`) only while it differs from the system setting, and an inline script in `head.html` applies it before the page paints. That storage is strictly necessary for a function the visitor asked for (§ 165 (3) TKG), so it needs no consent; the privacy pages describe it. Without JavaScript the switch is hidden and the system setting applies. Colors are theme tokens at the top of `assets/css/main.css` (`--bg`, `--fg`, `--surface`, `--line`, `--muted`, `--deep` and the button tokens); the hero stays terracotta with ink in both modes because the plates are drawn on terracotta.
 
 Wide screens: from 1440px the column is 1320px and the base size 17px, from 1920px 1520px and 18px.
 
 Links to other sites open in a new tab (`layouts/_partials/is-external.html`, used by the templates and by the markdown link hook `layouts/_markup/render-link.html`). Screen readers hear "(opens in a new tab)" / "(öffnet in einem neuen Tab)" from a CSS rule. Links on this site and mailto: links stay in the same tab.
 
-## Organiser photo
+## Organizer photo
 
-Linda's official portrait, the one she uses everywhere. The 3107 px original is not in the repo. The web versions in `static/images/organiser/` are 300, 600 and 900 px (1x to 3x at the 300 CSS px it shows at), WebP with a JPEG fallback. They are converted from Display P3 to sRGB, and all metadata is stripped. To replace the photo, from a square original:
+Linda's official portrait, the one she uses everywhere. The 3107 px original is not in the repo. The web versions in `static/images/organizer/` are 300, 600 and 900 px (1x to 3x at the 300 CSS px it shows at), WebP with a JPEG fallback. They are converted from Display P3 to sRGB, and all metadata is stripped. To replace the photo, from a square original:
 
 ```
 sips -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" original.png --out srgb.png
 for w in 300 600 900; do
   sips -Z $w srgb.png --out $w.png
-  sips -s format jpeg -s formatOptions 82 $w.png --out static/images/organiser/linda-mohamed-$w.jpg
-  cwebp -q 80 -metadata none $w.png -o static/images/organiser/linda-mohamed-$w.webp
+  sips -s format jpeg -s formatOptions 82 $w.png --out static/images/organizer/linda-mohamed-$w.jpg
+  cwebp -q 80 -metadata none $w.png -o static/images/organizer/linda-mohamed-$w.webp
 done
-exiftool -overwrite_original -all= static/images/organiser/linda-mohamed-*.jpg
+exiftool -overwrite_original -all= static/images/organizer/linda-mohamed-*.jpg
 ```
 
 ## Event pages and prompt cards
@@ -205,7 +205,7 @@ No cookies, no third-party fonts, no embeds. Since v2.3 the site counts visits w
 
 ## Where the facts come from
 
-Every factual sentence on the site has a public source. Research date: 4 October 2026.
+Every factual sentence on the site has a public source. Research date: October 4, 2026.
 
 | Claim on the site | Source |
 |---|---|
@@ -230,7 +230,7 @@ Every factual sentence on the site has a public source. Research date: 4 October
 | Call for speakers on Sessionize: 20 to 25 minute talk, 10 minute lightning talk or live demo, English or German, first-time speakers welcome | https://sessionize.com/claude-community-vienna/ (checked 11.11.2026). Talks and workshops both go through Sessionize; the call needs a workshop format added (Sessionize supports several formats as a choice field: https://sessionize.com/playbook/fields-explained) |
 | AWS Community Hero since 2023 | AWS Heroes directory (entry `community-heroes#linda-mohamed`) |
 | AWS User Group Vienna since 2020 and 2,000+ members, AWS Women's User Group Vienna, speaking list, FH Burgenland from autumn 2026 | https://www.lindamohamed.com/about |
-| Chairwoman of Förderverein AWS Community DACH e.V.; co-organiser of the Austrian AWS user groups | aws-community-austria-website, `src/data/groups.ts` |
+| Chairwoman of Förderverein AWS Community DACH e.V.; co-organizer of the Austrian AWS user groups | aws-community-austria-website, `src/data/groups.ts` |
 | Claude overview and Claude Code workflow post | https://www.lindamohamed.com/claude-overview , https://www.lindamohamed.com/blog/claude-limits-workaround-notion-workflow |
 | Impressum details | https://www.lindamohamed.com/imprint |
 | GitHub Pages logs IP addresses; GitHub and the Data Privacy Framework | https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection , https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement |
@@ -265,6 +265,6 @@ Wording on the relationship to Anthropic: the site says "community-run" and "Thi
 
 - `params.luma_url` points at the global calendar. Replace it with the Vienna event page once it exists.
 - Prep guide agenda: one visible **TODO** line on both language versions. The times are the ones from the AWS User Group Vienna meetups and need Linda's confirmation. The deploy refuses to publish while it is there.
-- Impressum and Imprint follow the WKO brochure "Das korrekte Website Impressum für nicht im Firmenbuch eingetragene Einzelunternehmen" (Stand August 2025, https://www.wko.at/oe/internetrecht/das-korrekte-website-impressum-nicht-fb-eingetr-eu.pdf). Still open, and no longer shown on the page since 13.11.2026: a second direct contact besides email (usually a phone number), the UID number if there is one, and a check of the Fachgruppe in the Firmen A-Z. The gate matches `TODO (`, the form every placeholder line uses, so copy that merely mentions the word does not block a deploy. § 14 UGB is not cited because it applies only to businesses in the Firmenbuch. There is no reference to the EU OS platform: the ODR regulation was repealed with effect from 20 July 2025 (WKO). The deploy refuses to publish while a TODO is there.
-- `params.organiser_site_at_live = false`: the footer leaves out the link to `https://lindamohamed.at/` until that site is live. Set it to `true` once it is.
+- Impressum and Imprint follow the WKO brochure "Das korrekte Website Impressum für nicht im Firmenbuch eingetragene Einzelunternehmen" (Stand August 2025, https://www.wko.at/oe/internetrecht/das-korrekte-website-impressum-nicht-fb-eingetr-eu.pdf). Still open, and no longer shown on the page since 13.11.2026: a second direct contact besides email (usually a phone number), the UID number if there is one, and a check of the Fachgruppe in the Firmen A-Z. The gate matches `TODO (`, the form every placeholder line uses, so copy that merely mentions the word does not block a deploy. § 14 UGB is not cited because it applies only to businesses in the Firmenbuch. There is no reference to the EU OS platform: the ODR regulation was repealed with effect from July 20, 2025 (WKO). The deploy refuses to publish while a TODO is there.
+- `params.organizer_site_at_live = false`: the footer leaves out the link to `https://lindamohamed.at/` until that site is live. Set it to `true` once it is.
 - Anthropic support wording ("supported by Anthropic"): not used until the Ambassador Agreement wording is checked (see above).

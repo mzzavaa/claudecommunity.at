@@ -10,7 +10,7 @@ about:
   paragraphs:
     - "Claude is Anthropic's family of AI models. The Claude Community is the community of people who use and build with Claude. Anthropic runs its hub page at [claude.com/community](https://claude.com/community)."
     - "Claude Community Events take place in cities around the world. The hub page says they are \"hosted globally by Claude Community Ambassadors\". The event pages describe them as \"organized by local enthusiasts for everyone who loves building with Claude\"."
-    - "On 4 October 2026, the hub page counted 33 countries and 67 cities."
+    - "On October 4, 2026, the hub page counted 33 countries and 67 cities."
     - "The hub page links to one global calendar on Luma that lists Claude Community Events. Online, the community meets on the Claude Discord and on r/ClaudeAI."
   involved_heading: "Get involved"
   involved:
@@ -18,7 +18,7 @@ about:
     - "**Become an ambassador.** The page of Anthropic's [Ambassador program](https://claude.com/community/ambassadors) opens with: \"Build and lead the Claude community in your city.\" On events, it says: \"We cover event funding, ready-to-use content, swag, and promotion through Anthropic's channels.\" It also lists monthly API credits for demos and says: \"No developer title required.\" and \"Multiple ambassadors from the same city are welcome.\""
   austria_heading: "Claude Community Austria"
   austria_paragraphs:
-    - "On 4 October 2026, the global calendar listed no event in Austria. The nearest cities with Claude Community Events are Budapest, Munich and Nuremberg."
+    - "On October 4, 2026, the global calendar listed no event in Austria. The nearest cities with Claude Community Events are Budapest, Munich and Nuremberg."
     - "Claude Community Austria starts in Vienna. It is community-run and organized by Linda Mohamed, a [Claude Community Ambassador](https://claude.com/community/ambassadors), together with Daniel Baumgartner as co-organizer."
   side_label: "Links and sources"
   online_heading: "Join online"
@@ -38,7 +38,7 @@ about:
     - label: "Global event calendar, luma.com/claudecommunity"
       url: "https://luma.com/claudecommunity"
 
-organiser:
+organizer:
   heading: "Organizer"
   name: "Linda Mohamed"
   role: "Claude Community Ambassador, Independent AI & Cloud Consultant and AWS Community Hero, based in Vienna."
@@ -61,10 +61,10 @@ organiser:
     - label: "LinkedIn"
       url: "https://www.linkedin.com/in/linda-mohamed/"
 
-co_organiser:
+co_organizer:
   heading: "Co-organizer"
   name: "Daniel Baumgartner"
-  photo: "images/organiser/daniel-baumgartner"
+  photo: "images/organizer/daniel-baumgartner"
   photo_alt: "Portrait of Daniel Baumgartner"
   text: "Daniel organizes the Claude Community events in Vienna together with Linda and co-hosts them. Like Linda, he is a volunteer."
   link_label: "Daniel on LinkedIn"

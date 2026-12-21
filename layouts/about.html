@@ -47,21 +47,21 @@
 </section>
 {{- end }}
 
-{{- /* Organiser -------------------------------------------------------------- */}}
-{{- with $p.organiser }}
-<section id="organiser" class="section section-tint" aria-labelledby="organiser-title">
-  <div class="container organiser">
+{{- /* Organizer -------------------------------------------------------------- */}}
+{{- with $p.organizer }}
+<section id="organizer" class="section section-tint" aria-labelledby="organizer-title">
+  <div class="container organizer">
     {{- /* Shown at 300 CSS px (200 on phones): 300/600/900 cover 1x to 3x. */}}
-    {{- $photo := "images/organiser/linda-mohamed-%d.%s" }}
+    {{- $photo := "images/organizer/linda-mohamed-%d.%s" }}
     {{- $sizes := "(max-width: 780px) 200px, 300px" }}
     <picture>
       <source type="image/webp" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "webp" | relURL }} {{ $w }}w{{ end }}">
-      <img class="organiser-photo" src="{{ printf $photo 600 "jpg" | relURL }}" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "jpg" | relURL }} {{ $w }}w{{ end }}" width="600" height="600" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
+      <img class="organizer-photo" src="{{ printf $photo 600 "jpg" | relURL }}" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "jpg" | relURL }} {{ $w }}w{{ end }}" width="600" height="600" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
     </picture>
     <div class="prose">
-      <h2 id="organiser-title">{{ .heading }}</h2>
-      <p class="organiser-name">{{ .name }}</p>
-      <p class="organiser-role">{{ .role }}</p>
+      <h2 id="organizer-title">{{ .heading }}</h2>
+      <p class="organizer-name">{{ .name }}</p>
+      <p class="organizer-role">{{ .role }}</p>
       <p>{{ .intro }}</p>
       <ul class="fact-list">
         {{- range .facts }}
@@ -75,12 +75,12 @@
         <a class="button button-secondary" href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a>
         {{- end }}
       </p>
-      {{- with $p.co_organiser }}
-      <div class="co-organiser">
+      {{- with $p.co_organizer }}
+      <div class="co-organizer">
         <h3>{{ .heading }}</h3>
-        <div class="co-organiser-who">
+        <div class="co-organizer-who">
           {{- if .photo }}{{ partial "avatar.html" (dict "person" . "size" 72) }}{{ end }}
-          <p class="organiser-name">{{ .name }}</p>
+          <p class="organizer-name">{{ .name }}</p>
         </div>
         <p>{{ .text }}</p>
         <p class="button-row"><a class="button button-secondary" href="{{ partial "mailto.html" (dict "to" site.Params.email_daniel "subject" "Claude Community Austria") }}">{{ i18n "email_daniel" }}</a> <a class="button button-secondary" href="{{ .link }}"{{ if partial "is-external.html" .link }} target="_blank"{{ end }}>{{ .link_label }}</a></p>

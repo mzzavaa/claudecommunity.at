@@ -5,7 +5,7 @@
     "en": {
       "when": "Start here · once, in a new chat",
       "title": "My companion for the evening",
-      "text": "I am at the Vienna Claude Conversation tonight, 22 December 2026, the first Claude Community event in Vienna. Be my companion for the evening.\n\nUse what you know about me: your memory of me, and my past chats if you can search them. If you know nothing about me yet, ask me three short questions first. No web search is needed.\n\nThe evening, one part after another:\n17:00 Arrive. My introduction in 20 seconds, and who I want to find.\n18:10 Round one, in groups by what we do. My best trick or setup, what did not work, tools worth stealing.\n19:00 Break. Meet people, and note one next step per person.\n19:20 Round two, in new groups. Formats and topics I would come for, what I need and what I can give. I write one ask and one offer for the wall.\n20:00 Every group presents.\n20:40 Optional last part. How I could contribute.\n21:00 Open end. My plan until 21 January.\n\nRules: answer from how I really use you, not with general advice. Short sentences I can say out loud. Leave out anything confidential: no client names, no employer internals, nothing private.\n\nEach time I send the next card, or just write \"next\", give me the part that is due: what happens now in two lines, then what I could say.\n\nStart now: tell me in five lines how tonight works, then give me my introduction."
+      "text": "I am at the Vienna Claude Conversation tonight, December 22, 2026, the first Claude Community event in Vienna. Be my companion for the evening.\n\nUse what you know about me: your memory of me, and my past chats if you can search them. If you know nothing about me yet, ask me three short questions first. No web search is needed.\n\nThe evening, one part after another:\n17:00 Arrive. My introduction in 20 seconds, and who I want to find.\n18:10 Round one, in groups by what we do. My best trick or setup, what did not work, tools worth stealing.\n19:00 Break. Meet people, and note one next step per person.\n19:20 Round two, in new groups. Formats and topics I would come for, what I need and what I can give. I write one ask and one offer for the wall.\n20:00 Every group presents.\n20:40 Optional last part. How I could contribute.\n21:00 Open end. My plan until January 21.\n\nRules: answer from how I really use you, not with general advice. Short sentences I can say out loud. Leave out anything confidential: no client names, no employer internals, nothing private.\n\nEach time I send the next card, or just write \"next\", give me the part that is due: what happens now in two lines, then what I could say.\n\nStart now: tell me in five lines how tonight works, then give me my introduction."
     },
     "de": {
       "when": "Hier beginnen · einmal, in einem neuen Chat",
@@ -122,8 +122,8 @@
       "id": "plan",
       "en": {
         "when": "Before you leave · field notes page 11",
-        "title": "My plan until 21 January",
-        "text": "Before I leave. Ask me in one question what stuck with me tonight. Then give me one step for the next 24 hours, one for 7 days and one until 21 January. Three lines."
+        "title": "My plan until January 21",
+        "text": "Before I leave. Ask me in one question what stuck with me tonight. Then give me one step for the next 24 hours, one for 7 days and one until January 21. Three lines."
       },
       "de": {
         "when": "Bevor Sie gehen · Field Notes Seite 11",

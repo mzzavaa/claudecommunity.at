@@ -35,10 +35,10 @@ register:
 soon:
   kicker: "Details coming soon"
   heading: "Date, location and registration follow"
-  text: "What the workshop covers comes out of the Conversation on 22 December."
+  text: "What the workshop covers comes out of the Conversation on December 22."
 
 next:
   heading: "Before that"
-  text: "On 21 January we hold the first meetup, with two talks on Claude Code at enterprise scale."
+  text: "On January 21 we hold the first meetup, with two talks on Claude Code at enterprise scale."
   label: "Events on Luma"
 ---

@@ -38,7 +38,7 @@ about:
     - label: "Weltweiter Eventkalender, luma.com/claudecommunity"
       url: "https://luma.com/claudecommunity"
 
-organiser:
+organizer:
   heading: "Organisatorin"
   name: "Linda Mohamed"
   role: "Claude Community Ambassador, selbständige AI & Cloud Consultant und AWS Community Hero in Wien."
@@ -61,10 +61,10 @@ organiser:
     - label: "LinkedIn"
       url: "https://www.linkedin.com/in/linda-mohamed/"
 
-co_organiser:
+co_organizer:
   heading: "Co-Organisator"
   name: "Daniel Baumgartner"
-  photo: "images/organiser/daniel-baumgartner"
+  photo: "images/organizer/daniel-baumgartner"
   photo_alt: "Porträt von Daniel Baumgartner"
   text: "Daniel organisiert die Events der Claude Community in Wien gemeinsam mit Linda und ist Co-Host. Wie Linda macht er das ehrenamtlich."
   link_label: "Daniel auf LinkedIn"

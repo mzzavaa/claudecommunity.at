@@ -8,7 +8,7 @@
 #                             Open Graph previews and the Apple touch icon
 #
 # The plates are brand-exact. This script only resizes and re-encodes them
-# losslessly; it never changes colour, crop or proportion.
+# losslessly; it never changes color, crop or proportion.
 #
 # Needs: uv (runs the generator with Pillow), cwebp (brew install webp).
 # Override the skill location with SKILL_DIR=/path/to/city-community-assets.
