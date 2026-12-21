@@ -38,7 +38,7 @@ question:
 
 agenda:
   heading: "Agenda"
-  text: "Die Gruppen wechseln in jeder Runde. So treffen Sie jedes Mal andere Menschen. Klicken Sie auf einen Teil, um zu sehen, was darin passiert."
+  text: "Die Gruppen wechseln in jeder Runde. So treffen Sie jedes Mal andere Menschen. Klicken Sie auf einen Teil, um zu sehen, wie lange er dauert und was darin passiert."
   date: "2026-12-22"
   offset: "+01:00"
   end: "22:00"
@@ -47,68 +47,204 @@ agenda:
     - time: "17:00"
       icon: "door"
       label: "Einlass, Namensschilder, Networking"
-      more:
-        - "Melden Sie sich am Empfang im 1. Stock an und kommen Sie dann in den 36. Stock. Dort bekommen Sie Ihr Namensschild und Ihre Field Notes."
-        - "Füllen Sie beim Ankommen die Seiten 2 und 3 der Field Notes aus: Ihre Vorstellung in 20 Sekunden, und wen Sie heute finden möchten."
+      detail:
+        lead: "Kommen Sie irgendwann in dieser Stunde."
+        flow: true
+        steps:
+          - icon: "pin"
+            title: "Empfang, 1. Stock"
+            text: "Melden Sie sich dort an und kommen Sie dann in den 36. Stock."
+          - icon: "tag"
+            title: "Namensschild"
+            text: "Sie bekommen es an der Tür, zusammen mit Ihren Field Notes."
+          - icon: "pen"
+            title: "Zwei Seiten, allein"
+            text: "Ihre Vorstellung in 20 Sekunden, und wen Sie heute finden möchten."
+        notes: "Field Notes, Seiten 2 und 3"
+        pacman: true
     - time: "18:00"
       icon: "megaphone"
       label: "Begrüßung"
-      more:
-        - "Fünf Minuten Begrüßung, dann fünf Minuten von unserem Gastgeber EBCONT und Organisatorisches."
-        - "Wir machen Fotos. Wenn Sie nicht auf einem Foto sein möchten, heben Sie die Hand oder sagen Sie es uns."
+      detail:
+        hosts: true
+        steps:
+          - icon: "megaphone"
+            title: "Begrüßung, 5 Minuten"
+            text: "Linda und Daniel eröffnen den Abend."
+          - icon: "building"
+            title: "EBCONT, 5 Minuten"
+            text: "Ein paar Worte von unserem Gastgeber, und Organisatorisches."
+          - icon: "camera"
+            title: "Fotos"
+            text: "Wir machen Fotos. Wenn Sie nicht auf einem Foto sein möchten, heben Sie die Hand oder sagen Sie es uns."
     - time: "18:10"
       icon: "people"
       kind: "stage"
       label: "Runde eins: wie Sie Claude nutzen, in vier Gruppen"
-      more:
-        - "Vier Gruppen nach dem, was Sie tun: Engineers, Founders und Business, Studium und Forschung, Studierende, die bauen. Setzen Sie sich dorthin, wo Sie am besten hinpassen."
-        - "Zwei Minuten allein in den Field Notes, dann zu zweit, dann die ganze Gruppe. Die Fragen: Ihr bester Trick oder Ihr Setup, was nicht funktioniert hat, und welche Tools sich abschauen lassen."
-        - "Field Notes, Seiten 3 bis 5."
+      detail:
+        groups:
+          label: "Vier Gruppen, nach dem, was Sie tun"
+          items:
+            - "Engineers"
+            - "Founders und Business"
+            - "Studium und Forschung"
+            - "Studierende, die bauen"
+          note: "Setzen Sie sich dorthin, wo Sie am besten hinpassen."
+        flow: true
+        steps:
+          - icon: "pen"
+            title: "Allein, 2 Minuten"
+            text: "Schreiben Sie zuerst in Ihre Field Notes."
+          - icon: "pair"
+            title: "Zu zweit"
+            text: "Erzählen Sie es einer Person."
+          - icon: "people"
+            title: "Die ganze Gruppe"
+            text: "Sammeln Sie es auf dem Canvas Ihres Tisches."
+        questions:
+          label: "Die Fragen"
+          items:
+            - icon: "bulb"
+              text: "Ihr bester Trick oder Ihr Setup"
+            - icon: "alert"
+              text: "Was nicht funktioniert hat"
+            - icon: "tools"
+              text: "Die Tools, die sich abschauen lassen"
+        notes: "Field Notes, Seiten 3 bis 5"
     - time: "19:00"
       icon: "cup"
       label: "Networking-Pause"
-      more:
-        - "Zwanzig Minuten mit dem ganzen Raum."
-        - "Field Notes, Seiten 8 und 9: ein Feld für jede Person, die Sie treffen, mit einem nächsten Schritt."
+      detail:
+        lead: "Zwanzig Minuten mit dem ganzen Raum."
+        pacman: true
+        steps:
+          - icon: "book"
+            title: "Ein Feld pro Person"
+            text: "Schreiben Sie auf, wen Sie getroffen haben, und einen nächsten Schritt."
+        notes: "Field Notes, Seiten 8 und 9"
     - time: "19:20"
       icon: "people"
       kind: "stage"
       label: "Runde zwei: neue Gruppen, Formate und Themen für nächstes Jahr"
-      more:
-        - "Neue Gruppen, danach, wie Sie Claude nutzen: Ich chatte damit, ich baue damit, ich lasse Agenten laufen, ich rolle es aus."
-        - "Die Fragen: zu welchen Formaten würden Sie kommen, welche Themen, und was brauchen Sie und was können Sie geben. Sie schreiben auch Ihre zwei Karten für die Wand."
-        - "Field Notes, Seiten 6 und 7."
+      detail:
+        groups:
+          label: "Neue Gruppen, danach, wie Sie Claude nutzen"
+          items:
+            - "Ich chatte damit"
+            - "Ich baue damit"
+            - "Ich lasse Agenten laufen"
+            - "Ich rolle es aus"
+        questions:
+          label: "Die Fragen"
+          items:
+            - icon: "calendar"
+              text: "Zu welchen Formaten würden Sie kommen?"
+            - icon: "speech"
+              text: "Welche Themen?"
+            - icon: "share"
+              text: "Was brauchen Sie, und was können Sie geben?"
+        steps:
+          - icon: "cards"
+            title: "Zwei Karten für die Wand"
+            text: "Schreiben Sie eine Frage und ein Angebot."
+        notes: "Field Notes, Seiten 6 und 7"
     - time: "19:40"
       icon: "cup"
       label: "Networking-Pause"
-      more:
-        - "Hängen Sie Ihre zwei Karten an die Wand: \"I am looking for\" und \"I can offer\"."
+      detail:
+        lead: "Zwanzig Minuten mit dem ganzen Raum."
+        steps:
+          - icon: "cards"
+            title: "Hängen Sie Ihre zwei Karten an die Wand"
+            text: "\"I am looking for\" und \"I can offer\"."
     - time: "20:00"
       icon: "mic"
       kind: "stage"
       label: "Jede Gruppe präsentiert"
-      more:
-        - "Vier Gruppen, je vier Minuten: ihre drei besten Tipps, die Formate und Themen, die sie sich wünschen, und die Frage, die niemand beantworten konnte."
-        - "Field Notes, Seite 10."
+      detail:
+        lead: "Vier Gruppen, je vier Minuten."
+        questions:
+          label: "Was jede Gruppe mitbringt"
+          items:
+            - icon: "star"
+              text: "Ihre drei besten Tipps"
+            - icon: "calendar"
+              text: "Die Formate und Themen, die sie sich wünscht"
+            - icon: "question"
+              text: "Die Frage, die niemand beantworten konnte"
+        notes: "Field Notes, Seite 10"
     - time: "20:20"
       icon: "cup"
       label: "Networking-Pause"
-      more:
-        - "Lesen Sie die Wand. Wo Sie helfen können oder ein Angebot annehmen möchten, schreiben Sie Ihren Namen auf die Karte."
+      detail:
+        lead: "Zwanzig Minuten mit dem ganzen Raum."
+        flow: true
+        steps:
+          - icon: "eye"
+            title: "Lesen Sie die Wand"
+            text: "Dort hängen jetzt alle Fragen und Angebote."
+          - icon: "pen"
+            title: "Unterschreiben Sie eine Karte"
+            text: "Wo Sie helfen können oder ein Angebot annehmen möchten, schreiben Sie Ihren Namen darauf."
     - time: "20:40"
       icon: "calendar"
       kind: "stage"
+      optional: true
       label: "Letzter Teil: jede Gruppe plant einen Abend für 2027"
-      more:
-        - "Noch einmal neue Gruppen, nach Thema: Beyond Code, Daily Workflow, What is new, Agents."
-        - "Jede Gruppe plant einen Abend für 2027: Titel, Format, wer sprechen und wer Gastgeber sein könnte. Mitmachen ist freiwillig."
+      detail:
+        lead: "Mitmachen ist freiwillig. Bleiben Sie, wenn Sie einen Teil von dem übernehmen möchten, was als Nächstes kommt."
+        groups:
+          label: "Noch einmal neue Gruppen, nach Thema"
+          items:
+            - "Beyond Code"
+            - "Daily Workflow"
+            - "What is new"
+            - "Agents"
+        steps:
+          - icon: "list"
+            title: "Planen Sie einen Abend für 2027"
+            text: "Titel, Format, wer sprechen und wer Gastgeber sein könnte."
     - time: "21:00"
       icon: "clock"
+      open: true
       label: "Offenes Ende"
-      more:
-        - "Werfen Sie Ihren Exit Pass beim Ausgang in die Box. Behalten Sie Ihre Field Notes und bringen Sie sie am 21. Jänner mit."
+      detail:
+        flow: true
+        steps:
+          - icon: "box-in"
+            title: "Exit Pass"
+            text: "Werfen Sie ihn beim Ausgang in die Box."
+          - icon: "book"
+            title: "Field Notes"
+            text: "Behalten Sie sie und bringen Sie sie am 21. Jänner mit."
   notes:
     - "Die Agenda ist dieselbe wie auf [Luma](https://luma.com/claude-vp88). Am Abend markiert diese Seite den Teil, der gerade läuft."
+
+pacman:
+  title: "Stehen Sie wie Pac-Man"
+  alt: "Sechs Punkte stehen im Kreis mit einer Lücke. Ein siebter Punkt bewegt sich auf die Lücke zu."
+  steps:
+    - "Stehen Sie im offenen Kreis und lassen Sie immer eine Lücke."
+    - "Jemand kommt dazu: sagen Sie Hallo, und öffnen Sie eine neue Lücke."
+    - "Sie sind allein: suchen Sie eine Lücke. Sie ist eine Einladung."
+  credit: "Die [Pac-Man-Regel](https://ericholscher.com/blog/2017/aug/2/pacman-rule-conferences/) stammt von Eric Holscher."
+
+hosts:
+  heading: "Ihre Hosts"
+  text: "Die zwei Menschen, die die Events der Claude Community in Wien organisieren. Beide machen das ehrenamtlich."
+  people:
+    - name: "Linda Mohamed"
+      role: "Organisatorin, Claude Community Ambassador"
+      text: "Eröffnet den Abend und leitet eine der vier Gruppen."
+      photo: "images/organiser/linda-mohamed"
+      photo_alt: "Porträt von Linda Mohamed"
+      link: "https://www.linkedin.com/in/linda-mohamed/"
+    - name: "Daniel Baumgartner"
+      role: "Co-Organisator"
+      text: "Ist mit Linda Gastgeber des Abends und leitet eine der vier Gruppen."
+      initials: "DB"
+      link: "https://www.linkedin.com/in/daniel-baumgartner-at-vie/"
+  note: "Drei Freiwillige helfen bei den Namensschildern, in zwei der Gruppen und mit den Fotos."
 
 good_to_know:
   heading: "Gut zu wissen"

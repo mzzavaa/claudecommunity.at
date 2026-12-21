@@ -96,10 +96,76 @@
       {{- range $i, $item := $items }}
       {{- $end := $last }}
       {{- with index $items (add $i 1) }}{{ $end = .time }}{{ end }}
-      <li class="agenda-row{{ with $item.kind }} agenda-{{ . }}{{ end }}" data-start="{{ $day }}T{{ $item.time }}:00{{ $offset }}" data-end="{{ $day }}T{{ $end }}:00{{ $offset }}">
-        <span class="agenda-time">{{ $item.time }}</span>
+      {{- /* How long the part is: the minutes until the next part starts. */}}
+      {{- $a := split $item.time ":" }}
+      {{- $b := split $end ":" }}
+      {{- $from := add (mul (sub (int (printf "1%s" (index $a 0))) 100) 60) (sub (int (printf "1%s" (index $a 1))) 100) }}
+      {{- $to := add (mul (sub (int (printf "1%s" (index $b 0))) 100) 60) (sub (int (printf "1%s" (index $b 1))) 100) }}
+      {{- $mins := sub $to $from }}
+      <li class="agenda-row{{ with $item.kind }} agenda-{{ . }}{{ end }}{{ if $item.optional }} agenda-optional{{ end }}" data-start="{{ $day }}T{{ $item.time }}:00{{ $offset }}" data-end="{{ $day }}T{{ $end }}:00{{ $offset }}">
+        <span class="agenda-time">{{ $item.time }}{{ if not $item.open }}<span class="agenda-mins">{{ $mins }} {{ i18n "agenda_min" }}</span>{{ end }}</span>
         <span class="agenda-icon">{{ partial "icon.html" $item.icon }}</span>
-        {{- if $item.more }}
+        {{- if $item.detail }}
+        {{- $d := $item.detail }}
+        <details class="agenda-label agenda-more">
+          <summary><span class="agenda-summary-text">{{ $item.label }}{{ if $item.optional }}<span class="agenda-tag">{{ i18n "agenda_optional" }}</span>{{ end }}</span></summary>
+          <div class="agenda-panel">
+            <p class="agenda-meta">
+              <span class="agenda-chip">{{ partial "icon.html" "clock" }}<span>{{ if $item.open }}{{ i18n "agenda_from" }} {{ $item.time }} · {{ i18n "agenda_open" }}{{ else }}{{ $item.time }} {{ i18n "agenda_to" }} {{ $end }} · {{ $mins }} {{ i18n "agenda_minutes" }}{{ end }}</span></span>
+              {{- with $d.notes }}
+              <span class="agenda-chip">{{ partial "icon.html" "book" }}<span>{{ . }}</span></span>
+              {{- end }}
+            </p>
+            {{- with $d.lead }}
+            <p class="agenda-lead">{{ . }}</p>
+            {{- end }}
+            {{- with $d.groups }}
+            <div class="agenda-block">
+              <p class="agenda-block-label">{{ .label }}</p>
+              <ol class="agenda-groups">
+                {{- range $n, $g := .items }}
+                <li><span class="agenda-group-n">{{ add $n 1 }}</span>{{ $g }}</li>
+                {{- end }}
+              </ol>
+              {{- with .note }}
+              <p class="agenda-block-note">{{ . }}</p>
+              {{- end }}
+            </div>
+            {{- end }}
+            {{- with $d.steps }}
+            <ol class="agenda-steps{{ if $d.flow }} agenda-steps-flow{{ end }}">
+              {{- range . }}
+              <li><span class="agenda-step-icon">{{ partial "icon.html" .icon }}</span><span class="agenda-step-text"><strong>{{ .title }}</strong>{{ with .text }}<span>{{ . }}</span>{{ end }}</span></li>
+              {{- end }}
+            </ol>
+            {{- end }}
+            {{- with $d.questions }}
+            <div class="agenda-block">
+              <p class="agenda-block-label">{{ .label }}</p>
+              <ul class="agenda-questions">
+                {{- range .items }}
+                <li>{{ partial "icon.html" .icon }}<span>{{ .text }}</span></li>
+                {{- end }}
+              </ul>
+            </div>
+            {{- end }}
+            {{- if $d.hosts }}
+            {{- with $p.hosts }}
+            <ul class="agenda-people">
+              {{- range .people }}
+              <li>{{ partial "avatar.html" (dict "person" . "size" 48) }}<span><strong>{{ .name }}</strong><span>{{ .role }}</span></span></li>
+              {{- end }}
+            </ul>
+            {{- end }}
+            {{- end }}
+            {{- if $d.pacman }}
+            {{- with $p.pacman }}
+            {{- partial "pacman.html" . }}
+            {{- end }}
+            {{- end }}
+          </div>
+        </details>
+        {{- else if $item.more }}
         <details class="agenda-label agenda-more">
           <summary>{{ $item.label }}</summary>
           <div class="agenda-more-body">
@@ -116,6 +182,36 @@
     </ol>
     {{- range .notes }}
     <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- /* The hosts -------------------------------------------------------------- */}}
+{{- with $p.hosts }}
+<section id="hosts" class="section" aria-labelledby="hosts-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="hosts-title">{{ .heading }}</h2>
+      {{- with .text }}
+      <p class="lead">{{ . }}</p>
+      {{- end }}
+    </div>
+    <ul class="host-grid">
+      {{- range .people }}
+      <li class="host-card">
+        {{- partial "avatar.html" (dict "person" . "size" 112) }}
+        <h3>{{ .name }}</h3>
+        <p class="host-role">{{ .role }}</p>
+        <p>{{ .text }}</p>
+        {{- with .link }}
+        <p class="tool-link"><a href="{{ . }}"{{ if partial "is-external.html" . }} target="_blank"{{ end }}>{{ partial "icon.html" "external" }}<span>LinkedIn</span></a></p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- with .note }}
+    <p class="note prose">{{ . }}</p>
     {{- end }}
   </div>
 </section>

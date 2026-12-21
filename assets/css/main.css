@@ -1278,3 +1278,91 @@ a[target="_blank"]::after {
   /* On a phone the plate and the title share the first row; the chip gets the row below. */
   .format-card .event-card-body .when { margin: 12px 0 0; }
 }
+
+/* Agenda details as panels (v3.3): how long, who, what, in pictures. -------- */
+.agenda-mins { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+.agenda-summary-text { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.agenda-tag { font-size: 0.75rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.agenda-panel {
+  margin: 14px 0 6px; padding: 18px 20px 20px; max-width: 46rem;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+  font-size: 0.97rem; font-weight: 400; display: grid; gap: 16px;
+}
+.agenda-panel p { margin: 0; }
+.agenda-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.agenda-chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px; border-radius: 999px;
+  background: var(--surface); font-size: 0.85rem; font-weight: 600;
+}
+.agenda-chip .icon { width: 17px; height: 17px; flex: none; }
+.agenda-lead { color: var(--muted); }
+.agenda-block-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.agenda-block-note { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+/* Groups: one numbered pill per station. */
+.agenda-groups { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.agenda-groups li { display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px 5px 5px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; }
+.agenda-group-n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--terracotta); color: var(--ink); font-size: 0.8rem; font-weight: 700; }
+/* Steps: icon tiles. As a flow they stand in a row with an arrow between them. */
+.agenda-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.agenda-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: var(--surface); position: relative; }
+.agenda-step-icon { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--terracotta); color: var(--ink); }
+.agenda-step-icon .icon { width: 20px; height: 20px; }
+.agenda-step-text { display: grid; gap: 2px; }
+.agenda-step-text span { color: var(--muted); font-size: 0.9rem; }
+.agenda-steps-flow { gap: 10px 26px; }
+.agenda-steps-flow li:not(:last-child)::after {
+  content: ""; position: absolute; right: -18px; top: 50%; width: 9px; height: 9px;
+  border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: translateY(-50%) rotate(45deg);
+}
+/* Questions: an icon and one line each. */
+.agenda-questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.agenda-questions li { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.agenda-questions .icon { width: 20px; height: 20px; flex: none; color: var(--terracotta); }
+/* People in a part: small round pictures with name and role. */
+.agenda-people { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 26px; }
+.agenda-people li { display: flex; align-items: center; gap: 12px; }
+.agenda-people li > span { display: grid; }
+.agenda-people li > span span { color: var(--muted); font-size: 0.88rem; }
+.avatar { display: block; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--terracotta); }
+.avatar-initials { display: grid; place-items: center; background: var(--surface); color: var(--fg); font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.02em; }
+.host-card .avatar-initials { font-size: 2rem; }
+.agenda-people picture, .host-card picture { display: block; flex: none; }
+/* The Pac-Man rule: a circle with a gap, and someone who walks into it. */
+.pacman { margin: 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 22px; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--surface); }
+.pacman-art { width: 100%; height: auto; color: var(--fg); }
+.pacman-body { fill: var(--terracotta); opacity: 0.22; }
+.pacman-group { fill: currentColor; }
+.pacman-new { fill: var(--terracotta); animation: pacman-join 3.4s ease-in-out infinite; }
+.pacman-way { fill: none; stroke: var(--terracotta); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 7; }
+@keyframes pacman-join {
+  0%, 15% { transform: translateX(0); }
+  60%, 85% { transform: translateX(-64px); }
+  100% { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) { .pacman-new { animation: none; } }
+.pacman-steps { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.pacman-steps li::marker { font-weight: 700; color: var(--terracotta); }
+.pacman-credit { color: var(--muted); font-size: 0.85rem; margin-top: 8px !important; }
+/* An optional part is gray, not terracotta, as on the deck. */
+.agenda-optional { border-left-color: var(--muted); }
+.agenda-optional .agenda-icon { background: var(--muted); color: var(--bg); }
+/* The hosts of an event: cards with a round picture, like a team page. */
+.host-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); gap: 20px; }
+.host-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 28px 22px 22px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
+.host-card h3 { margin: 10px 0 0; font-size: 1.3rem; }
+.host-card p { margin: 0; }
+.host-role { color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+.host-card .tool-link { padding-top: 8px; }
+.host-card .tool-link a { display: inline-flex; align-items: center; gap: 6px; }
+.host-card .tool-link .icon { width: 17px; height: 17px; }
+@media (max-width: 780px) {
+  .agenda-mins { display: inline; }
+  .agenda-mins::before { content: " · "; }
+  .agenda-panel { padding: 14px 14px 16px; margin-top: 10px; }
+  .agenda-steps { grid-template-columns: 1fr; }
+  .agenda-steps-flow li:not(:last-child)::after { right: auto; left: 27px; top: auto; bottom: -11px; transform: rotate(135deg); }
+  .agenda-steps-flow { gap: 16px; }
+  .pacman { grid-template-columns: 1fr; }
+  .pacman-art { max-width: 210px; margin: 0 auto; }
+  .host-grid { grid-template-columns: 1fr; }
+}
