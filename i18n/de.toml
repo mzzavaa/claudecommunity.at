@@ -48,3 +48,8 @@ prompt_cost = "Eine Nachricht, {{ .Words }} Wörter."
 prompt_qr_alt = "QR-Code, der die Karte „{{ .Title }}“ am Handy öffnet."
 footer_kit_question = "Sind Sie Claude Community Ambassador?"
 footer_kit_button = "Diese Website für Ihre Stadt nutzen"
+
+when_next = "Als Nächstes"
+when_now = "Läuft gerade"
+when_over = "Gerade zu Ende"
+when_legend = "Die Balken zeigen, wie nah ein Termin ist: vier innerhalb eines Tages, drei innerhalb einer Woche, zwei innerhalb eines Monats, einer für später. Die Zeiten folgen Ihrer Uhr und werden jede Minute erneuert."

@@ -7,6 +7,8 @@ description: "The first Claude Community event in Vienna, 22 December 2026: agen
 event: "vienna-conversation"
 card:
   date: "2026-12-22"
+  start: "2026-12-22T17:00:00+01:00"
+  end: "2026-12-22T22:00:00+01:00"
   plate: "vienna-conversation"
   plate_alt: "Claude Community Vienna Conversation plate."
   when: "Conversation · Tuesday, 22 December 2026"

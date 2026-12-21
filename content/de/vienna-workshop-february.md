@@ -8,6 +8,7 @@ kicker: "Februar 2027 · Wien"
 lead: "Ein Hands-on-Workshop in Wien. Details folgen."
 card:
   date: "2027-02"
+  month: "2027-02"
   plate: "vienna-workshop"
   plate_alt: "Tafel Claude Community Wien, Workshop: eine Hand mit einfachen Formen."
   when: "Workshop · Februar 2027"

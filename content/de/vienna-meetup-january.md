@@ -8,6 +8,8 @@ kicker: "Donnerstag, 21. Jänner 2027 · Wien"
 lead: "Das erste Meetup der Claude Community in Wien: zwei Vorträge zu Claude Code im Unternehmen, und Zeit zum Reden."
 card:
   date: "2027-01-21"
+  start: "2027-01-21T17:00:00+01:00"
+  end: "2027-01-21T22:00:00+01:00"
   plate: "vienna-meetup"
   plate_alt: "Tafel Claude Community Wien, Meetup: zwei Hände beim High five."
   when: "Meetup · Donnerstag, 21. Jänner 2027"

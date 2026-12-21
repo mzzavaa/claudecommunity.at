@@ -1,0 +1,25 @@
+{{- /* How far away an event is, for one event page (pass the page).
+     Reads card.start and card.end (ISO date-times with offset) or, for an
+     event that has only a month so far, card.month ("2027-02").
+     assets/js/when.js fills the chip in the browser, because a static page
+     cannot know what time it is: "in 23 hours", "tomorrow", "in 4 weeks",
+     "next month". Four bars show the distance (a day, a week, a month,
+     later), and the nearest event of all gets "Next up" and a pulsing dot.
+     Without JavaScript the chip stays hidden and the date in words is enough.
+     data-all lists every event, so each page knows which one is next. */}}
+{{- $c := .Params.card }}
+{{- if or $c.start $c.month }}
+{{- $all := slice }}
+{{- range where site.RegularPages "Layout" "event" }}
+{{- with .Params.card }}
+{{- if or .start .month }}
+{{- $all = $all | append (printf "%s,%s,%s" (.start | default "") (.end | default "") (.month | default "")) }}
+{{- end }}
+{{- end }}
+{{- end }}
+<p class="when" data-when data-start="{{ $c.start }}" data-end="{{ $c.end }}" data-month="{{ $c.month }}" data-all="{{ delimit $all ";" }}" data-zone="{{ site.Params.event_zone | default "Europe/Vienna" }}" data-t-next="{{ i18n "when_next" }}" data-t-now="{{ i18n "when_now" }}" data-t-over="{{ i18n "when_over" }}" hidden>
+  <span class="when-dot" aria-hidden="true"></span>
+  <span class="when-label"></span>
+  <span class="when-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</p>
+{{- end }}

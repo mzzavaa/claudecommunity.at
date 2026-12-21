@@ -32,6 +32,7 @@
         {{- partial "plate.html" (dict "slug" $c.plate "alt" $c.plate_alt "sizes" "(max-width: 780px) 72px, 340px") }}
         {{- end }}
         <div class="format-body event-card-body">
+          {{- partial "when.html" . }}
           <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
           <p class="event-card-when">{{ $c.when }}</p>
           <p>{{ $c.where }}</p>
@@ -43,9 +44,13 @@
       </li>
       {{- end }}
     </ul>
+    <p class="note prose when-legend" hidden>{{ i18n "when_legend" }}</p>
     {{- range $p.list.notes }}
     <p class="note prose">{{ . | markdownify }}</p>
     {{- end }}
   </div>
 </section>
+{{- with resources.Get "js/when.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
 {{- end }}

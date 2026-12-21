@@ -8,6 +8,8 @@ kicker: "Thursday, 21 January 2027 · Vienna"
 lead: "The first meetup of the Claude Community in Vienna: two talks on Claude Code at enterprise scale, and time to talk."
 card:
   date: "2027-01-21"
+  start: "2027-01-21T17:00:00+01:00"
+  end: "2027-01-21T22:00:00+01:00"
   plate: "vienna-meetup"
   plate_alt: "Claude Community Vienna Meetup plate: two hands in a high five."
   when: "Meetup · Thursday, 21 January 2027"

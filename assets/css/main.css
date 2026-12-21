@@ -1234,3 +1234,47 @@ a[target="_blank"]::after {
 .co-organiser { margin-top: 1.6em; padding-top: 1.2em; border-top: 1px solid var(--line); }
 .co-organiser h3 { font-size: 1rem; margin: 0 0 0.3em; }
 .co-organiser p { margin: 0 0 0.4em; }
+
+/* How far away an event is (layouts/_partials/when.html, assets/js/when.js). */
+.when {
+  --when-bg: transparent; --when-fg: var(--fg); --when-line: var(--line);
+  display: inline-flex; align-items: center; gap: 9px; width: fit-content; max-width: 100%;
+  margin: 0 0 0.9em; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--when-line); background: var(--when-bg); color: var(--when-fg);
+  font-size: 0.85rem; font-weight: 700; line-height: 1.3;
+}
+.when[hidden] { display: none; }
+.when-next { --when-bg: var(--fg); --when-fg: var(--bg); --when-line: var(--fg); }
+.when-past { --when-fg: var(--muted); font-weight: 600; }
+/* The bars: one more is filled the closer the event is (later, a month, a week, a day). */
+.when-meter { display: inline-flex; gap: 3px; flex: none; }
+.when-meter i { width: 4px; height: 11px; border-radius: 2px; background: currentColor; opacity: 0.25; }
+.when-tier-1 .when-meter i:nth-child(-n+1),
+.when-tier-2 .when-meter i:nth-child(-n+2),
+.when-tier-3 .when-meter i:nth-child(-n+3),
+.when-tier-4 .when-meter i { opacity: 1; }
+.when-past .when-meter { display: none; }
+/* The dot: only on the next event, and it pulses. */
+.when-dot { display: none; flex: none; position: relative; width: 9px; height: 9px; border-radius: 50%; background: var(--terracotta); }
+.when-next .when-dot { display: block; }
+.when-next .when-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--terracotta);
+  animation: when-pulse 1.8s ease-out infinite;
+}
+@keyframes when-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(2.8); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .when-next .when-dot::after { animation: none; transform: scale(1.9); opacity: 0.3; }
+}
+.event-card-body .when { margin-bottom: 0.7em; }
+.event-hero .when { margin: 0 0 1em; }
+/* On the dark strip of the start page the pill is light. */
+.event-strip .when { --when-fg: var(--on-deep); --when-line: var(--on-deep-muted); margin: 0 0 0.7em; }
+.event-strip .when-next { --when-bg: var(--on-deep); --when-fg: var(--deep); --when-line: var(--on-deep); }
+.when-legend[hidden] { display: none; }
+@media (max-width: 780px) {
+  /* On a phone the plate and the title share the first row; the chip gets the row below. */
+  .format-card .event-card-body .when { margin: 12px 0 0; }
+}

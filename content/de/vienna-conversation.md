@@ -7,6 +7,8 @@ description: "Das erste Event der Claude Community in Wien, 22. Dezember 2026: A
 event: "vienna-conversation"
 card:
   date: "2026-12-22"
+  start: "2026-12-22T17:00:00+01:00"
+  end: "2026-12-22T22:00:00+01:00"
   plate: "vienna-conversation"
   plate_alt: "Tafel Claude Community Wien, Conversation."
   when: "Conversation · Dienstag, 22. Dezember 2026"
