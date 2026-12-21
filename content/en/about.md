@@ -64,6 +64,8 @@ organiser:
 co_organiser:
   heading: "Co-organiser"
   name: "Daniel Baumgartner"
+  photo: "images/organiser/daniel-baumgartner"
+  photo_alt: "Portrait of Daniel Baumgartner"
   text: "Daniel organises the Claude Community events in Vienna together with Linda and co-hosts them. Like Linda, he is a volunteer."
   link_label: "Daniel on LinkedIn"
   link: "https://www.linkedin.com/in/daniel-baumgartner-at-vie/"

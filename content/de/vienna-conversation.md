@@ -248,7 +248,8 @@ hosts:
     - name: "Daniel Baumgartner"
       role: "Co-Organisator"
       text: "Ist mit Linda Gastgeber des Abends und leitet eine der vier Gruppen."
-      initials: "DB"
+      photo: "images/organiser/daniel-baumgartner"
+      photo_alt: "Porträt von Daniel Baumgartner"
       link: "https://www.linkedin.com/in/daniel-baumgartner-at-vie/"
   note: "Drei Freiwillige helfen bei den Namensschildern, in zwei der Gruppen und mit den Fotos."
 
