@@ -1416,3 +1416,8 @@ a[target="_blank"]::after {
 /* Slides and handouts open in the browser (v3.10): a plain link, no button, no file size. */
 .slides-open { margin: 18px 0 0 !important; }
 .tool-format { color: var(--muted); font-size: 0.9rem; margin: -0.2em 0 0.7em !important; }
+
+/* Both organisers on the start page, each with a picture of the same size (v3.11). */
+.organiser-compact { grid-template-columns: 160px minmax(0, 1fr); }
+.organiser-rule { grid-column: 1 / -1; width: 100%; border: 0; border-top: 1px solid var(--line); margin: 0; }
+@media (max-width: 780px) { .organiser-compact { grid-template-columns: 1fr; } }

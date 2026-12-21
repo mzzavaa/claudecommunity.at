@@ -193,7 +193,7 @@
 <section id="organiser" class="section section-tint" aria-labelledby="organiser-title">
   <div class="container organiser organiser-compact">
     {{- $photo := "images/organiser/linda-mohamed-%d.%s" }}
-    {{- $sizes := "(max-width: 780px) 140px, 200px" }}
+    {{- $sizes := "(max-width: 780px) 140px, 160px" }}
     <picture>
       <source type="image/webp" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "webp" | relURL }} {{ $w }}w{{ end }}">
       <img class="organiser-photo" src="{{ printf $photo 600 "jpg" | relURL }}" sizes="{{ $sizes }}" srcset="{{ range $i, $w := slice 300 600 900 }}{{ if $i }}, {{ end }}{{ printf $photo $w "jpg" | relURL }} {{ $w }}w{{ end }}" width="600" height="600" alt="{{ $o.photo_alt }}" loading="lazy" decoding="async">
@@ -213,13 +213,20 @@
         <a class="button button-secondary" href="{{ .url }}"{{ if partial "is-external.html" .url }} target="_blank"{{ end }}>{{ .label }}</a>
         {{- end }}
       </p>
-      {{- with $about.Params.co_organiser }}
-      <div class="co-organiser">
-        <h3>{{ .heading }}</h3>
-        <p><a href="{{ .link }}"{{ if partial "is-external.html" .link }} target="_blank"{{ end }}>{{ .name }}</a></p>
-      </div>
-      {{- end }}
     </div>
+    {{- with $about.Params.co_organiser }}
+    <hr class="organiser-rule">
+    <picture>
+      <source type="image/webp" srcset="{{ printf "%s-300.webp" .photo | relURL }}">
+      <img class="organiser-photo" src="{{ printf "%s-300.jpg" .photo | relURL }}" width="300" height="300" alt="{{ .photo_alt }}" loading="lazy" decoding="async">
+    </picture>
+    <div class="prose">
+      <p class="organiser-name">{{ .name }}</p>
+      <p class="organiser-role">{{ .heading }}</p>
+      <p>{{ .text }}</p>
+      <p class="button-row"><a class="button button-secondary" href="{{ .link }}"{{ if partial "is-external.html" .link }} target="_blank"{{ end }}>{{ .link_label }}</a></p>
+    </div>
+    {{- end }}
   </div>
 </section>
 {{- end }}

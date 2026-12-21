@@ -88,7 +88,7 @@ community:
   formats_more: "All formats"
 
 organiser:
-  heading: "Organiser"
+  heading: "Organisers"
   more: "More about Linda"
 
 contact:
