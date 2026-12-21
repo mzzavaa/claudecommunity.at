@@ -1,5 +1,17 @@
 # claudecommunity.at
 
+## v3.4  Vienna-Conversation  ·  21.12.2026
+The agenda panels are shorter on a phone. Nothing changes on a wide screen.
+- On a phone an opened part is about 40 per cent shorter (all ten parts
+  together: 6,485 px before, 4,017 px after at 390 px width), with the same
+  content. The panel uses the full width of the row. The chip with the time
+  span is left out there, because the row already shows the time and the
+  minutes. The steps are a plain list with small icons and a thin line where
+  the order matters, instead of tiles. The groups are smaller pills. The
+  Pac-Man drawing sits beside its three lines instead of above them.
+- The title of an opened part is no longer left underlined on touch screens.
+- Measured at 390 and 320 px, English and German: no horizontal overflow.
+
 ## v3.3  Vienna-Conversation  ·  21.12.2026
 The agenda explains each part in pictures, and the event page shows the hosts.
 - Every agenda row says how long the part is ("50 min"), worked out from the

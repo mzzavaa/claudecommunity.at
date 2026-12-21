@@ -1366,3 +1366,40 @@ a[target="_blank"]::after {
   .pacman-art { max-width: 210px; margin: 0 auto; }
   .host-grid { grid-template-columns: 1fr; }
 }
+
+/* Agenda panels on a phone (v3.4): the same content in about half the height.
+   The panel uses the full width of the row, the time chip goes (the row
+   already shows time and minutes), the steps become a plain list with small
+   icons, and the Pac-Man drawing sits beside its text. */
+@media (max-width: 780px) {
+  .agenda-panel { margin: 10px 0 4px -54px; padding: 12px 14px 14px; gap: 12px; font-size: 0.93rem; }
+  .agenda-meta .agenda-chip:first-child { display: none; }
+  .agenda-chip { padding: 3px 10px 3px 8px; font-size: 0.8rem; }
+  .agenda-chip .icon { width: 15px; height: 15px; }
+  .agenda-block-label { margin-bottom: 6px; font-size: 0.72rem; }
+  .agenda-block-note { margin-top: 6px; font-size: 0.85rem; }
+  .agenda-groups { gap: 6px; }
+  .agenda-groups li { gap: 6px; padding: 3px 10px 3px 3px; font-size: 0.86rem; }
+  .agenda-group-n { width: 20px; height: 20px; font-size: 0.72rem; }
+  .agenda-steps, .agenda-steps-flow { gap: 8px; }
+  .agenda-steps li { padding: 0; background: none; border-radius: 0; gap: 10px; align-items: flex-start; }
+  .agenda-step-icon { width: 26px; height: 26px; }
+  .agenda-step-icon .icon { width: 15px; height: 15px; }
+  .agenda-step-text { display: block; padding-top: 2px; line-height: 1.45; }
+  .agenda-step-text strong::after { content: ". "; }
+  .agenda-step-text span { font-size: inherit; }
+  /* A flow is a thin line from one icon to the next, not an arrow. */
+  .agenda-steps-flow li:not(:last-child)::after {
+    left: 12px; right: auto; top: 28px; bottom: -6px; width: 2px; height: auto;
+    border: 0; background: var(--line); transform: none;
+  }
+  .agenda-questions { gap: 5px; }
+  .agenda-questions .icon { width: 17px; height: 17px; }
+  .agenda-people { gap: 8px 18px; }
+  .pacman { grid-template-columns: 88px minmax(0, 1fr); gap: 4px 12px; padding: 10px 12px; align-items: start; }
+  .pacman-art { max-width: none; margin: 0; }
+  .pacman-steps { gap: 2px; font-size: 0.88rem; }
+  .pacman-credit { font-size: 0.78rem; margin-top: 4px !important; }
+}
+/* A finger has no hover: the title of an open part is not left underlined. */
+@media (hover: none) { .agenda-more > summary:hover { text-decoration: none; } }
