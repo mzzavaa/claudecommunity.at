@@ -1,5 +1,30 @@
 # claudecommunity.at
 
+## v3.3  Vienna-Conversation  ·  21.12.2026
+The agenda explains each part in pictures, and the event page shows the hosts.
+- Every agenda row says how long the part is ("50 min"), worked out from the
+  time of the next part. The optional last part is marked "Optional" and is
+  gray, not terracotta, as on the deck.
+- A part opens into a panel instead of plain lines: a chip with the time span
+  and the minutes, a chip with the pages of the field notes, the groups as
+  numbered pills, the steps as icon tiles (as a flow with arrows where the
+  order matters), and the questions with an icon each. New front matter
+  `detail` on an agenda item (lead, flow, steps, groups, questions, notes,
+  hosts, pacman); the plain `more` list still works.
+- The Pac-Man rule as a small animated drawing in "Doors open" and in the first
+  networking break: stand in a circle with a gap, so that someone new can
+  join. Dots, not figures. The rule is by Eric Holscher and the panel links to
+  his post (ericholscher.com/blog/2017/aug/2/pacman-rule-conferences/, read
+  21.12.2026). It stands still under prefers-reduced-motion.
+- New section "Meet your hosts": a card each for Linda Mohamed and Daniel
+  Baumgartner with role, what they do on the evening and a LinkedIn link, and
+  the same two in small in the "Welcome" part. Linda with her portrait,
+  Daniel with his initials until a picture of him is released. The three
+  volunteers are mentioned without names.
+- Fifteen new line icons in the site's own set (pen, book, tag, camera, bulb,
+  alert, question, star, cards, box-in, pair, list, tools, eye, external).
+  New: layouts/_partials/pacman.html, layouts/_partials/avatar.html.
+
 ## v3.2  Vienna-Conversation  ·  21.12.2026
 Every event says how far away it is.
 - A chip on each event card, on the event page and on the start page strip:

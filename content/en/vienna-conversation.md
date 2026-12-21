@@ -38,7 +38,7 @@ question:
 
 agenda:
   heading: "Agenda"
-  text: "The groups change every round, so you meet different people each time. Click a part to see what happens in it."
+  text: "The groups change every round, so you meet different people each time. Click a part to see how long it is and what happens in it."
   date: "2026-12-22"
   offset: "+01:00"
   end: "22:00"
@@ -47,68 +47,204 @@ agenda:
     - time: "17:00"
       icon: "door"
       label: "Doors open, name tags, networking"
-      more:
-        - "Register at the reception on the 1st floor, then come up to the 36th floor. Pick up your name tag and your field notes."
-        - "While you arrive, fill in pages 2 and 3 of the field notes: your introduction in 20 seconds, and who you want to find tonight."
+      detail:
+        lead: "Come any time in this hour."
+        flow: true
+        steps:
+          - icon: "pin"
+            title: "Reception, 1st floor"
+            text: "Register there, then come up to the 36th floor."
+          - icon: "tag"
+            title: "Name tag"
+            text: "Pick it up at the door, with your field notes."
+          - icon: "pen"
+            title: "Two pages, alone"
+            text: "Your introduction in 20 seconds, and who you want to find tonight."
+        notes: "Field notes, pages 2 and 3"
+        pacman: true
     - time: "18:00"
       icon: "megaphone"
       label: "Welcome"
-      more:
-        - "Five minutes of welcome, then five minutes from our host EBCONT and housekeeping."
-        - "We take pictures. If you do not want to be in one, raise your hand or tell us."
+      detail:
+        hosts: true
+        steps:
+          - icon: "megaphone"
+            title: "Welcome, 5 minutes"
+            text: "Linda and Daniel open the evening."
+          - icon: "building"
+            title: "EBCONT, 5 minutes"
+            text: "A few words from our host, and housekeeping."
+          - icon: "camera"
+            title: "Pictures"
+            text: "We take pictures. If you do not want to be in one, raise your hand or tell us."
     - time: "18:10"
       icon: "people"
       kind: "stage"
       label: "Round one: how you use Claude, in four groups"
-      more:
-        - "Four groups by what you do: engineers, founders and business, study and research, students who build. Sit where you fit best."
-        - "Two minutes alone in your field notes, then in pairs, then the whole group. The questions: your best trick or setup, what did not work, and the tools worth stealing."
-        - "Field notes pages 3 to 5."
+      detail:
+        groups:
+          label: "Four groups, by what you do"
+          items:
+            - "Engineers"
+            - "Founders and business"
+            - "Study and research"
+            - "Students who build"
+          note: "Sit where you fit best."
+        flow: true
+        steps:
+          - icon: "pen"
+            title: "Alone, 2 minutes"
+            text: "Write in your field notes first."
+          - icon: "pair"
+            title: "In pairs"
+            text: "Tell one person."
+          - icon: "people"
+            title: "The whole group"
+            text: "Collect it on the canvas of your table."
+        questions:
+          label: "The questions"
+          items:
+            - icon: "bulb"
+              text: "Your best trick or setup"
+            - icon: "alert"
+              text: "What did not work"
+            - icon: "tools"
+              text: "The tools worth stealing"
+        notes: "Field notes, pages 3 to 5"
     - time: "19:00"
       icon: "cup"
       label: "Networking break"
-      more:
-        - "Twenty minutes with the whole room."
-        - "Field notes pages 8 and 9: one box for every person you meet, with a next step."
+      detail:
+        lead: "Twenty minutes with the whole room."
+        pacman: true
+        steps:
+          - icon: "book"
+            title: "One box per person"
+            text: "Write down who you met, and one next step."
+        notes: "Field notes, pages 8 and 9"
     - time: "19:20"
       icon: "people"
       kind: "stage"
       label: "Round two: new groups, formats and topics for next year"
-      more:
-        - "New groups, by how you use Claude: I chat with it, I build with it, I run agents, I roll it out."
-        - "The questions: which formats would you come for, which topics, and what do you need and what can you give. You also write your two wall cards."
-        - "Field notes pages 6 and 7."
+      detail:
+        groups:
+          label: "New groups, by how you use Claude"
+          items:
+            - "I chat with it"
+            - "I build with it"
+            - "I run agents"
+            - "I roll it out"
+        questions:
+          label: "The questions"
+          items:
+            - icon: "calendar"
+              text: "Which formats would you come for?"
+            - icon: "speech"
+              text: "Which topics?"
+            - icon: "share"
+              text: "What do you need, and what can you give?"
+        steps:
+          - icon: "cards"
+            title: "Two wall cards"
+            text: "Write one ask and one offer."
+        notes: "Field notes, pages 6 and 7"
     - time: "19:40"
       icon: "cup"
       label: "Networking break"
-      more:
-        - "Hang your two cards on the wall: \"I am looking for\" and \"I can offer\"."
+      detail:
+        lead: "Twenty minutes with the whole room."
+        steps:
+          - icon: "cards"
+            title: "Hang your two cards on the wall"
+            text: "\"I am looking for\" and \"I can offer\"."
     - time: "20:00"
       icon: "mic"
       kind: "stage"
       label: "Every group presents"
-      more:
-        - "Four groups, four minutes each: their three best tips, the formats and topics they want, and the question nobody could answer."
-        - "Field notes page 10."
+      detail:
+        lead: "Four groups, four minutes each."
+        questions:
+          label: "What each group brings"
+          items:
+            - icon: "star"
+              text: "Their three best tips"
+            - icon: "calendar"
+              text: "The formats and topics they want"
+            - icon: "question"
+              text: "The question nobody could answer"
+        notes: "Field notes, page 10"
     - time: "20:20"
       icon: "cup"
       label: "Networking break"
-      more:
-        - "Read the wall. Where you can help, or want an offer, sign your name on the card."
+      detail:
+        lead: "Twenty minutes with the whole room."
+        flow: true
+        steps:
+          - icon: "eye"
+            title: "Read the wall"
+            text: "All asks and offers hang there now."
+          - icon: "pen"
+            title: "Sign a card"
+            text: "Where you can help, or want an offer, write your name on it."
     - time: "20:40"
       icon: "calendar"
       kind: "stage"
+      optional: true
       label: "Last part: each group plans one evening for 2027"
-      more:
-        - "New groups once more, by topic: beyond code, daily workflow, what is new, agents."
-        - "Each group plans one evening for 2027: a title, a format, who could speak and who could host. Contributing is optional."
+      detail:
+        lead: "Contributing is optional. Stay for it if you want a part in what comes next."
+        groups:
+          label: "New groups once more, by topic"
+          items:
+            - "Beyond code"
+            - "Daily workflow"
+            - "What is new"
+            - "Agents"
+        steps:
+          - icon: "list"
+            title: "Plan one evening for 2027"
+            text: "A title, a format, who could speak and who could host."
     - time: "21:00"
       icon: "clock"
+      open: true
       label: "Open end"
-      more:
-        - "Drop your exit pass in the box at the exit. Keep your field notes and bring them on 21 January."
+      detail:
+        flow: true
+        steps:
+          - icon: "box-in"
+            title: "Exit pass"
+            text: "Drop it in the box at the exit."
+          - icon: "book"
+            title: "Field notes"
+            text: "Keep them, and bring them on 21 January."
   notes:
     - "The agenda is the one published on [Luma](https://luma.com/claude-vp88). On the evening, this page marks the part that is running."
+
+pacman:
+  title: "Stand like Pac-Man"
+  alt: "Six dots stand in a circle with one gap. A seventh dot moves towards the gap."
+  steps:
+    - "Stand in an open circle and always leave a gap."
+    - "Someone joins: say hello, and open a new gap."
+    - "On your own: look for a gap. It is an invitation."
+  credit: "The [Pac-Man rule](https://ericholscher.com/blog/2017/aug/2/pacman-rule-conferences/) is by Eric Holscher."
+
+hosts:
+  heading: "Meet your hosts"
+  text: "The two people who organise the Claude Community events in Vienna. Both are volunteers."
+  people:
+    - name: "Linda Mohamed"
+      role: "Organiser, Claude Community Ambassador"
+      text: "Opens the evening and leads one of the four groups."
+      photo: "images/organiser/linda-mohamed"
+      photo_alt: "Portrait of Linda Mohamed"
+      link: "https://www.linkedin.com/in/linda-mohamed/"
+    - name: "Daniel Baumgartner"
+      role: "Co-organiser"
+      text: "Hosts the evening with Linda and leads one of the four groups."
+      initials: "DB"
+      link: "https://www.linkedin.com/in/daniel-baumgartner-at-vie/"
+  note: "Three volunteers help with the name tags, two of the groups and the pictures."
 
 good_to_know:
   heading: "Good to know"
