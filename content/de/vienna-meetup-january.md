@@ -3,7 +3,7 @@ title: "Claude Code Meetup Wien"
 linkTitle: "21. Jänner: Meetup"
 translationKey: "vienna-meetup-january"
 layout: "event"
-description: "Das erste Meetup der Claude Community in Wien, Donnerstag, 21. Jänner 2027 ab 17:00, zu Gast im Büro der Raiffeisen Bank International: zwei Vorträge zu Claude Code im Unternehmen. Vortragende und Anmeldung folgen."
+description: "Das erste Meetup der Claude Community in Wien, Donnerstag, 21. Jänner 2027 ab 17:00, zu Gast im Büro der Raiffeisen Bank International: zwei Vorträge zu Claude Code im Unternehmen. Der erste Vortrag: From Personal Speed to Team Productivity: Software Craftsmanship for AI Tooling in the Enterprise."
 kicker: "Donnerstag, 21. Jänner 2027 · Wien"
 lead: "Das erste Meetup der Claude Community in Wien: zwei Vorträge zu Claude Code im Unternehmen, und Zeit zum Reden."
 card:
@@ -14,7 +14,7 @@ card:
   plate_alt: "Tafel Claude Community Wien, Meetup: zwei Hände beim High five."
   when: "Meetup · Donnerstag, 21. Jänner 2027"
   where: "Zu Gast im Büro der Raiffeisen Bank International, Wien"
-  status: "Vortragende, Agenda und Anmeldung folgen."
+  status: "Der erste Vortrag und das Programm stehen auf der Seite."
 
 facts:
   - icon: "calendar"
@@ -33,10 +33,26 @@ facts:
 register:
   label: "Events auf Luma"
 
-soon:
-  kicker: "Details folgen"
-  heading: "Vortragende, Agenda und Anmeldung folgen"
-  text: "Diese Seite füllt sich, sobald sie feststehen. Datum und Gastgeber sind fix."
+question:
+  kicker: "Der erste Vortrag"
+  heading: "From Personal Speed to Team Productivity: Software Craftsmanship for AI Tooling in the Enterprise"
+  text: "Der zweite Vortrag steht noch nicht fest. Er folgt hier, sobald es so weit ist, zusammen mit der Anmeldung."
+
+good_to_know:
+  heading: "Programm"
+  items:
+    - icon: "megaphone"
+      text: "Die Claude Community, 5 Minuten."
+    - icon: "building"
+      text: "Unser Gastgeber, 5 Minuten."
+    - icon: "mic"
+      text: "Erster Vortrag, bis zu 40 Minuten inklusive Fragen."
+    - icon: "cup"
+      text: "Networking-Pause, 20 Minuten."
+    - icon: "mic"
+      text: "Zweiter Vortrag, 40 Minuten. Wird noch bekannt gegeben."
+    - icon: "people"
+      text: "Networking, Open End."
 
 next:
   heading: "Wie es weitergeht"

@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v3.22  ·  December 22, 2026
+The first talk of the January meetup. Source: Linda, December 22, 2026.
+- January page: the title of the first talk, "From Personal Speed to Team Productivity: Software Craftsmanship for AI Tooling in the Enterprise",
+  and the program: community 5 minutes, host 5 minutes, first talk up to 40
+  minutes including questions, networking break 20 minutes, second talk 40
+  minutes (to be announced), networking with open end.
+
 ## v3.21  ·  December 22, 2026
 The next event first on the start page. Source: Linda, December 22, 2026.
 - The top of the start page shows the next event: how far away it is, title,
