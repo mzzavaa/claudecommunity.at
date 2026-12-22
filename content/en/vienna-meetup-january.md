@@ -3,7 +3,7 @@ title: "Vienna Claude Code Meetup"
 linkTitle: "January 21: Meetup"
 translationKey: "vienna-meetup-january"
 layout: "event"
-description: "The first Claude Community meetup in Vienna, Thursday, January 21, 2027, from 17:00, hosted at the Raiffeisen Bank International office: two talks on Claude Code at enterprise scale. Speakers and registration follow."
+description: "The first Claude Community meetup in Vienna, Thursday, January 21, 2027, from 17:00, hosted at the Raiffeisen Bank International office: two talks on Claude Code at enterprise scale. The first talk: From Personal Speed to Team Productivity: Software Craftsmanship for AI Tooling in the Enterprise."
 kicker: "Thursday, January 21, 2027 · Vienna"
 lead: "The first meetup of the Claude Community in Vienna: two talks on Claude Code at enterprise scale, and time to talk."
 card:
@@ -14,7 +14,7 @@ card:
   plate_alt: "Claude Community Vienna Meetup plate: two hands in a high five."
   when: "Meetup · Thursday, January 21, 2027"
   where: "Hosted at the Raiffeisen Bank International office, Vienna"
-  status: "Speakers, agenda and registration follow."
+  status: "The first talk and the program are on the page."
 
 facts:
   - icon: "calendar"
@@ -33,10 +33,26 @@ facts:
 register:
   label: "Events on Luma"
 
-soon:
-  kicker: "Details coming soon"
-  heading: "Speakers, agenda and registration follow"
-  text: "This page fills up as soon as they are set. The date and the host are fixed."
+question:
+  kicker: "The first talk"
+  heading: "From Personal Speed to Team Productivity: Software Craftsmanship for AI Tooling in the Enterprise"
+  text: "The second talk is not set yet. It follows here as soon as it is, together with the registration."
+
+good_to_know:
+  heading: "Program"
+  items:
+    - icon: "megaphone"
+      text: "The Claude Community, 5 minutes."
+    - icon: "building"
+      text: "Our host, 5 minutes."
+    - icon: "mic"
+      text: "First talk, up to 40 minutes including questions."
+    - icon: "cup"
+      text: "Networking break, 20 minutes."
+    - icon: "mic"
+      text: "Second talk, 40 minutes. To be announced."
+    - icon: "people"
+      text: "Networking, open end."
 
 next:
   heading: "What happens next"
