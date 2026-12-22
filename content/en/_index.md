@@ -14,16 +14,7 @@ mail:
     subject: "Question: Claude Community Vienna"
 
 hero:
-  chapter: "First chapter: Vienna"
-  lead: "A community for people who build with Claude or want to learn how. Organized in Vienna by Linda Mohamed, Claude Community Ambassador, and Daniel Baumgartner, co-organizer."
   image_alt: "Claude Community plate for Vienna: a hand-drawn globe under the arched words Claude Community, with Vienna below."
-  buttons:
-    - label: "Take part"
-      href: "#take-part"
-      style: "button-primary"
-    - label: "How a meetup works"
-      href: "#how"
-      style: "button-secondary"
 
 # Three ways to take part. "attend" follows the Luma switch (params.luma_url).
 take_part:

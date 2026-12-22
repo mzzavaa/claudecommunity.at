@@ -68,3 +68,20 @@
   update();
   setInterval(update, 60000);
 })();
+
+// Start page: show the first event that is not over yet (layouts/home.html).
+(function () {
+  var box = document.querySelector('[data-next-event]');
+  if (!box) return;
+  var cards = [].slice.call(box.children);
+  function pick() {
+    var now = Date.now();
+    var next = cards.filter(function (c) {
+      var end = c.getAttribute('data-event-end');
+      return !end || new Date(end).getTime() > now;
+    })[0] || cards[cards.length - 1];
+    cards.forEach(function (c) { c.hidden = c !== next; });
+  }
+  pick();
+  setInterval(pick, 60000);
+})();

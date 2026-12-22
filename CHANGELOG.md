@@ -1,5 +1,14 @@
 # claudecommunity.at
 
+## v3.21  ·  December 22, 2026
+The next event first on the start page. Source: Linda, December 22, 2026.
+- The top of the start page shows the next event: how far away it is, title,
+  date, time, place and a button. It moves on to the following event by itself
+  when one is over.
+- Below it, both organizers as small profiles with pictures. The paragraph,
+  the chapter line and the two buttons are gone, and so is the separate event
+  band. On phones the globe is left out.
+
 ## v3.20  ·  December 22, 2026
 Who Linda is, back in place. Source: Linda, December 22, 2026.
 - The line "Claude Community Ambassador, Independent AI & Cloud Consultant and
