@@ -9,47 +9,52 @@
 {{- $guide := site.GetPage (i18n "prep_guide_path") }}
 {{- $speak := site.GetPage (i18n "speak_path") }}
 
-{{- /* Hero ---------------------------------------------------------------- */}}
+{{- /* Hero: the next event first, then the organizers as small profiles.
+     Every event that is not over yet is in the page; assets/js/when.js shows
+     the first one that is still to come, so the start page moves on to the
+     next event by itself. Without JavaScript the first one stays. --------- */}}
 {{- with $p.hero }}
-<section class="hero hero-compact" aria-labelledby="hero-title">
+<section class="hero hero-event" aria-labelledby="hero-title">
   <div class="container hero-inner{{ if not $plates }} hero-inner-text{{ end }}">
     <div class="hero-text">
       <h1 id="hero-title">{{ $.Title }}</h1>
-      <p class="hero-chapter">{{ .chapter }}</p>
-      <p class="hero-lead">{{ .lead }}</p>
-      <p class="button-row">
-        {{- range .buttons }}
-        <a class="button {{ .style | default "button-primary" }}" href="{{ .href }}"{{ if partial "is-external.html" .href }} target="_blank"{{ end }}>{{ .label }}</a>
+      <div data-next-event>
+        {{- $shown := 0 }}
+        {{- range sort (where site.RegularPages "Layout" "event") "Params.card.date" }}
+        {{- $c := .Params.card }}
+        {{- $end := $c.end | default (printf "%sT23:59:59+01:00" $c.date) }}
+        {{- if or $c.month (gt (time.AsTime $end) now) }}
+        <article class="next-event"{{ with $c.end }} data-event-end="{{ . }}"{{ end }}{{ if $shown }} hidden{{ end }}>
+          {{- partial "when.html" . }}
+          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <p class="next-event-line">{{ partial "icon.html" "calendar" }}<span>{{ $c.when }}{{ with $c.start }}, {{ (time.AsTime .).Format "15:04" }}{{ end }}</span></p>
+          <p class="next-event-line">{{ partial "icon.html" "pin" }}<span>{{ $c.where }}</span></p>
+          <p class="button-row">
+            <a class="button button-accent" href="{{ .RelPermalink }}">{{ i18n "event_details" }}</a>
+            {{- with site.GetPage (i18n "events_path") }}
+            <a class="button button-outline-light" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>
+            {{- end }}
+          </p>
+        </article>
+        {{- $shown = add $shown 1 }}
         {{- end }}
-      </p>
+        {{- end }}
+      </div>
+      <ul class="hero-people">
+        {{- range slice "linda" "daniel" }}
+        {{- $x := index hugo.Data.people . }}
+        <li><a href="#organizers">
+          {{- partial "avatar.html" (dict "person" (dict "name" $x.name "photo" $x.photo "photo_alt" $x.name) "size" 56) }}
+          <span><strong>{{ $x.name }}</strong><span>{{ i18n $x.role }}</span></span>
+        </a></li>
+        {{- end }}
+      </ul>
     </div>
     {{- if $plates }}
     <div class="hero-plate">
-      {{- partial "plate.html" (dict "slug" "vienna-city" "alt" .image_alt "sizes" "(max-width: 780px) 60vw, (min-width: 1920px) 460px, (min-width: 1440px) 420px, 360px" "eager" true) }}
+      {{- partial "plate.html" (dict "slug" "vienna-city" "alt" .image_alt "sizes" "(min-width: 1920px) 460px, (min-width: 1440px) 420px, 360px") }}
     </div>
     {{- end }}
-  </div>
-</section>
-{{- end }}
-
-{{- /* The current event, when its page exists (i18n event_path). ------------ */}}
-{{- with site.GetPage (i18n "event_path") }}
-<section class="event-strip" aria-labelledby="event-strip-title">
-  <div class="container event-strip-inner">
-    <div>
-      <p class="kicker">{{ .Params.kicker }}</p>
-      {{- partial "when.html" . }}
-      <h2 id="event-strip-title">{{ .Title }}</h2>
-    </div>
-    <p class="button-row">
-      <a class="button button-accent" href="{{ .RelPermalink }}">{{ i18n "event_strip_label" }}</a>
-      {{- with site.GetPage (i18n "prompts_path") }}
-      <a class="button button-outline-light" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-      {{- end }}
-      {{- with site.GetPage (i18n "events_path") }}
-      <a class="button button-outline-light" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>
-      {{- end }}
-    </p>
   </div>
 </section>
 {{- end }}

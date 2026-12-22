@@ -14,16 +14,7 @@ mail:
     subject: "Frage: Claude Community Wien"
 
 hero:
-  chapter: "Erster Standort: Wien"
-  lead: "Eine Community für Menschen, die mit Claude bauen oder es lernen möchten. Organisiert in Wien von Linda Mohamed, Claude Community Ambassador, und Daniel Baumgartner, Co-Organisator."
   image_alt: "Claude-Community-Grafik für Wien: ein handgezeichneter Globus unter dem gebogenen Schriftzug Claude Community, darunter Vienna."
-  buttons:
-    - label: "Mitmachen"
-      href: "#take-part"
-      style: "button-primary"
-    - label: "So läuft ein Meetup"
-      href: "#how"
-      style: "button-secondary"
 
 take_part:
   heading: "Drei Wege, mitzumachen"

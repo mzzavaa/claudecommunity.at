@@ -1459,3 +1459,34 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .organizer-row .organizer-name { margin: 0; }
 .organizer-row .fact-list { margin-bottom: 0.8em; }
 @media (max-width: 780px) { .organizer-row { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; } .organizer-row .organizer-photo { width: 140px; height: 140px; } }
+
+/* Start page: the next event first, the organizers as small profiles (v3.21). */
+.hero-event .hero-inner { padding-top: 32px; padding-bottom: 32px; }
+.hero-event .hero-plate { max-width: 420px; }
+.next-event { background: var(--ink); color: var(--cream); border-radius: var(--radius); padding: 26px 28px; max-width: 620px; }
+.next-event[hidden] { display: none; }
+.next-event h2 { margin: 8px 0 12px; font-size: clamp(1.7rem, 3vw, 2.2rem); color: inherit; }
+.next-event h2 a { color: inherit; text-decoration: none; }
+.next-event .when { color: var(--cream); margin: 0; }
+.next-event-line { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 6px; }
+.next-event-line .icon { width: 20px; height: 20px; flex: none; margin-top: 4px; }
+.next-event .button-row { margin: 18px 0 0; }
+.next-event :focus-visible { outline-color: var(--cream); }
+.hero-people { list-style: none; display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 22px 0 0; padding: 0; }
+.hero-people li { margin: 0; padding: 0; }
+.hero-people a { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.hero-people .avatar { width: 56px; height: 56px; border: 2px solid var(--ink); }
+.hero-people strong, .hero-people span span { display: block; line-height: 1.3; }
+.hero-people span span { font-size: 0.95rem; }
+@media (max-width: 780px) {
+  .hero-event .hero-plate { display: none; }
+  .hero-event .hero-inner { padding-top: 20px; padding-bottom: 24px; }
+  .hero-event h1 { font-size: clamp(1.45rem, 7.4vw, 2.2rem); margin-bottom: 14px; }
+  .next-event { padding: 18px 18px 20px; }
+  .next-event .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .next-event .button { padding-left: 10px; padding-right: 10px; text-align: center; }
+  .hero-people { display: grid; gap: 12px; margin-top: 18px; }
+}
+/* The card is dark in both themes, so the countdown keeps its own colors. */
+.next-event .when, .next-event .when-next { --when-bg: var(--cream); --when-fg: var(--ink); --when-line: var(--cream); color: var(--when-fg); }
+@media (max-width: 780px) { .hero-event h1 { font-size: clamp(1.25rem, 6.7vw, 2.2rem); } }
