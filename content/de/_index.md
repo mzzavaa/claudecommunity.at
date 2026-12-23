@@ -44,25 +44,31 @@ take_part:
 
 flow:
   heading: "So entsteht ein Meetup"
-  text: "Vom eingereichten Vortrag bis zum Abend des Meetups."
+  text: "Fünf Schritte davor, ein Abend."
   steps:
     - icon: "clipboard"
       title: "Einreichen"
+      short: "ein Vortrag auf Sessionize"
       text: "Vortragende reichen Vorträge und Workshops auf Sessionize ein."
     - icon: "people"
       title: "Auswählen"
+      short: "wir stellen das Programm"
       text: "Das Organisationsteam stellt das Programm zusammen."
       text_vote: "Das Organisationsteam stellt das Programm zusammen. Die Stimmen der Community helfen dabei."
     - icon: "building"
       title: "Gastgeben"
+      short: "ein Unternehmen stellt den Raum"
       text: "Ein Gastgeber stellt den Raum, vereinbart in einem Termin."
     - icon: "ticket"
       title: "Veröffentlichen"
+      short: "Anmeldung öffnet auf Luma"
       text: "Das Event kommt auf Luma, dort öffnet die Anmeldung."
     - icon: "flag"
       title: "Treffen"
+      short: "der Abend"
       text: "Ein Abend mit Vorträgen, Fragen und Networking."
   evening_heading: "Der Abend"
+  welcome: "Begrüßung"
   evening_link: "Der ganze Ablauf"
 
 community:
