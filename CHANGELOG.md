@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v5.4  ·  December 23, 2026
+A more compact timeline. Source: Linda, December 23, 2026.
+- Events timeline: no divider lines, less space, a smaller card for the next
+  event, tabs only for states that have events, a shorter note below.
+
 ## v5.3  ·  December 23, 2026
 Events as a timeline, after a mockup by Linda, December 23, 2026.
 - Events page: one timeline in date order with date, number, picture, title,

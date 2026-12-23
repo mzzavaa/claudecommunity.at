@@ -32,7 +32,10 @@
       none.hidden = seen.length > 0;
       tabs.forEach(function (t) {
         t.setAttribute('aria-pressed', String(t.dataset.state === state));
-        t.querySelector('span').textContent = rows.filter(function (r) { return fits(r) && (!t.dataset.state || r.dataset.state === t.dataset.state); }).length;
+        var n = rows.filter(function (r) { return fits(r) && (!t.dataset.state || r.dataset.state === t.dataset.state); }).length;
+        t.querySelector('span').textContent = n;
+        // A state nobody is in has no tab.
+        if (t.dataset.state) t.hidden = !rows.some(function (r) { return r.dataset.state === t.dataset.state; });
       });
     };
     // The choice is part of the address: /events/?city=vienna can be shared.
