@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.16  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Vienna and Bregenz pages: the paragraph under "Events running" is gone, so
+  the map sits at the same height on every city page.
+
 ## v8.15  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - City pages: the map names only the city of the page.
