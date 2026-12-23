@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v5.6  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Pictures of the Conversation: nothing is printed on the pictures any more. The
+  credit to Dmytro Hlotenko stays next to the gallery, in the viewer and in the
+  data of every file.
+
 ## v5.5  ·  December 23, 2026
 Gallery as a feed. Source: Linda, December 23, 2026.
 - Recap: the pictures are a feed with three sizes. Quotes in a new look, one

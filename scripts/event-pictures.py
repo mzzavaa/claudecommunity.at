@@ -4,8 +4,8 @@
   scripts/event-pictures.py <event> <folder with prepared pictures>
 
 Reads data/events/<event>-pictures.json (file number, descriptions) and writes
-static/events/<event>/pictures/<n>.jpg (long side 1600, credit on the picture
-and in the metadata) and <n>.webp (small one for the gallery). The folder holds
+static/events/<event>/pictures/<n>.jpg (long side 1600, credit in the metadata,
+nothing printed on the picture) and <n>.webp (small one for the gallery). The folder holds
 copies in which name tags of guests are already blurred, never the originals.
 """
 import glob, json, re, sys
@@ -25,14 +25,6 @@ for p in data["pictures"]:
     w, h = im.size
     small = im.copy(); small.thumbnail((10000, 400), Image.LANCZOS)
     small.save(f"{out}/{n}.webp", quality=76, method=6)
-    text = f"© {who}"
-    font = ImageFont.truetype(font_file, 24)
-    x, y = w - 22 - ImageDraw.Draw(im).textlength(text, font=font), h - 44
-    shade = Image.new("L", im.size, 0)
-    ImageDraw.Draw(shade).text((x, y), text, font=font, fill=255, stroke_width=3)
-    shade = shade.filter(ImageFilter.GaussianBlur(4)).point(lambda v: min(200, v * 2))
-    im.paste((15, 15, 14), (0, 0), shade)
-    ImageDraw.Draw(im).text((x, y), text, font=font, fill=(255, 255, 255))
     exif = Image.Exif()
     exif[0x013B] = who                                   # Artist
     exif[0x8298] = f"(c) {data['year']} {who}. {data['terms']}"  # Copyright
