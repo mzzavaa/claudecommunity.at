@@ -31,12 +31,15 @@ recap:
     - icon: "camera"
       title: "Dmytro Hlotenko"
       text: "A special thank you to [Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/), who took all the pictures of the evening."
-    - icon: "people"
+    - icon: "tag"
       title: "Shakira Mohamed"
-      text: "Thank you to Shakira Mohamed, who volunteered on the evening."
+      text: "Thank you for your support with the check-in and the name tags, and for moderating the group of the students in the question rounds."
+    - icon: "people"
+      title: "Daniel Baumgartner"
+      text: "Thank you for co-organizing the evening, and for moderating one of the groups."
     - icon: "building"
       title: "EBCONT"
-      text: "Thank you to EBCONT for hosting us in Millennium Tower, and to Markus Stangl and Robert Haslinger, who were there for us on the evening."
+      text: "Thank you to Markus Stangl and Rene for the opportunity to hold the event at EBCONT, to Rene for the catering and the hosting, and to Robert Haslinger for moderating the group of the engineers in the question rounds. And thank you to everyone else from EBCONT who helped during the evening."
 
 pictures:
   heading: "Pictures"

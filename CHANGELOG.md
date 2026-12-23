@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v3.24  ·  December 23, 2026
+Who did what on the evening. Source: Linda, December 23, 2026.
+- The thank you of the Conversation names what each person did: Dmytro
+  Hlotenko, Shakira Mohamed, Daniel Baumgartner, and Markus Stangl, Rene and
+  Robert Haslinger of EBCONT.
+
 ## v3.23  ·  December 23, 2026
 The Conversation is a past event, with pictures. Source: Linda, December 23, 2026.
 - Event page: thank you for coming, 42 people checked in and about 10 walk-ins,
