@@ -2,19 +2,19 @@
 # Home page copy (English). Every factual sentence is backed by a public
 # source; the sources are listed in README.md under "Where the facts come from".
 title: "Claude Community Austria"
-description: "Community-run Claude meetups in Austria, starting in Vienna. Organized by Linda Mohamed and Daniel Baumgartner. Locations, speakers and workshops wanted."
+description: "Community-run Claude events in Austria: Vienna and Bregenz so far, more cities in planning. Locations, speakers and workshops wanted."
 translationKey: "home"
 
 # Prefilled emails. Subjects and bodies are used by the buttons below.
 mail:
   notify:
-    subject: "Notify me: Claude Community Vienna"
-    body: "Please let me know when the first Claude Community meetup in Vienna opens for registration."
+    subject: "Notify me: Claude Community Austria"
+    body: "Please let me know when the next Claude Community event in Austria opens for registration."
   question:
-    subject: "Question: Claude Community Vienna"
+    subject: "Question: Claude Community Austria"
 
 hero:
-  image_alt: "Claude Community plate for Vienna: a hand-drawn globe under the arched words Claude Community, with Vienna below."
+  image_alt: "Claude Community plate for Austria: a hand-drawn globe under the arched words Claude Community, with Austria below."
 
 strip:
   events_label: "Events in Austria"
@@ -26,8 +26,8 @@ take_part:
   heading: "Three ways to take part"
   attend:
     title: "Attend"
-    text: "Every event in Vienna in one list. Open one to see the program and to register."
-    register_label: "Events in Vienna"
+    text: "Every event in Austria in one list. Open one to see the program and to register."
+    register_label: "Events in Austria"
     soon_text: "The first date is not out yet. Send a short email and you get a note when registration opens."
     notify_label: "Notify me"
     global_text: "Events in other cities:"
@@ -39,7 +39,7 @@ take_part:
     more: "How speaking works"
   host:
     title: "Host"
-    text: "We are always looking for locations in Vienna. Host a meetup at your office or event space, and show how your company uses Claude in a short slot, without a sales pitch."
+    text: "We are always looking for locations, in Vienna and in every other city. Host a meetup at your office or event space, and show how your company uses Claude in a short slot, without a sales pitch."
     button: "Book a call about hosting"
     more: "How a meetup is prepared"
 
