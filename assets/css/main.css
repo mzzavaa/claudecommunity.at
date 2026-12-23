@@ -1959,3 +1959,10 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .is-featured .tl-host-where { display: block; }
 .tl-pics { flex-wrap: wrap; }
 @media (max-width: 900px) { .tl-pics li:nth-child(4):not(.tl-pics-all) { display: none; } .tl-pics .tl-pics-all { height: 34px; } }
+
+/* Timeline pictures: one line, "All pictures" as a small link at its end. */
+.tl-pics { flex-wrap: nowrap; align-items: center; }
+.tl-pics .tl-pics-all { height: auto; overflow: visible; margin-left: 4px; }
+.tl-pics-all a, .tl-row[data-state="past"] .tl-pics-all a { display: inline; height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: var(--fg); font-size: 0.82rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--terracotta); text-underline-offset: 3px; }
+@media (max-width: 900px) { .tl-pics .tl-pics-all { height: auto; } .tl-pics-all a { font-size: 0.8rem; } }
+@media (max-width: 370px) { .tl-pics li:nth-child(3):not(.tl-pics-all), .tl-pics li:nth-child(2):not(.tl-pics-all) { display: none; } }

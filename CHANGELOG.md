@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v8.3  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Events timeline: the small pictures show one person or a few people, "All
+  pictures" is a small link at the end of the same line, EBCONT is named once,
+  and the credit is only on the recap page.
+
 ## v8.2  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - "What came out of it" (talks, topics, wishes) moved from the Conversation

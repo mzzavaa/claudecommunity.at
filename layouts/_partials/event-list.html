@@ -74,12 +74,12 @@
             {{- range . }}
             <li><img src="{{ printf "events/%s/pictures/%s.webp" $page.Params.event . | relURL }}" width="600" height="400" alt="" loading="lazy" decoding="async"></li>
             {{- end }}
-            <li class="tl-pics-all"><a href="{{ $page.RelPermalink }}#pictures">{{ i18n "pictures_all" }}</a></li>
+            <li class="tl-pics-all"><a href="{{ $page.RelPermalink }}#pictures">{{ i18n "pictures_all" }} →</a></li>
           </ul>
           {{- end }}
           <p class="tl-status">{{ $c.status }}</p>
         </div>
-        <p class="tl-meta">{{ $c.where }}{{ if $c.thumbs }}<small>{{ i18n "picture_by" }} {{ $c.photo_by }}</small>{{ end }}</p>
+        <p class="tl-meta">{{ $c.place | default $c.where }}</p>
         <p class="tl-right"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span> →</p>
       </div>
     </li>
