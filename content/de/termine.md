@@ -4,8 +4,7 @@ linkTitle: "Alle Termine"
 translationKey: "events"
 layout: "events"
 description: "Alle Events der Claude Community in Österreich, geplant, bevorstehend und vergangen, mit Auswahl nach Stadt und Format. Jedes Event hat eine eigene Seite."
-kicker: "Claude Community Austria"
-lead: "Alles, was geplant ist, was bevorsteht und was vorbei ist. Alle Events sind kostenlos. Wählen Sie Ihre Stadt und öffnen Sie das Event, um sich anzumelden."
+lead: "Alle offiziellen Events der Claude Community in Österreich. Alle sind kostenlos."
 
 list:
   heading: "Alle Events"

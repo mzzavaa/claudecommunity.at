@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v5.2  ·  December 23, 2026
+Events as a board. Source: Linda, December 23, 2026.
+- Events page and format pages: three lanes next to each other (coming up,
+  planned, past) with compact cards, so all events fit on one screen. Smaller
+  page header, the two menus in one row.
+
 ## v5.1  ·  December 23, 2026
 Ambassadors in Austria. Source: Linda, December 23, 2026, and what Malcolm
 Werchota published himself (LinkedIn, podcast, Luma).
