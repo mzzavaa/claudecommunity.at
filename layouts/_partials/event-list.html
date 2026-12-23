@@ -1,12 +1,14 @@
-{{- /* All events of a list: what is coming up, then what is over, newest first.
+{{- /* All events of a list as a board: three lanes next to each other (coming up,
+     planned, past, newest first) with compact cards. Empty lanes are hidden.
      Call: partial "event-list.html" (dict "pages" $pages "formats" true "none"
      "..."). "formats": true adds the two menus for city and format, which keep
      their choice in the address, so /events/?city=vienna can be shared. Without
      JavaScript every event is visible and the menus are hidden. */}}
-{{- $next := slice }}{{ $past := slice }}{{ $cities := slice }}{{ $formats := slice }}
+{{- $next := slice }}{{ $planned := slice }}{{ $past := slice }}{{ $cities := slice }}{{ $formats := slice }}
 {{- range sort .pages "Params.card.date" }}
 {{- $cities = $cities | append .Params.card.city }}{{ $formats = $formats | append .Params.card.format }}
-{{- if eq (partial "event-state.html" .) "past" }}{{ $past = slice . | append $past }}{{ else }}{{ $next = $next | append . }}{{ end }}
+{{- $st := partial "event-state.html" . }}
+{{- if eq $st "past" }}{{ $past = slice . | append $past }}{{ else if eq $st "planned" }}{{ $planned = $planned | append . }}{{ else }}{{ $next = $next | append . }}{{ end }}
 {{- end }}
 <div class="event-list" data-event-list>
   {{- if .formats }}
@@ -27,13 +29,13 @@
       </select></label>
   </div>
   {{- end }}
-  <div data-group="next"{{ if not $next }} hidden{{ end }}>
-    <h3 class="event-group">{{ i18n "events_next" }}</h3>
-    <ul class="event-tiles">{{ range $next }}{{ partial "event-card.html" . }}{{ end }}</ul>
-  </div>
-  <div data-group="past"{{ if not $past }} hidden{{ end }}>
-    <h3 class="event-group">{{ i18n "events_past" }}</h3>
-    <ul class="event-tiles">{{ range $past }}{{ partial "event-card.html" . }}{{ end }}</ul>
+  <div class="event-board">
+    {{- range slice (slice "next" "events_next" $next) (slice "planned" "state_planned" $planned) (slice "past" "events_past" $past) }}
+    <div class="event-lane" data-group="{{ index . 0 }}"{{ if not (index . 2) }} hidden{{ end }}>
+      <h3 class="event-group">{{ i18n (index . 1) }} <span class="lane-count">{{ len (index . 2) }}</span></h3>
+      <ul class="event-tiles">{{ range (index . 2) }}{{ partial "event-card.html" . }}{{ end }}</ul>
+    </div>
+    {{- end }}
   </div>
   <p class="event-none" role="status"{{ if .pages }} hidden{{ end }}>{{ .none }}</p>
 </div>

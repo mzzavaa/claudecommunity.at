@@ -19,7 +19,10 @@
       tiles.forEach(function (t) {
         t.hidden = menus.some(function (m) { return m.value && t.dataset[m.dataset.filter] !== m.value; });
       });
-      groups.forEach(function (g) { g.hidden = !g.querySelector('.event-tile:not([hidden])'); });
+      groups.forEach(function (g) {
+        var n = g.querySelectorAll('.event-tile:not([hidden])').length;
+        g.hidden = !n; g.querySelector('.lane-count').textContent = n;
+      });
       none.hidden = tiles.some(function (t) { return !t.hidden; });
     };
     if (bar) {

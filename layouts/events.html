@@ -3,7 +3,7 @@
      filters (layouts/_partials/event-list.html). The card texts come from the
      front matter of each event page, so there is one place per event. */}}
 {{- $p := .Params }}
-<section class="page-hero" aria-labelledby="page-title">
+<section class="page-hero page-hero-slim" aria-labelledby="page-title">
   <div class="container">
     {{- with $p.kicker }}
     <p class="kicker">{{ . }}</p>
