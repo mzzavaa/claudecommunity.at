@@ -10,6 +10,7 @@ description: ""
 kicker: "Event #5 · Meetup · DATE · Vienna"
 lead: ""
 card:
+  ambassador: "linda"  # key on the page /ambassadors/
   city: "vienna"  # key of city_... in i18n/en.toml and i18n/de.toml, add a line there for a new city
   format: "meetup"          # meetup, workshop, conversation, impact-lab, build-day
   number: 5                 # counts every official event in Austria, see /events/

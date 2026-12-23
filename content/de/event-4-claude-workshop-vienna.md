@@ -8,6 +8,7 @@ description: "Ein Hands-on-Workshop der Claude Community in Wien im Februar 2027
 kicker: "Event #4 · Workshop · Februar 2027 · Wien"
 lead: "Ein Hands-on-Workshop in Wien. Details folgen."
 card:
+  ambassador: "linda"
   city: "vienna"
   format: "workshop"
   number: 4

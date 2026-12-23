@@ -18,8 +18,8 @@ about:
     - "**Become an ambassador.** The page of Anthropic's [Ambassador program](https://claude.com/community/ambassadors) opens with: \"Build and lead the Claude community in your city.\" On events, it says: \"We cover event funding, ready-to-use content, swag, and promotion through Anthropic's channels.\" It also lists monthly API credits for demos and says: \"No developer title required.\" and \"Multiple ambassadors from the same city are welcome.\""
   austria_heading: "Claude Community Austria"
   austria_paragraphs:
-    - "On October 4, 2026, the global calendar listed no event in Austria. The nearest cities with Claude Community Events are Budapest, Munich and Nuremberg."
-    - "Claude Community Austria starts in Vienna. It is community-run and organized by Linda Mohamed, a [Claude Community Ambassador](https://claude.com/community/ambassadors), and Daniel Baumgartner, co-organizer."
+    - "The first Claude Community event in Austria was the meetup in Bregenz on November 24, 2026. Vienna followed on December 22, 2026. [All events in Austria](/events/)"
+    - "This website is run from Vienna. It is community-run and organized by Linda Mohamed, a [Claude Community Ambassador](https://claude.com/community/ambassadors), and Daniel Baumgartner, co-organizer. [All Claude Ambassadors in Austria](/ambassadors/)"
   side_label: "Links and sources"
   online_heading: "Join online"
   online:

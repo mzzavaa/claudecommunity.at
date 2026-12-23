@@ -8,6 +8,7 @@ layout: "event"
 description: "Das Claude Code Meetup in Bregenz."
 build: { render: never, list: always }
 card:
+  ambassador: "malcolm"
   url: "https://luma.com/claude-4x9f"
   city: "bregenz"
   format: "meetup"

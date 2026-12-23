@@ -18,8 +18,8 @@ about:
     - "**Ambassador werden.** Das [Ambassador-Programm](https://claude.com/community/ambassadors) (Englisch) richtet sich an Menschen, die die Claude Community in ihrer Stadt aufbauen und leiten möchten. Laut der Programmseite übernimmt Anthropic für Events die Finanzierung, fertige Inhalte, Merchandise und Werbung über die eigenen Kanäle. Dazu kommen monatliche API-Credits für Demos. Ein Entwickler-Titel ist nicht nötig, und mehrere Ambassadors aus derselben Stadt sind willkommen."
   austria_heading: "Claude Community Austria"
   austria_paragraphs:
-    - "Am 4. Oktober 2026 listete der weltweite Kalender kein Event in Österreich. Die nächstgelegenen Städte mit Claude Community Events sind Budapest, München und Nürnberg."
-    - "Claude Community Austria startet in Wien. Sie ist community-geführt und wird von Linda Mohamed, einer [Claude Community Ambassador](https://claude.com/community/ambassadors), und Daniel Baumgartner, Co-Organisator, organisiert."
+    - "Das erste Event der Claude Community in Österreich war das Meetup in Bregenz am 24. November 2026. Wien folgte am 22. Dezember 2026. [Alle Events in Österreich](/de/termine/)"
+    - "Diese Website wird von Wien aus betrieben. Sie ist community-geführt und wird von Linda Mohamed, einer [Claude Community Ambassador](https://claude.com/community/ambassadors), und Daniel Baumgartner, Co-Organisator, organisiert. [Alle Claude Ambassadors in Österreich](/de/ambassadors/)"
   side_label: "Links und Quellen"
   online_heading: "Online dabei sein"
   online:
