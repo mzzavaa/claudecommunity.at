@@ -74,48 +74,7 @@
   </div>
 </section>
 
-{{- with $p.outcome }}
-<section id="outcome" class="section" aria-labelledby="outcome-title">
-  <div class="container">
-    <div class="section-head prose">
-      <h2 id="outcome-title">{{ .heading }}</h2>
-      <p class="lead">{{ .text }}</p>
-    </div>
-    <div class="outcome-grid">
-      {{- range .blocks }}
-      {{- $max := .max }}{{ $plain := .plain }}
-      <div class="outcome">
-        <h3>{{ .heading }}</h3>
-        <p>{{ .text }}</p>
-        <ol class="bars">
-          {{- range .bars }}
-          <li><span class="bar-label">{{ .label }}</span><span class="bar-row"><span class="bar" style="width: {{ div (mul (float .value) 88) $max }}%"></span>{{ if not $plain }}<strong>{{ .value }}</strong>{{ end }}</span></li>
-          {{- end }}
-        </ol>
-      </div>
-      {{- end }}
-    </div>
-    {{- with .topics }}
-    <h3 class="wishes-title">{{ .heading }}</h3>
-    <p class="prose">{{ .text }}</p>
-    <ul class="wishes">
-      {{- range .items }}
-      <li><span>{{ . }}</span></li>
-      {{- end }}
-    </ul>
-    {{- end }}
-    {{- with .wishes }}
-    <h3 class="wishes-title">{{ .heading }}</h3>
-    <ul class="wishes">
-      {{- range .items }}
-      <li>{{ partial "icon.html" .icon }}<span>{{ .text }}</span></li>
-      {{- end }}
-    </ul>
-    <p class="wishes-note">{{ .note }}</p>
-    {{- end }}
-  </div>
-</section>
-{{- end }}
+{{- partial "outcome.html" $p.outcome }}
 
 {{- partial "event-agenda.html" . }}
 {{- partial "event-resources.html" . }}

@@ -43,7 +43,7 @@
   {{- end }}
   <ol class="tl">
     {{- range $rows }}
-    {{- $c := .Params.card }}{{ $st := partial "event-state.html" . }}
+    {{- $c := .Params.card }}{{ $st := partial "event-state.html" . }}{{ $page := . }}
     <li class="tl-row{{ if eq .File.UniqueID ($s.Get "feat") }} is-featured{{ end }}" data-state="{{ $st }}" data-format="{{ $c.format }}" data-city="{{ $c.city }}"{{ with $c.end }} data-end="{{ . }}"{{ end }}>
       <p class="tl-date">
         {{- if $c.start }}
@@ -57,9 +57,7 @@
       <div class="tl-dot"><span class="tl-num">#{{ $c.number }}</span></div>
       <div class="tl-main">
         <div class="tl-thumb">
-          {{- if $c.photo }}
-          <img src="{{ printf "%s.webp" $c.photo | relURL }}" width="600" height="400" alt="{{ $c.photo_alt }}" title="{{ i18n "picture_by" }} {{ $c.photo_by }}" loading="lazy" decoding="async">
-          {{- else if $c.image }}
+          {{- if $c.image }}
           <img src="{{ printf "%s.webp" $c.image | relURL }}" width="480" height="480" alt="{{ $c.image_alt }}" loading="lazy" decoding="async">
           {{- else if not $c.plate }}
           <span aria-hidden="true">{{ i18n (printf "city_%s" $c.city) }}</span>
@@ -70,10 +68,18 @@
         <div class="tl-body">
           <div class="tl-label"><span class="tl-citynum">{{ i18n (printf "city_%s" $c.city) }} #{{ $c.number }}</span><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span>{{ partial "when.html" . }}</div>
           <h3><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>{{ index (split .Title ", ") 0 }}</a></h3>
-          <p class="tl-host">{{ $c.host | default $c.where }}</p>
+          {{ with $c.host }}<p class="tl-host">{{ i18n "hosted_at" }} {{ . }}</p>{{ else }}<p class="tl-host tl-host-where">{{ $c.where }}</p>{{ end }}
+          {{- with $c.thumbs }}
+          <ul class="tl-pics">
+            {{- range . }}
+            <li><img src="{{ printf "events/%s/pictures/%s.webp" $page.Params.event . | relURL }}" width="600" height="400" alt="" loading="lazy" decoding="async"></li>
+            {{- end }}
+            <li class="tl-pics-all"><a href="{{ $page.RelPermalink }}#pictures">{{ i18n "pictures_all" }}</a></li>
+          </ul>
+          {{- end }}
           <p class="tl-status">{{ $c.status }}</p>
         </div>
-        <p class="tl-meta">{{ $c.where }}{{ if $c.photo }}<small>{{ i18n "picture_by" }} {{ $c.photo_by }}</small>{{ end }}</p>
+        <p class="tl-meta">{{ $c.where }}{{ if $c.thumbs }}<small>{{ i18n "picture_by" }} {{ $c.photo_by }}</small>{{ end }}</p>
         <p class="tl-right"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span> →</p>
       </div>
     </li>

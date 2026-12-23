@@ -12,8 +12,7 @@ card:
   format: "conversation"
   number: 1
   host: "EBCONT"
-  photo: "events/vienna-conversation/pictures/524"
-  photo_alt: "Viele Gäste heben die Hand."
+  thumbs: ["524", "539", "610", "562"]
   photo_by: "Dmytro Hlotenko"
   date: "2026-12-22"
   start: "2026-12-22T17:00:00+01:00"
@@ -133,9 +132,57 @@ voices:
           de: "Machen Sie mit: teilnehmen, sprechen oder Gastgeber sein. Linda Mohamed und Daniel Baumgartner, claudecommunity.at."
   posts_note: "Sie haben über den Abend geschrieben? [Schicken Sie uns den Link](mailto:letstalk@lindamohamed.com?subject=Mein%20Beitrag%20zur%20Conversation), dann nehmen wir ihn hier auf."
 
-format_link:
+outcome:
   heading: "Was dabei herausgekommen ist"
-  text: "42 Personen haben eingecheckt, rund 10 weitere kamen spontan ohne Anmeldung dazu. Die letzte Runde war ein Open Mic: Wer wollte, erzählte, woran er oder sie arbeitet, wo Unterstützung fehlt, oder stellte eine Frage, und der Raum antwortete. Für welche Vorträge der Raum gestimmt hat, was gefragt war und was sich die Gäste gewünscht haben: Das steht auf der Seite des Formats, zusammen mit der Agenda und allen Unterlagen."
+  text: "42 Personen haben eingecheckt, rund 10 weitere kamen spontan ohne Anmeldung dazu. Die letzte Runde war ein Open Mic: Wer wollte, erzählte, woran er oder sie arbeitet, wo Unterstützung fehlt, oder stellte eine Frage, und der Raum antwortete. Der Rest stammt vom Abend und aus den Anmeldungen. Ohne Namen."
+  blocks:
+    - heading: "Vorträge, für die Sie kommen würden"
+      text: "Aus den eingereichten Vorträgen jene, die der Raum am häufigsten gewählt hat. Titel auf Englisch."
+      plain: true
+      max: 10
+      bars:
+        - { label: "Running a company alone with a team of Claude agents", value: 9 }
+        - { label: "Four ways to split work across agents, measured on cost", value: 6 }
+        - { label: "Loop engineering: when to let an agent run and when to step in", value: 6 }
+        - { label: "Spending real money on AI: where is the business value?", value: 6 }
+        - { label: "Local models first, cloud when needed: a hybrid approach", value: 5 }
+        - { label: "Many agent-built worlds fused into one (live demos)", value: 5 }
+        - { label: "After the first working app: judgment, ownership and maintenance", value: 5 }
+    - heading: "Themen, nach denen Sie gefragt haben"
+      text: "Aus 67 Anmeldungen auf Luma, ein Thema pro Person, von uns gruppiert."
+      max: 22
+      bars:
+        - { label: "Täglicher Workflow", value: 22 }
+        - { label: "Agenten", value: 18 }
+        - { label: "Mehr als Code", value: 10 }
+        - { label: "Was ist neu", value: 10 }
+        - { label: "Einstieg oder Allgemeines", value: 7 }
+  topics:
+    heading: "Worüber wir gesprochen haben"
+    text: "Die Gruppen haben in jeder Runde gewechselt, deshalb gehört das dem ganzen Raum und nicht einer Gruppe. Es kommt aus unseren Notizen, den Zusammenfassungen und den Anmeldungen."
+    items:
+      - "Mit mehreren Agenten arbeiten"
+      - "Täglicher Workflow und Kontext"
+      - "Skills, Hooks und MCP"
+      - "Kosten und Limits"
+      - "Forschung und Studium"
+      - "Verschiedene Lerntypen"
+      - "Prototypen und Automatisierung"
+      - "Der Einstieg"
+  wishes:
+    heading: "Was Sie sich noch gewünscht haben"
+    items:
+      - { icon: "speech", text: "Eine Community auf Discord" }
+      - { icon: "bulb", text: "Wie bekommt man Expertise?" }
+      - { icon: "book", text: "Themen im Detail" }
+      - { icon: "flag", text: "Events mit klarem Fokus" }
+      - { icon: "people", text: "Kleine Gruppen" }
+      - { icon: "share", text: "Andere kennenlernen" }
+    note: "Es gab noch mehr Wünsche. Wir nehmen sie in die nächsten Events auf."
+
+format_link:
+  heading: "Möchten Sie selbst eine Conversation veranstalten?"
+  text: "Wie das Format funktioniert, der Ablauf dieses Abends als Vorlage und alle Unterlagen stehen auf der Seite des Formats."
   label: "Das Format Conversation"
   page: "/vienna-conversation"
 

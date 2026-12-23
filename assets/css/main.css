@@ -1943,3 +1943,19 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .talk-speaker span span { display: block; color: var(--muted); font-size: 0.92rem; }
 @media (max-width: 900px) { .hero-plate-side { order: -1; max-width: 240px; justify-self: start; } }
 @media (max-width: 780px) { .talk-cards { grid-template-columns: 1fr; } }
+
+/* Timeline: "Hosted at" under the title, and a line of small pictures. */
+.tl-host { display: block; margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+.tl-pics { list-style: none; margin: 8px 0 2px; padding: 0; display: flex; gap: 6px; align-items: stretch; position: relative; z-index: 1; }
+.tl-pics li { flex: none; width: 66px; height: 44px; border-radius: 6px; overflow: hidden; }
+.tl-pics img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tl-pics .tl-pics-all { width: auto; }
+.tl-pics-all a { display: grid; place-items: center; height: 100%; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font-size: 0.82rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.tl-pics-all a:hover { border-color: var(--fg); }
+.tl-row[data-state="past"] .tl-pics-all a { color: var(--fg); }
+.section-tight { padding-top: 0; }
+@media (max-width: 900px) { .tl-pics li { width: 48px; height: 34px; } .tl-pics-all a { padding: 0 8px; font-size: 0.76rem; } }
+.tl-host-where { display: none; }
+.is-featured .tl-host-where { display: block; }
+.tl-pics { flex-wrap: wrap; }
+@media (max-width: 900px) { .tl-pics li:nth-child(4):not(.tl-pics-all) { display: none; } .tl-pics .tl-pics-all { height: 34px; } }

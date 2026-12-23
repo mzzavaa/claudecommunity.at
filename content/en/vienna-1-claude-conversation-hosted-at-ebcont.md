@@ -12,8 +12,7 @@ card:
   format: "conversation"
   number: 1
   host: "EBCONT"
-  photo: "events/vienna-conversation/pictures/524"
-  photo_alt: "Many guests raise their hands."
+  thumbs: ["524", "539", "610", "562"]
   photo_by: "Dmytro Hlotenko"
   date: "2026-12-22"
   start: "2026-12-22T17:00:00+01:00"
@@ -129,9 +128,57 @@ voices:
           de: "Machen Sie mit: teilnehmen, sprechen oder Gastgeber sein. Linda Mohamed und Daniel Baumgartner, claudecommunity.at."
   posts_note: "You posted about the evening? [Send us the link](mailto:letstalk@lindamohamed.com?subject=My%20post%20about%20the%20Conversation) and we add it here."
 
-format_link:
+outcome:
   heading: "What came out of it"
-  text: "42 people checked in and about 10 more walked in without a registration. The last round was an open mic: anyone could say what they are working on, where they need support, or ask a question, and the room answered. Which talks the room voted for, what people asked for and what they wished for: it is on the page of the format, together with the agenda and all handouts."
+  text: "42 people checked in and about 10 more walked in without a registration. The last round was an open mic: anyone could say what they are working on, where they need support, or ask a question, and the room answered. The rest is from the evening and from the registrations. No names."
+  blocks:
+    - heading: "Talks you would come for"
+      text: "From the submitted talks, the ones the room picked most often."
+      plain: true
+      max: 10
+      bars:
+        - { label: "Running a company alone with a team of Claude agents", value: 9 }
+        - { label: "Four ways to split work across agents, measured on cost", value: 6 }
+        - { label: "Loop engineering: when to let an agent run and when to step in", value: 6 }
+        - { label: "Spending real money on AI: where is the business value?", value: 6 }
+        - { label: "Local models first, cloud when needed: a hybrid approach", value: 5 }
+        - { label: "Many agent-built worlds fused into one (live demos)", value: 5 }
+        - { label: "After the first working app: judgment, ownership and maintenance", value: 5 }
+    - heading: "Topics you asked for"
+      text: "From 67 registrations on Luma, one topic per person, grouped by us."
+      max: 22
+      bars:
+        - { label: "Daily workflow", value: 22 }
+        - { label: "Agents", value: 18 }
+        - { label: "Beyond code", value: 10 }
+        - { label: "What is new", value: 10 }
+        - { label: "Getting started, or something general", value: 7 }
+  topics:
+    heading: "What we talked about"
+    text: "The groups changed every round, so this belongs to the whole room and not to one group. It comes from our notes, the recaps and the registrations."
+    items:
+      - "Working with several agents"
+      - "Daily workflow and context"
+      - "Skills, hooks and MCP"
+      - "Cost and limits"
+      - "Research and studying"
+      - "Different ways of learning"
+      - "Prototypes and automation"
+      - "Getting started"
+  wishes:
+    heading: "What else you wished for"
+    items:
+      - { icon: "speech", text: "A Discord community" }
+      - { icon: "bulb", text: "How do you get expertise?" }
+      - { icon: "book", text: "Deep dives" }
+      - { icon: "flag", text: "Focused events" }
+      - { icon: "people", text: "Small groups" }
+      - { icon: "share", text: "Connect with others" }
+    note: "There were more wishes. We will work them into the upcoming events."
+
+format_link:
+  heading: "Want to run a Conversation yourself?"
+  text: "How the format works, the agenda of this evening as a template, and all handouts are on the page of the format."
   label: "The Conversation format"
   page: "/vienna-conversation"
 

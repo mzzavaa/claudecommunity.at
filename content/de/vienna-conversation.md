@@ -46,54 +46,6 @@ how:
       title: "Open Mic"
       text: "Woran arbeiten Sie, wo brauchen Sie Unterstützung, was ist Ihre Frage? Der Raum antwortet."
 
-outcome:
-  heading: "Was beim ersten Mal herausgekommen ist"
-  text: "Vom Abend am 22. Dezember 2026 und aus den Anmeldungen. Ohne Namen."
-  blocks:
-    - heading: "Vorträge, für die Sie kommen würden"
-      text: "Aus den eingereichten Vorträgen jene, die der Raum am häufigsten gewählt hat. Titel auf Englisch."
-      plain: true
-      max: 10
-      bars:
-        - { label: "Running a company alone with a team of Claude agents", value: 9 }
-        - { label: "Four ways to split work across agents, measured on cost", value: 6 }
-        - { label: "Loop engineering: when to let an agent run and when to step in", value: 6 }
-        - { label: "Spending real money on AI: where is the business value?", value: 6 }
-        - { label: "Local models first, cloud when needed: a hybrid approach", value: 5 }
-        - { label: "Many agent-built worlds fused into one (live demos)", value: 5 }
-        - { label: "After the first working app: judgment, ownership and maintenance", value: 5 }
-    - heading: "Themen, nach denen Sie gefragt haben"
-      text: "Aus 67 Anmeldungen auf Luma, ein Thema pro Person, von uns gruppiert."
-      max: 22
-      bars:
-        - { label: "Täglicher Workflow", value: 22 }
-        - { label: "Agenten", value: 18 }
-        - { label: "Mehr als Code", value: 10 }
-        - { label: "Was ist neu", value: 10 }
-        - { label: "Einstieg oder Allgemeines", value: 7 }
-  topics:
-    heading: "Worüber wir gesprochen haben"
-    text: "Die Gruppen haben in jeder Runde gewechselt, deshalb gehört das dem ganzen Raum und nicht einer Gruppe. Es kommt aus unseren Notizen, den Zusammenfassungen und den Anmeldungen."
-    items:
-      - "Mit mehreren Agenten arbeiten"
-      - "Täglicher Workflow und Kontext"
-      - "Skills, Hooks und MCP"
-      - "Kosten und Limits"
-      - "Forschung und Studium"
-      - "Verschiedene Lerntypen"
-      - "Prototypen und Automatisierung"
-      - "Der Einstieg"
-  wishes:
-    heading: "Was Sie sich noch gewünscht haben"
-    items:
-      - { icon: "speech", text: "Eine Community auf Discord" }
-      - { icon: "bulb", text: "Wie bekommt man Expertise?" }
-      - { icon: "book", text: "Themen im Detail" }
-      - { icon: "flag", text: "Events mit klarem Fokus" }
-      - { icon: "people", text: "Kleine Gruppen" }
-      - { icon: "share", text: "Andere kennenlernen" }
-    note: "Es gab noch mehr Wünsche. Wir nehmen sie in die nächsten Events auf."
-
 agenda:
   heading: "Agenda"
   text: "Der Plan unseres ersten Abends, als Vorlage. Klicken Sie auf einen Teil, um zu sehen, wie er funktioniert."

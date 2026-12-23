@@ -318,15 +318,16 @@
 </section>
 {{- end }}
 
-{{- /* What came out of it lives on the page of the format -------------------- */}}
+{{- /* What came out of it (front matter `outcome`), then the way to the format page. */}}
+{{- partial "outcome.html" $p.outcome }}
 {{- with $p.format_link }}
 {{- $f := site.GetPage .page }}
-<section class="section" aria-labelledby="outcome-link-title">
+<section class="section section-tight" aria-labelledby="format-link-title">
   <div class="container">
     <div class="prose">
-      <h2 id="outcome-link-title">{{ .heading }}</h2>
+      <h2 id="format-link-title">{{ .heading }}</h2>
       <p class="lead">{{ .text }}</p>
-      <p class="button-row"><a class="button button-primary" href="{{ $f.RelPermalink }}#outcome">{{ .heading }}</a><a class="button button-secondary" href="{{ $f.RelPermalink }}#resources">{{ i18n "handouts" }}</a></p>
+      <p class="button-row"><a class="button button-primary" href="{{ $f.RelPermalink }}">{{ .label }}</a><a class="button button-secondary" href="{{ $f.RelPermalink }}#resources">{{ i18n "handouts" }}</a></p>
     </div>
   </div>
 </section>
