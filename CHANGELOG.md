@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.22  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- "A new format?" tile: the bulb is centered and larger, the two links are
+  centered under it.
+
 ## v8.21  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Start page: "A new format?" is a tile of the same size and frame as the five
