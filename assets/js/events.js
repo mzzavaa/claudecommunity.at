@@ -27,6 +27,8 @@
     var paint = function () {
       if (!map) return;
       [].forEach.call(map.querySelectorAll('[data-city]'), function (a) { a.classList.toggle('is-selected', a.dataset.city === pick); });
+      var on = map.querySelector('.amap-dot.is-selected');
+      [].forEach.call(map.querySelectorAll('.amap-land'), function (l) { l.classList.toggle('is-on', !!on && l.dataset.land === on.dataset.land); });
       [].forEach.call(map.querySelectorAll('[data-city-note]'), function (n) { n.hidden = n.dataset.cityNote !== pick; });
     };
     var fits = function (r) { return (!pick || r.dataset.city === pick) && !menus.some(function (m) { return m.value && r.dataset[m.dataset.filter] !== m.value; }); };

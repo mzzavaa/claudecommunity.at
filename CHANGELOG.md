@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.12  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- The map shows the nine states (Bundesländer): tinted where a city is,
+  stronger for the state of the chosen city.
+
 ## v8.11  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - A map of Austria above the events, on the start page and the events page.
