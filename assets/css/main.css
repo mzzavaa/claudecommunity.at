@@ -2059,3 +2059,9 @@ div.amap-note p:last-child { margin-bottom: 0; }
 
 /* City page: only the selected city has its name on the map. */
 .city-hero .amap-dot:not(.is-selected) text, .city-hero .amap-dot:not(.is-selected) .amap-lead { display: none; }
+
+/* The header is in its final shape before the first paint: the class "js-nav"
+   is set by the inline script in the head, so the menu on the phone never
+   shows open for a moment and the two buttons do not pop in. */
+.js-nav .theme-toggle[hidden] { display: inline-flex !important; }
+@media (max-width: 1100px) { .js-nav .nav-toggle[hidden] { display: inline-block !important; } }
