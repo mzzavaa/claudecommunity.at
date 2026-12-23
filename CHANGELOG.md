@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v7.4  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Start page, "The formats": a sixth box, "A new format?", with an email link
+  and a link to book a call with Linda.
+
 ## v7.3  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Meetup evening in the right order: 17:55 short introduction to the

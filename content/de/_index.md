@@ -81,6 +81,12 @@ community:
   more: "Mehr über die Claude Community"
   formats_heading: "Die Formate"
   formats_more: "Alle Formate"
+  idea:
+    title: "Ein neues Format?"
+    text: "Sie haben eine Idee für eine andere Art von Event."
+    mail_label: "E-Mail schreiben"
+    call_label: "Gespräch mit Linda buchen"
+    subject: "Eine Idee für ein neues Eventformat"
 
 organizer:
   heading: "Organisationsteam"

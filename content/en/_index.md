@@ -84,6 +84,12 @@ community:
   more: "About the Claude Community"
   formats_heading: "The formats"
   formats_more: "All formats"
+  idea:
+    title: "A new format?"
+    text: "You have an idea for another kind of event."
+    mail_label: "Email us"
+    call_label: "Book a call with Linda"
+    subject: "An idea for a new event format"
 
 organizer:
   heading: "Organizers"
