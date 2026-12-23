@@ -68,3 +68,31 @@
   var target = location.hash.indexOf('#slide-') === 0 && document.getElementById(location.hash.slice(1));
   if (target) go(Array.prototype.indexOf.call(track.children, target));
 })();
+
+// 3. A carousel of square slides (a LinkedIn post): previous, next, a counter,
+// arrow keys and swiping. Works as a plain scrolling row without JavaScript.
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-carousel]'), function (box) {
+    var track = box.querySelector('.carousel-track');
+    var bar = box.querySelector('.carousel-bar');
+    var current = box.querySelector('[data-carousel-current]');
+    var prev = box.querySelector('.carousel-prev');
+    var next = box.querySelector('.carousel-next');
+    var total = track.children.length;
+    var index = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+    var show = function () { var i = index(); current.textContent = i + 1; prev.disabled = i === 0; next.disabled = i === total - 1; };
+    var go = function (i) {
+      i = Math.max(0, Math.min(total - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+    };
+    bar.hidden = false;
+    show();
+    prev.addEventListener('click', function () { go(index() - 1); });
+    next.addEventListener('click', function () { go(index() + 1); });
+    track.addEventListener('scroll', show, { passive: true });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
+    });
+  });
+})();

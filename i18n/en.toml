@@ -106,3 +106,5 @@ events_all_tab = "All events"
 filter_state = "State"
 date_short = "2 Jan 2006"
 date_day_month = "2 January"
+
+post_open = "Open the post on LinkedIn"

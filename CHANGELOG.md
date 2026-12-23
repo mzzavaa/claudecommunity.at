@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v5.7 Recap opens with pictures (December 23, 2026)
+
+- A past event now opens with three pictures of the evening next to the title, the facts in one small box, and the numbers of the evening (checked in, walk-ins, guest rating, pictures) in a row below.
+- "What the community said": one longer guest quote from the Luma feedback, shown first.
+- The LinkedIn post is shown with its text and all seven slides in a slider (arrows, swipe, arrow keys), with a button to the post.
+
 ## v5.6  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Pictures of the Conversation: nothing is printed on the pictures any more. The

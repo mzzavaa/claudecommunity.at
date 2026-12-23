@@ -13,8 +13,15 @@
 {{- $base := printf "events/%s" $key }}
 {{- $prompts := site.GetPage (i18n "prompts_path") }}
 
-<section class="page-hero event-hero" aria-labelledby="event-title">
-  <div class="container">
+{{- /* A past event (front matter `recap`) opens with pictures, the facts in one
+     small box and the numbers of the evening. An upcoming event keeps the
+     plain hero with one box per fact. */}}
+{{- $past := $p.recap }}
+{{- $pics0 := dict }}
+{{- if $p.hero_pictures }}{{ $pics0 = index hugo.Data.events (printf "%s-pictures" $key) }}{{ end }}
+<section class="page-hero event-hero{{ if $past }} event-hero-past{{ end }}" aria-labelledby="event-title">
+  <div class="container{{ if and $past $p.hero_pictures }} hero-split{{ end }}">
+    <div class="hero-text">
     {{- with $p.kicker }}
     <p class="kicker">{{ . }}</p>
     {{- end }}
@@ -48,6 +55,45 @@
       <a class="button button-secondary" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>
       {{- end }}
     </p>
+    {{- if $past }}
+    <ul class="event-facts event-facts-box">
+      {{- range $p.facts }}
+      <li>
+        {{ partial "icon.html" .icon }}
+        <div>
+          <h2>{{ .label }}</h2>
+          <p>{{ .text | markdownify }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    </div>
+    {{- if and $past $p.hero_pictures }}
+    {{- $lang := .Language.Lang }}
+    <figure class="hero-shots">
+      <div class="hero-shots-grid">
+        {{- range $i, $n := $p.hero_pictures }}
+        {{- range where $pics0.pictures "n" $n }}
+        <a href="#pictures"><img src="{{ printf "%s/pictures/%v.%s" $base .n (cond (eq $i 0) "jpg" "webp") | relURL }}" width="{{ .w }}" height="{{ .h }}" alt="{{ index . $lang }}" decoding="async"{{ if eq $i 0 }} fetchpriority="high"{{ end }}></a>
+        {{- end }}
+        {{- end }}
+      </div>
+      <figcaption>{{ i18n "picture_by" }} <a href="{{ $pics0.photographer.url }}" target="_blank">{{ $pics0.photographer.name }}</a></figcaption>
+    </figure>
+    {{- end }}
+  </div>
+  {{- with $p.highlights }}
+  <div class="container">
+    <ul class="hero-numbers">
+      {{- range . }}
+      <li>{{ with .href }}<a href="{{ . }}">{{ end }}<strong>{{ .value }}</strong><span>{{ .label }}</span>{{ with .href }}</a>{{ end }}</li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+  {{- if not $past }}
+  <div class="container">
     <ul class="event-facts">
       {{- range $p.facts }}
       <li>
@@ -60,6 +106,7 @@
       {{- end }}
     </ul>
   </div>
+  {{- end }}
 </section>
 
 {{- /* Looking back: a past event says thank you (front matter `recap`) ------- */}}
@@ -107,16 +154,43 @@
     </div>
     <ul class="voices">
       {{- range .quotes }}
-      <li><figure><blockquote{{ with .lang }} lang="{{ . }}"{{ end }}><p>{{ .text }}</p></blockquote><figcaption>{{ .from }}</figcaption></figure></li>
+      <li{{ if .long }} class="voice-long"{{ end }}><figure><blockquote{{ with .lang }} lang="{{ . }}"{{ end }}><p>{{ .text }}</p></blockquote><figcaption>{{ .from }}</figcaption></figure></li>
       {{- end }}
     </ul>
     {{- with .posts }}
     <h3 class="voices-posts-title">{{ $p.voices.posts_heading }}</h3>
+    {{- $lang := $.Language.Lang }}
+    {{- range . }}
+    {{- if .slides }}
+    {{- $post := . }}
+    <article class="post-card">
+      <div class="post-body">
+        <p class="post-by">{{ partial "icon.html" "linkedin" }}<span><strong>{{ .by }}</strong><span>{{ .date }}</span></span></p>
+        <div class="post-text" lang="en">{{ .text | markdownify }}</div>
+        <p class="button-row"><a class="button button-primary" href="{{ .url }}" target="_blank">{{ i18n "post_open" }}</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <ol class="carousel-track" tabindex="0" aria-label="{{ .title }}">
+          {{- range $i, $alt := .slides }}
+          <li><img src="{{ printf "%s/%s/%02d.webp" $base $post.dir (add $i 1) | relURL }}" width="1000" height="1000" alt="{{ i18n "slide" }} {{ add $i 1 }}: {{ index $alt $lang }}"{{ if gt $i 0 }} loading="lazy"{{ end }} decoding="async"></li>
+          {{- end }}
+        </ol>
+        <div class="carousel-bar" hidden>
+          <button class="carousel-prev" type="button" aria-label="{{ i18n "slides_prev" }}">{{ partial "icon.html" "chevron" }}</button>
+          <span class="carousel-count" aria-live="polite"><span data-carousel-current>1</span> / {{ len .slides }}</span>
+          <button class="carousel-next" type="button" aria-label="{{ i18n "slides_next" }}">{{ partial "icon.html" "chevron" }}</button>
+        </div>
+      </div>
+    </article>
+    {{- end }}
+    {{- end }}
+    {{- with where . "slides" nil }}
     <ul class="voices-posts">
       {{- range . }}
       <li><a href="{{ .url }}" target="_blank">{{ partial "icon.html" "linkedin" }}<span><strong lang="en">{{ .title }}</strong><span>{{ .by }}</span></span></a></li>
       {{- end }}
     </ul>
+    {{- end }}
     {{- end }}
     {{- with .posts_note }}
     <p class="note prose">{{ . | markdownify }}</p>
