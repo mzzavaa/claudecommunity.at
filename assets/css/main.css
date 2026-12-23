@@ -2065,3 +2065,8 @@ div.amap-note p:last-child { margin-bottom: 0; }
    shows open for a moment and the two buttons do not pop in. */
 .js-nav .theme-toggle[hidden] { display: inline-flex !important; }
 @media (max-width: 1100px) { .js-nav .nav-toggle[hidden] { display: inline-block !important; } }
+
+/* Portraits are always circles: the picture never gets squeezed by the text
+   beside it, on any screen. */
+.avatar, .ambassador-photo { aspect-ratio: 1; max-width: none; flex: none; }
+picture:has(> .avatar) { flex: none; display: block; }

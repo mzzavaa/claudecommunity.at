@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.18  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Portraits are circles everywhere. The speaker picture on the January page
+  was squeezed into an oval on the phone.
+
 ## v8.17  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Header: the menu on the phone no longer shows as an open list for a moment
