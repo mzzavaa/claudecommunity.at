@@ -2046,3 +2046,9 @@ div.amap-note p:last-child { margin-bottom: 0; }
 .amap-land.is-active { fill: color-mix(in srgb, var(--terracotta) 30%, transparent); }
 .amap-land.is-on { fill: color-mix(in srgb, var(--muted) 50%, transparent); }
 .amap-land.is-active.is-on { fill: color-mix(in srgb, var(--terracotta) 62%, transparent); }
+
+/* City names on the map on small screens too. */
+@media (max-width: 760px) {
+  .amap-dot text { display: block; font-size: 21px; }
+  .amap-dot.is-selected text { font-size: 23px; }
+}

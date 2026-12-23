@@ -1,5 +1,9 @@
 # claudecommunity.at
 
+## v8.13  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- The map shows the city names on the phone too.
+
 ## v8.12  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - The map shows the nine states (Bundesländer): tinted where a city is,
