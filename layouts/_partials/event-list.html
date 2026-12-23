@@ -68,8 +68,8 @@
         </div>
         <div class="tl-body">
           <div class="tl-label"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span>{{ partial "when.html" . }}</div>
-          <h3><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>{{ index (split .Title ", ") 0 }} #{{ $c.number }}</a></h3>
-          {{ with $c.host }}<p class="tl-host">{{ i18n "hosted_at" }} {{ . }}</p>{{ else }}<p class="tl-host tl-host-where">{{ $c.where }}</p>{{ end }}
+          <h3><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>{{ index (split .Title ", ") 0 }}</a></h3>
+          {{ with $c.host }}<p class="tl-host">{{ i18n "hosted_at" }} {{ . }}</p>{{ end }}
           {{- with $c.thumbs }}
           <ul class="tl-pics">
             {{- range . }}
@@ -80,7 +80,7 @@
           {{- end }}
           <p class="tl-status">{{ $c.status }}</p>
         </div>
-        <p class="tl-meta">{{ $c.place | default $c.where }}</p>
+        <p class="tl-meta">{{ i18n (printf "city_%s" $c.city) }} #{{ $c.number }}</p>
         <p class="tl-right"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span> →</p>
       </div>
     </li>

@@ -1986,3 +1986,6 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .home-cities p { margin: 0; }
 .home-cities strong { font-weight: 600; color: var(--muted); margin-right: 6px; }
 .home-cities .button { min-height: 40px; padding: 7px 18px; font-size: 0.95rem; }
+
+/* Timeline: city and its number in one place, also in the large row. */
+.is-featured .tl-meta { display: block; grid-column: 2; margin: 0; }
