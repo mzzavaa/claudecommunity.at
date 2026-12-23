@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v6.4  ·  December 23, 2026
+Newsletter page. Source: Linda, December 23, 2026.
+- Newsletter: the top shows what you get (new events first, recaps, community
+  projects) next to the sign-up box. The fields appear by themselves as soon
+  as a person moves or touches the page. "How it works" is three steps.
+
 ## v6.3  ·  December 23, 2026
 Support banner, header, footer. Source: Linda, December 23, 2026.
 - Every page ends with "Be part of it" above the footer: six ways to
