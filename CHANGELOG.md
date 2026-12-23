@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.10  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Events timeline: the January host shows as "Hosted at RBI". The page title
+  and address keep the full name.
+
 ## v8.9  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Events timeline: the city and its number stand together ("Vienna #1"), the

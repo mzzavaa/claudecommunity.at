@@ -12,7 +12,7 @@ card:
   city: "vienna"
   format: "meetup"
   number: 2
-  host: "Raiffeisen Bank International"
+  host: "RBI"
   date: "2027-01-21"
   start: "2027-01-21T17:00:00+01:00"
   end: "2027-01-21T22:00:00+01:00"
