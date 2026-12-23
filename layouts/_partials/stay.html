@@ -1,0 +1,11 @@
+{{- /* Two short ways to stay in touch: newsletter and community projects. */}}
+<section class="section section-tint" aria-labelledby="stay-title">
+  <div class="container">
+    <h2 id="stay-title">{{ i18n "stay_heading" }}</h2>
+    <p>{{ i18n "stay_text" }}</p>
+    <p class="button-row">
+      {{- with site.GetPage (i18n "newsletter_path") }}<a class="button button-primary" href="{{ .RelPermalink }}">{{ i18n "stay_newsletter" }}</a>{{ end }}
+      {{- with site.GetPage (i18n "projects_path") }}<a class="button button-secondary" href="{{ .RelPermalink }}">{{ i18n "stay_projects" }}</a>{{ end }}
+    </p>
+  </div>
+</section>

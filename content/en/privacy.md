@@ -82,6 +82,18 @@ If you write to me, for example with a question or about hosting a meetup, your 
 
 Legal basis: Art. 6(1)(b) GDPR where it concerns a contract or pre-contractual steps, otherwise Art. 6(1)(f) GDPR.
 
+## Newsletter {#newsletter}
+
+If you sign up for the newsletter, your name, email address and, if you choose one, your city are sent to Kajabi, the service that runs lindamohamed.com and this mailing list. This website itself stores nothing, and nothing is sent before you press "Subscribe". Kajabi may ask you to tick "I'm not a robot", a check by Google (reCAPTCHA) that loads on that page. You then get an email with a link, and you are on the list only after you click it.
+
+Legal basis: your consent, Art. 6(1)(a) GDPR. You can withdraw it at any time with the link in every email or by writing to me. Your data is kept until you unsubscribe. Kajabi is based in the United States and processes the data under its [privacy policy](https://kajabi.com/policies/privacy).
+
+## Sharing a project or an event {#projects}
+
+The form for projects and events goes to Kajabi in the same way, including the check and the email you confirm. I use what you enter to review the project and to answer you. Published is only what the project page needs, after you have seen it: never your name, your email address or your answer about security, unless you enter names under "Names we may show as the makers".
+
+Legal basis: your consent, Art. 6(1)(a) GDPR. Write to me to have an entry or a page deleted. Entries are kept only as long as the review needs them.
+
 ## Registering for meetups on Luma
 
 Meetups are published on Luma, and registration happens there. Luma is a separate service. Anything you enter there is processed by Luma under its own terms. What happens on this website is only the click on the link.

@@ -1,0 +1,13 @@
+---
+title: "Community projects"
+translationKey: "projects"
+layout: "projects"
+description: "What people in the Claude Community Austria build with Claude. Every project is reviewed by a person before it gets a page."
+kicker: "Claude Community Austria"
+lead: "What people in the community build with Claude."
+share: "Share a project or an event"
+list_heading: "Projects"
+none: "The first projects are still to come. Yours can be the first."
+how_heading: "How a project gets here"
+how: ["You share it with a short form and confirm your email.", "One of us reviews it, also for security.", "It gets its own short page, and you see it before it is published."]
+---
