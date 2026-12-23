@@ -107,3 +107,5 @@ events_all_tab = "Alle Events"
 filter_state = "Status"
 date_short = "2. Jan 2006"
 date_day_month = "2. January"
+
+post_open = "Beitrag auf LinkedIn öffnen"

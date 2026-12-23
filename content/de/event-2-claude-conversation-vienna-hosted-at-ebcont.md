@@ -27,15 +27,23 @@ card:
 kicker: "Event #2 · Conversation · Dienstag, 22. Dezember 2026 · Wien"
 lead: "Das erste Event der Claude Community in Wien war eine Conversation. Keine Vorträge, keine Bühne: die Menschen, die in dieser Stadt mit Claude arbeiten, in einem Raum."
 
+hero_pictures: ["524", "610", "454"]
+highlights:
+  - value: "42"
+    label: "Personen eingecheckt"
+  - value: "rund 10"
+    label: "kamen spontan ohne Anmeldung dazu"
+  - value: "4,8 / 5"
+    label: "Bewertung der Gäste auf Luma"
+    href: "#voices"
+  - value: "91"
+    label: "Fotos vom Abend"
+    href: "#pictures"
+
 recap:
   kicker: "Rückblick"
   heading: "Danke fürs Kommen"
   text: "Der erste Abend der Claude Community in Wien liegt hinter uns. Danke an alle, die gekommen sind, in den Gruppen mitgemacht und erzählt haben, wie sie mit Claude arbeiten."
-  stats:
-    - value: "42"
-      label: "Personen eingecheckt"
-    - value: "rund 10"
-      label: "kamen spontan ohne Anmeldung dazu"
   highlight:
     heading: "Open Mic"
     text: "In der letzten Runde konnten alle ans Mikrofon: woran sie arbeiten, wo sie Unterstützung brauchen, oder mit einer Frage. Der Raum hat gern geantwortet, und Menschen, die sich kennen sollten, haben sich gefunden. Wir hatten anonyme Fragen vorbereitet und brauchten sie nicht: Alle haben direkt gefragt."
@@ -83,15 +91,16 @@ voices:
     value: "4,8 / 5"
     label: "Bewertung der Gäste auf Luma"
   quotes:
-    - text: "So viele leidenschaftliche Menschen, die in einem Raum zusammenkamen."
+    - text: "Es war eigentlich ziemlich schön. So viele leidenschaftliche Menschen, die in einem Raum zusammenkamen, mit Gelegenheiten zum Vernetzen und Fachvorträgen über Technik. Ich liebe es!"
       from: "Gast, auf Luma"
+      long: true
     - text: "The best local tech scenes [...] start with one well-run room."
       from: "Paul Breburda, auf LinkedIn"
       lang: "en"
     - text: "Loved the semi-structured format."
       from: "Gast, auf Luma"
       lang: "en"
-    - text: "Really cool event."
+    - text: "Really cool event. Thanks for organizing, Linda."
       from: "Gast, auf Luma"
       lang: "en"
     - text: "Thank you for that nice evening and arrangements."
@@ -100,8 +109,42 @@ voices:
   posts_heading: "Auf LinkedIn"
   posts:
     - title: "I reserved a table for 15. We are now at 70 registrations."
-      by: "Linda Mohamed, 22. Dezember 2026"
+      by: "Linda Mohamed"
+      date: "22. Dezember 2026, am Tag des Events"
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7541145682385104896/"
+      text: |
+        **I reserved a table for 15. We are now at 70 registrations.**
+
+        Today we kick off the Claude Community in Vienna. I get to do this as a Claude Ambassador, together with my co-organizer Daniel Baumgartner.
+
+        **What comes next**
+
+        - **January 21:** our first meetup, two talks about Claude Code at enterprise scale
+        - **February:** a hands-on workshop, the date is about to be fixed
+        - **Beyond Vienna:** we are already talking to people in Graz, Linz, Pinkafeld and Hartberg
+
+        **Be part of it**
+
+        - **Attend:** all events are free, on Luma
+        - **Speak:** first-time speakers are welcome
+        - **Host:** you have a room, in Vienna or in your city? Write to us
+        - **Help organize:** we are all volunteers and happy about more hands
+      dir: "post"
+      slides:
+        - en: "Linda Mohamed, Claude Community Ambassador, Vienna. Building the Claude Community in Austria."
+          de: "Linda Mohamed, Claude Community Ambassador, Wien. Sie baut die Claude Community in Österreich auf."
+        - en: "I reserved a table for 15 people. 70 registrations, drawn as 70 dots, 15 of them black."
+          de: "Ich habe einen Tisch für 15 Personen reserviert. 70 Anmeldungen als 70 Punkte, 15 davon schwarz."
+        - en: "Claude Community Vienna, Conversation, Tuesday, December 22, 5 pm."
+          de: "Claude Community Vienna, Conversation, Dienstag, 22. Dezember, 17 Uhr."
+        - en: "Thank you, EBCONT. Your spontaneous support made this possible."
+          de: "Danke, EBCONT. Die spontane Unterstützung hat das möglich gemacht."
+        - en: "Beyond Vienna: a map of Austria with Vienna, Linz, Graz, Hartberg and Pinkafeld. Your city next?"
+          de: "Über Wien hinaus: Österreichkarte mit Wien, Linz, Graz, Hartberg und Pinkafeld. Ihre Stadt als Nächste?"
+        - en: "What happens next: December 22 Conversation, January 21 Meetup, February Workshop."
+          de: "Wie es weitergeht: 22. Dezember Conversation, 21. Jänner Meetup, Februar Workshop."
+        - en: "Be part of it: attend, speak or host. Linda Mohamed and Daniel Baumgartner, claudecommunity.at."
+          de: "Machen Sie mit: teilnehmen, sprechen oder Gastgeber sein. Linda Mohamed und Daniel Baumgartner, claudecommunity.at."
   posts_note: "Sie haben über den Abend geschrieben? [Schicken Sie uns den Link](mailto:letstalk@lindamohamed.com?subject=Mein%20Beitrag%20zur%20Conversation), dann nehmen wir ihn hier auf."
 
 format_link:
