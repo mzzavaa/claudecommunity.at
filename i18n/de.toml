@@ -164,3 +164,6 @@ city_help = "Sie möchten in {{ .City }} mitorganisieren, Gastgeber sein oder vo
 city_help_button = "Linda schreiben"
 city_help_subject = "Claude Community in {{ .City }}"
 city_other = "Weitere Städte"
+
+hero_picture_alt = "Ein Moment aus der ersten Claude Conversation in Wien"
+picture_by_one = "Foto:"

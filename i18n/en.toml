@@ -163,3 +163,6 @@ city_help = "You want to help organize, host or speak in {{ .City }}? Write to L
 city_help_button = "Write to Linda"
 city_help_subject = "Claude Community in {{ .City }}"
 city_other = "Other cities"
+
+hero_picture_alt = "A moment from the first Claude Conversation in Vienna"
+picture_by_one = "Picture:"

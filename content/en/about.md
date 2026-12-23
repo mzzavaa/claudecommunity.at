@@ -1,6 +1,7 @@
 ---
 title: "About"
 translationKey: "about"
+hero_picture: "524"
 layout: "about"
 description: "What the Claude Community is, how to get involved, and who organizes Claude Community Austria in Vienna."
 lead: "Claude Community Austria, the community it belongs to, and who organizes it."

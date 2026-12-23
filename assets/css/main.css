@@ -2074,3 +2074,20 @@ picture:has(> .avatar) { flex: none; display: block; }
 /* Groups inside a long form. */
 .form-group { margin: 14px 0 -4px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 1.15rem; }
 .form-box form > .note + .form-row + .form-row + input + .form-group { margin-top: 6px; }
+
+/* Page headers: compact, no line under them, and a picture where the page has
+   one (front matter `hero_picture`). */
+.page-hero { padding: 26px 0 22px; border-bottom: 0; }
+.page-hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin-bottom: 0.25em; }
+.page-hero .lead { margin-bottom: 0; }
+.page-hero .kicker { margin-bottom: 0.4em; }
+.page-hero .button-row { margin-top: 18px; }
+.hero-pic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 250px); gap: 14px 48px; align-items: center; }
+.hero-pic-figure { margin: 0; }
+.hero-pic-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.hero-pic-figure figcaption { margin-top: 6px; font-size: 0.78rem; color: var(--muted); text-align: right; }
+@media (max-width: 760px) {
+  .page-hero { padding: 24px 0 22px; }
+  .hero-pic { grid-template-columns: 1fr; }
+  .hero-pic-figure img { aspect-ratio: 5 / 2; object-fit: cover; object-position: center 30%; }
+}

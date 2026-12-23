@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v8.20  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Page headers: lower, smaller title, no orange line. About, Speak, Projects,
+  Share a project, Formats, Ambassadors and Prompt cards carry a picture of
+  the first Conversation, with Dmytro Hlotenko named under it.
+
 ## v8.19  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Project form: for projects only. The question "A project or an event" and
