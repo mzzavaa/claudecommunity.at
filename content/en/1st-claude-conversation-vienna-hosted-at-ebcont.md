@@ -35,6 +35,9 @@ recap:
       label: "people checked in"
     - value: "about 10"
       label: "more walked in without a registration"
+  highlight:
+    heading: "Open mic"
+    text: "In the last round anyone could take the microphone: what they are working on, where they need support, or a question. The room was eager to answer, and people who should know each other found each other. We had prepared anonymous questions and did not need them: everyone asked directly."
   thanks:
     - icon: "camera"
       title: "[Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)"

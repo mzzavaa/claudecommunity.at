@@ -35,6 +35,9 @@ recap:
       label: "Personen eingecheckt"
     - value: "rund 10"
       label: "kamen spontan ohne Anmeldung dazu"
+  highlight:
+    heading: "Open Mic"
+    text: "In der letzten Runde konnten alle ans Mikrofon: woran sie arbeiten, wo sie Unterstützung brauchen, oder mit einer Frage. Der Raum hat gern geantwortet, und Menschen, die sich kennen sollten, haben sich gefunden. Wir hatten anonyme Fragen vorbereitet und brauchten sie nicht: Alle haben direkt gefragt."
   thanks:
     - icon: "camera"
       title: "[Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)"

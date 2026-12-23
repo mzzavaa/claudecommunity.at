@@ -75,6 +75,10 @@
         <li><strong>{{ .value }}</strong><span>{{ .label }}</span></li>
         {{- end }}
       </ul>
+      {{- with .highlight }}
+      <h3 class="recap-highlight">{{ .heading }}</h3>
+      <p>{{ .text }}</p>
+      {{- end }}
     </div>
     <ul class="recap-thanks">
       {{- range .thanks }}
