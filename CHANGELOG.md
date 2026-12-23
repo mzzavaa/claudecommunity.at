@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v8.26  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Start page is the page for Austria: the Austria plate in the hero, the six
+  cities as links under the next event, no "Vienna" tag in the header, texts
+  say Austria. The title stays on one line on wide screens.
+
 ## v8.25  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - About: a large picture of Linda and Daniel at the first Conversation at the

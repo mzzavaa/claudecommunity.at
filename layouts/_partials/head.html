@@ -3,7 +3,7 @@
 {{- $siteTitle := site.Title }}
 {{- $is404 := eq .Kind "404" }}
 {{- $title := printf "%s · %s" .Title $siteTitle }}
-{{- if .IsHome }}{{ $title = printf "%s · %s" $siteTitle (i18n "chapter_city") }}{{ end }}
+{{- if .IsHome }}{{ $title = $siteTitle }}{{ end }}
 {{- if $is404 }}{{ $title = printf "%s · %s" site.Params.notfound.title $siteTitle }}{{ end }}
 {{- $desc := .Description | default (i18n "site_description") }}
 <title>{{ $title }}</title>

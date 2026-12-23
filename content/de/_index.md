@@ -2,19 +2,19 @@
 # Startseite (Deutsch). Jede Sachaussage ist durch eine öffentliche Quelle
 # belegt; die Quellen stehen in README.md unter "Where the facts come from".
 title: "Claude Community Austria"
-description: "Community-geführte Claude-Meetups in Österreich, Start in Wien. Organisiert von Linda Mohamed und Daniel Baumgartner. Locations, Vortragende und Workshops gesucht."
+description: "Community-geführte Claude-Events in Österreich: bisher Wien und Bregenz, weitere Städte in Planung. Locations, Vortragende und Workshops gesucht."
 translationKey: "home"
 
 # Vorausgefüllte E-Mails für die Schaltflächen unten.
 mail:
   notify:
-    subject: "Benachrichtigung: Claude Community Wien"
-    body: "Bitte informieren Sie mich, sobald die Anmeldung zum ersten Claude Community Meetup in Wien offen ist."
+    subject: "Benachrichtigung: Claude Community Austria"
+    body: "Bitte informieren Sie mich, sobald die Anmeldung zum nächsten Event der Claude Community in Österreich offen ist."
   question:
-    subject: "Frage: Claude Community Wien"
+    subject: "Frage: Claude Community Austria"
 
 hero:
-  image_alt: "Claude-Community-Grafik für Wien: ein handgezeichneter Globus unter dem gebogenen Schriftzug Claude Community, darunter Vienna."
+  image_alt: "Claude-Community-Grafik für Österreich: ein handgezeichneter Globus unter dem gebogenen Schriftzug Claude Community, darunter Austria."
 
 strip:
   events_label: "Events in Österreich"
@@ -25,8 +25,8 @@ take_part:
   heading: "Drei Wege, mitzumachen"
   attend:
     title: "Teilnehmen"
-    text: "Alle Events in Wien in einer Liste. Öffnen Sie eines, um das Programm zu sehen und sich anzumelden."
-    register_label: "Events in Wien"
+    text: "Alle Events in Österreich in einer Liste. Öffnen Sie eines, um das Programm zu sehen und sich anzumelden."
+    register_label: "Events in Österreich"
     soon_text: "Der erste Termin steht noch nicht fest. Schreiben Sie eine kurze E-Mail, dann erhalten Sie eine Nachricht, sobald die Anmeldung offen ist."
     notify_label: "Benachrichtigung anfordern"
     global_text: "Events in anderen Städten:"
@@ -38,7 +38,7 @@ take_part:
     more: "So funktioniert das Vortragen"
   host:
     title: "Gastgeben"
-    text: "Wir suchen laufend Locations in Wien. Richten Sie ein Meetup in Ihrem Büro oder Ihrer Eventfläche aus, und zeigen Sie in einem kurzen Slot, wie Ihr Unternehmen Claude einsetzt, ohne Verkaufspräsentation."
+    text: "Wir suchen laufend Locations, in Wien und in jeder anderen Stadt. Richten Sie ein Meetup in Ihrem Büro oder Ihrer Eventfläche aus, und zeigen Sie in einem kurzen Slot, wie Ihr Unternehmen Claude einsetzt, ohne Verkaufspräsentation."
     button: "Termin zum Gastgeben buchen"
     more: "So wird ein Meetup vorbereitet"
 

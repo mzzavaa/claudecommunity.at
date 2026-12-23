@@ -2160,3 +2160,12 @@ picture:has(> .avatar) { flex: none; display: block; }
 .involved-cards { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 14px; }
 .involved-cards li { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); border-left: 4px solid var(--terracotta); }
 #austria .button-row { margin-top: 20px; }
+
+/* Start page hero: the page for Austria. The title stays on one line on wide
+   screens, and the cities are linked under the next event. */
+@media (min-width: 1101px) { .hero-event h1 { white-space: nowrap; font-size: clamp(2.3rem, 3.5vw, 3.5rem); } }
+.hero-cities { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; max-width: 620px; }
+.hero-cities a { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 5px 14px; border-radius: 999px; background: rgba(20, 20, 19, 0.1); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.hero-cities a:hover { background: rgba(20, 20, 19, 0.2); }
+.hero-cities .amap-key { background: transparent; border: 2px solid var(--ink); box-sizing: border-box; }
+.hero-cities .is-active .amap-key { background: var(--ink); }

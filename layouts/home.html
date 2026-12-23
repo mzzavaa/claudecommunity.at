@@ -40,19 +40,17 @@
         {{- end }}
         {{- end }}
       </div>
-      <ul class="hero-people">
-        {{- range slice "linda" "daniel" }}
-        {{- $x := index hugo.Data.people . }}
-        <li><a href="#organizers">
-          {{- partial "avatar.html" (dict "person" (dict "name" $x.name "photo" $x.photo "photo_alt" $x.name) "size" 56) }}
-          <span><strong>{{ $x.name }}</strong><span>{{ i18n $x.role }}</span></span>
-        </a></li>
+      {{- /* The cities, as links to their pages: this is the page for Austria. */}}
+      {{- $cp := dict }}{{ range where site.RegularPages "Layout" "city" }}{{ $cp = merge $cp (dict .Params.city .RelPermalink) }}{{ end }}
+      <ul class="hero-cities">
+        {{- range hugo.Data.cities.cities }}
+        <li><a class="is-{{ .state }}" href="{{ index $cp .slug }}"><span class="amap-key" aria-hidden="true"></span>{{ i18n (printf "city_%s" .slug) }}</a></li>
         {{- end }}
       </ul>
     </div>
     {{- if $plates }}
     <div class="hero-plate">
-      {{- partial "plate.html" (dict "slug" "vienna-city" "alt" .image_alt "sizes" "(min-width: 1920px) 460px, (min-width: 1440px) 420px, 360px") }}
+      {{- partial "plate.html" (dict "slug" "austria-city" "eager" true "alt" .image_alt "sizes" "(min-width: 1920px) 460px, (min-width: 1440px) 420px, 360px") }}
     </div>
     {{- end }}
   </div>
