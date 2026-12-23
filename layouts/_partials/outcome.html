@@ -34,7 +34,7 @@
     <h3 class="wishes-title">{{ .heading }}</h3>
     <ul class="wishes">
       {{- range .items }}
-      <li>{{ partial "icon.html" .icon }}<span>{{ .text }}</span></li>
+      <li{{ if .done }} class="wish-done"{{ end }}>{{ partial "icon.html" .icon }}<span>{{ .text }}{{ with .done }}{{ with site.GetPage (i18n "discord_path") }} <a href="{{ .RelPermalink }}">{{ i18n "wish_done" }}</a>{{ end }}{{ end }}</span></li>
       {{- end }}
     </ul>
     <p class="wishes-note">{{ .note }}</p>

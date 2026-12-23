@@ -1,0 +1,37 @@
+{{- define "main" }}
+{{- /* A short page that sends people to one place outside the site (layout: join),
+     for example the Discord. The address comes from hugo.toml (params.<link>). */}}
+{{- $p := .Params }}
+{{- $url := index site.Params $p.link }}
+<section class="page-hero signup-hero" aria-labelledby="page-title">
+  <div class="container signup-grid">
+    <div>
+      <p class="kicker">{{ $p.kicker }}</p>
+      <h1 id="page-title">{{ $p.heading | default .Title }}</h1>
+      <p class="lead">{{ $p.lead }}</p>
+      <ul class="signup-benefits">
+        {{- range $p.benefits }}
+        <li>{{ partial "icon.html" .icon }}<span><strong>{{ .title }}</strong><span>{{ .text }}</span></span></li>
+        {{- end }}
+      </ul>
+    </div>
+    <div class="join-box">
+      {{- if site.Params.brand_plates }}
+      {{- partial "plate.html" (dict "slug" $p.plate "alt" $p.plate_alt "sizes" "(max-width: 860px) 60vw, 300px" "eager" true) }}
+      {{- end }}
+      <p class="button-row"><a class="button button-primary" href="{{ $url }}" target="_blank">{{ $p.button }}</a></p>
+      <p class="note">{{ $p.note | markdownify }}</p>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="join-steps">
+  <div class="container">
+    <h2 id="join-steps" class="section-head">{{ $p.steps_heading }}</h2>
+    <ol class="signup-steps">
+      {{- range $i, $s := $p.steps }}
+      <li><span class="signup-num">{{ add $i 1 }}</span><p><strong>{{ $s.title }}</strong>{{ $s.text | markdownify }}</p></li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- end }}

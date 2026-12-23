@@ -346,9 +346,9 @@
     {{- $post := . }}
     <article class="post-card">
       <div class="post-body">
-        <p class="post-by">{{ partial "icon.html" "linkedin" }}<span><strong>{{ .by }}</strong><span>{{ .date }}</span></span></p>
+        <p class="post-by"><a href="{{ .url }}" target="_blank" aria-label="{{ i18n "post_open" }}">{{ partial "icon.html" "linkedin" }}</a><span><strong><a href="{{ .url }}" target="_blank">{{ .by }}</a></strong><span>{{ .date }}</span></span></p>
         <div class="post-text" lang="en">{{ .text | markdownify }}</div>
-        <p class="button-row"><a class="button button-primary" href="{{ .profile | default .url }}" target="_blank">{{ i18n (cond (isset . "profile") "post_connect" "post_open") }}</a>{{ if .profile }}<a class="button button-secondary" href="{{ .url }}" target="_blank">{{ i18n "post_open" }}</a>{{ end }}</p>
+        <p class="button-row"><a class="button button-primary" href="{{ .profile | default .url }}" target="_blank">{{ i18n (cond (isset . "profile") "post_connect" "post_open") }}</a></p>
       </div>
       <div class="carousel" data-carousel>
         <ol class="carousel-track" tabindex="0" aria-label="{{ .title }}">

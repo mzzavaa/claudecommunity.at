@@ -1,5 +1,14 @@
 # claudecommunity.at
 
+## v8.6  ·  December 23, 2026
+Discord. Source: Linda, December 23, 2026.
+- New page /discord/ (and /de/discord/): what the Discord is for and a button
+  to join. The invite link lives in one place (hugo.toml, discord_url).
+- The Discord is linked in the "Be part of it" banner on every page, in the
+  footer, and next to the wish "A Discord community" on the recap.
+- Recap, "Meet Vienna's ambassador": the LinkedIn icon and the name link to
+  the post. The second button is gone.
+
 ## v8.5  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Recap and timeline: one picture swapped out of the pictures shown first. It
