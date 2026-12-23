@@ -20,6 +20,5 @@
 <p class="when" data-when data-start="{{ $c.start }}" data-end="{{ $c.end }}" data-month="{{ $c.month }}" data-all="{{ delimit $all ";" }}" data-zone="{{ site.Params.event_zone | default "Europe/Vienna" }}" data-t-next="{{ i18n "when_next" }}" data-t-now="{{ i18n "when_now" }}" data-t-over="{{ i18n "when_over" }}" hidden>
   <span class="when-dot" aria-hidden="true"></span>
   <span class="when-label"></span>
-  <span class="when-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </p>
 {{- end }}

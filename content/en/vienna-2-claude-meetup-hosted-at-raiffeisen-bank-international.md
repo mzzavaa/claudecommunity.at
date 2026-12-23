@@ -20,6 +20,7 @@ card:
   plate_alt: "Claude Community Vienna Meetup plate: two hands in a high five."
   when: "Thursday, January 21, 2027"
   where: "Hosted at the Raiffeisen Bank International office, Vienna"
+  place: "Vienna"
   status: "The first talk and the program are on the page."
 
 facts:

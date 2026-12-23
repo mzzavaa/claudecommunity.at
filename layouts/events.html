@@ -6,9 +6,7 @@
 <section id="events" class="section section-tint events-top" aria-labelledby="page-title">
   <div class="container">
     {{- partial "event-list.html" (dict "pages" (where site.RegularPages "Layout" "event") "formats" true "title" ($p.heading | default .Title) "none" $p.list.none) }}
-    {{- $ev := where site.RegularPages "Layout" "event" }}{{ $cities := slice }}{{ range $ev }}{{ $cities = $cities | append .Params.card.city }}{{ end }}
-    <p class="tl-credit"><strong>{{ i18n "events_total" (dict "n" (len $ev) "c" (len (uniq $cities))) }}.</strong> {{ $p.list.cities | markdownify }}</p>
-    <p class="tl-credit when-legend" hidden>{{ i18n "when_legend" }}</p>
+    <p class="tl-credit">{{ $p.list.cities | markdownify }}</p>
   </div>
 </section>
 

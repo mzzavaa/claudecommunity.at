@@ -18,7 +18,7 @@
       r.classList.remove('is-featured');
     });
     var next = rows.filter(function (r) { return r.dataset.state === 'published' || r.dataset.state === 'scheduled'; })[0];
-    if (next) next.classList.add('is-featured');
+    if (next && !list.hasAttribute('data-plain')) next.classList.add('is-featured');
     tl.classList.add('tl-js');
     var fits = function (r) { return !menus.some(function (m) { return m.value && r.dataset[m.dataset.filter] !== m.value; }); };
     var show = function () {
