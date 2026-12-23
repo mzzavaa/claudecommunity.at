@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v4.1  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Recap of the first Conversation: the thank you to Rene Czachs says what he
+  did, and the Luma rating is shown without the number of ratings.
+
 ## v4.0  ·  December 23, 2026
 Formats and events are separate pages. Source: Linda, December 23, 2026.
 - A page for each of the five formats: how we do it in Austria, all events in

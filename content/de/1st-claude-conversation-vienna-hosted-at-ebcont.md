@@ -46,7 +46,7 @@ recap:
       text: "Danke für die gemeinsame Organisation des Abends und für die Moderation einer der Gruppen."
     - icon: "building"
       title: "EBCONT"
-      text: "Danke an Markus Stangl und Rene Czachs für die Möglichkeit, das Event bei EBCONT zu machen, an Rene für das Catering und die Gastfreundschaft, und an Robert Haslinger für die Moderation der Gruppe der Engineers in den Fragerunden. Und danke an alle anderen von EBCONT, die an dem Abend geholfen haben."
+      text: "Danke an Markus Stangl und Rene Czachs für die Möglichkeit, das Event bei EBCONT zu machen, an Rene für die Unterstützung beim Catering und dafür, dass er sich den ganzen Abend um alles rundherum gekümmert hat, und an Robert Haslinger für die Moderation der Gruppe der Engineers in den Fragerunden. Und danke an alle anderen von EBCONT, die an dem Abend geholfen haben."
 
 pictures:
   heading: "Fotos"
@@ -76,7 +76,7 @@ voices:
   text: "Aus dem Feedback auf Luma und aus Beiträgen auf LinkedIn, ohne Namen."
   rating:
     value: "4,8 / 5"
-    label: "6 Bewertungen auf Luma, Stand 23. Dezember 2026"
+    label: "Bewertung der Gäste auf Luma"
   quotes:
     - text: "So viele leidenschaftliche Menschen, die in einem Raum zusammenkamen."
       from: "Gast, auf Luma"

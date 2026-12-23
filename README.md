@@ -205,7 +205,7 @@ An event has one content file per language with `layout: "event"` (see `content/
 1. `card`: `past: true`, a `photo`, and a `status` line with the number of guests.
 2. `recap`: thank you, numbers, and who did what. Names only with their consent.
 3. Pictures: blur the name tags of guests in copies, never in the originals. Write `data/events/<event>-pictures.json` (number, English and German description, `top` for the highlights), then run `python3 scripts/event-pictures.py <event> <folder>`. It adds the photographer's credit to each picture and its metadata. Add the `pictures` block to the page.
-4. `voices`: the Luma rating with its date, short quotes without names, and links to our own posts on LinkedIn. A post of a guest is linked only if the guest agrees.
+4. `voices`: the Luma rating, short quotes without names, and links to our own posts on LinkedIn. A post of a guest is linked only if the guest agrees.
 5. Slides: `make event-slides`, with the `hold` list for slides that stay private.
 6. What came out of it goes on the page of the format (`outcome`), and the recap links there with `format_link`.
 7. `make check`, then look at both languages on a phone.
