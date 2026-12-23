@@ -1823,3 +1823,18 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 #thank-you .section-head { margin-bottom: 24px; }
 @media (max-width: 860px) { .thanks-list { grid-template-columns: 1fr; } }
 #post .voices-posts-title { margin-top: 0; margin-bottom: 28px; }
+
+/* Start page: a small strip under the hero with all events and the cities. */
+.home-strip { background: var(--surface); border-bottom: 1px solid var(--line); padding: 18px 0; }
+.home-strip-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: start; }
+.home-strip h2 { font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.strip-events { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.strip-events a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 7px 14px 7px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); text-decoration: none; line-height: 1.25; }
+.strip-events a:hover { border-color: var(--fg); }
+.strip-num { font-family: var(--font-serif); font-size: 1.2rem; color: var(--terracotta); }
+.strip-events strong { display: block; font-size: 0.92rem; }
+.strip-events span span { display: block; font-size: 0.8rem; color: var(--muted); }
+.strip-events .is-past .strip-num { color: var(--muted); }
+.strip-cities { margin: 0; font-weight: 600; }
+.strip-cta { margin: 4px 0 0; font-size: 0.92rem; }
+@media (max-width: 900px) { .home-strip-inner { grid-template-columns: 1fr; } }

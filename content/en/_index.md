@@ -16,6 +16,13 @@ mail:
 hero:
   image_alt: "Claude Community plate for Vienna: a hand-drawn globe under the arched words Claude Community, with Vienna below."
 
+strip:
+  events_label: "Events in Austria"
+  cities_label: "Already talking to people in"
+  cities: ["Graz", "Linz", "Pinkafeld", "Hartberg"]
+  cta_label: "Your city is missing? Write to us"
+  cta_subject: "A Claude Community event in my city"
+
 # Three ways to take part. "attend" follows the Luma switch (params.luma_url).
 take_part:
   heading: "Three ways to take part"
