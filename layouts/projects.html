@@ -1,0 +1,36 @@
+{{- define "main" }}
+{{- /* Community projects (layout: projects): every page with layout "project". A
+     project gets its page only after a person reviewed it (README.md). */}}
+{{- $p := .Params }}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <p class="kicker">{{ $p.kicker }}</p>
+    <h1 id="page-title">{{ .Title }}</h1>
+    <p class="lead">{{ $p.lead }}</p>
+    {{- with site.GetPage (i18n "share_path") }}
+    <p class="button-row"><a class="button button-primary" href="{{ .RelPermalink }}" rel="nofollow">{{ $p.share }}</a></p>
+    {{- end }}
+  </div>
+</section>
+<section class="section" aria-labelledby="list-title">
+  <div class="container">
+    <h2 id="list-title">{{ $p.list_heading }}</h2>
+    {{- $pages := where site.RegularPages "Layout" "project" }}
+    {{- if $pages }}
+    <ul class="project-list">
+      {{- range $pages.ByDate.Reverse }}
+      <li><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.lead }}</p><p class="note">{{ .Params.by }}</p></li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <p>{{ $p.none }}</p>
+    {{- end }}
+    <h2>{{ $p.how_heading }}</h2>
+    <ol class="form-steps">
+      {{- range $p.how }}
+      <li>{{ . }}</li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- end }}

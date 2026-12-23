@@ -12,6 +12,9 @@
 {{- /* GitHub Pages serves /404.html for every missing URL: keep it out of the index. */}}
 <meta name="robots" content="noindex">
 {{- else }}
+{{- if .Params.noindex }}
+<meta name="robots" content="noindex">
+{{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{- /* hreflang alternates: every language version of this page, plus x-default
      (English). The German page is de-AT and also plain "de", so search engines

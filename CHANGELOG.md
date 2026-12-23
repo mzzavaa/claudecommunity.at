@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v4.5  ·  December 23, 2026
+Newsletter and community projects. Source: Linda, December 23, 2026.
+- Newsletter page with a sign-up form (Kajabi, double opt-in).
+- Community projects page, a form to share a project or an event, and a
+  template for the page of a reviewed project.
+- Privacy: what happens with both forms.
+
 ## v4.4  ·  December 23, 2026
 Open mic. Source: Linda, December 23, 2026.
 - Conversation page: the results of the talk vote without the number of votes,
