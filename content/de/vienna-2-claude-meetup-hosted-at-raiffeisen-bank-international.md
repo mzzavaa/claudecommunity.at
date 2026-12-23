@@ -20,6 +20,7 @@ card:
   plate_alt: "Tafel Claude Community Wien, Meetup: zwei Hände beim High five."
   when: "Donnerstag, 21. Jänner 2027"
   where: "Zu Gast im Büro der Raiffeisen Bank International, Wien"
+  place: "Wien"
   status: "Der erste Vortrag und das Programm stehen auf der Seite."
 
 facts:

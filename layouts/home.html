@@ -63,25 +63,18 @@
      the cities we are in contact with, and how to suggest a city
      (front matter `strip`). ------------------------------------------------ */}}
 {{- with $p.strip }}
-<section class="home-strip" aria-label="{{ .events_label }}">
-  <div class="container home-strip-inner">
-    <div>
-      {{- $ev := where site.RegularPages "Layout" "event" }}{{ $cities := slice }}{{ range $ev }}{{ $cities = $cities | append .Params.card.city }}{{ end }}
-      <h2>{{ .events_label }} · {{ i18n "events_total" (dict "n" (len $ev) "c" (len (uniq $cities))) }}</h2>
-      <ul class="strip-events">
-        {{- range sort (where site.RegularPages "Layout" "event") "Params.card.date" }}
-        {{- $c := .Params.card }}{{ $st := partial "event-state.html" . }}
-        <li{{ if eq $st "past" }} class="is-past"{{ end }}><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>
-          <span class="strip-num">#{{ $c.number }}</span>
-          <span><strong>{{ i18n (printf "city_%s" $c.city) }} · {{ index site.Params.format_names $c.format }}</strong><span>{{ with $c.start }}{{ time.Format (i18n "date_short") . }}{{ else }}{{ $c.when }}{{ end }}{{ if eq $st "past" }} · {{ i18n "state_past" }}{{ end }}</span></span>
-        </a></li>
+<section id="events" class="section section-tint home-events" aria-labelledby="home-events-title">
+  <div class="container">
+    <h2 id="home-events-title" class="section-head">{{ .events_label }}</h2>
+    {{- partial "event-list.html" (dict "pages" (where site.RegularPages "Layout" "event") "formats" false "plain" true "none" "") }}
+    <div class="home-cities">
+      <p><strong>{{ .cities_label }}</strong> {{ delimit .cities " · " }}</p>
+      <p class="button-row">
+        {{- with site.GetPage (i18n "events_path") }}
+        <a class="button button-primary" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>
         {{- end }}
-      </ul>
-    </div>
-    <div>
-      <h2>{{ .cities_label }}</h2>
-      <p class="strip-cities">{{ delimit .cities " · " }}</p>
-      <p class="strip-cta"><a href="{{ partial "mailto.html" (dict "subject" .cta_subject) }}">{{ .cta_label }}</a></p>
+        <a class="button button-secondary" href="{{ partial "mailto.html" (dict "subject" .cta_subject) | safeURL }}">{{ .cta_label }}</a>
+      </p>
     </div>
   </div>
 </section>

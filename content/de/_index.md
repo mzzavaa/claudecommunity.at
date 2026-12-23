@@ -18,9 +18,9 @@ hero:
 
 strip:
   events_label: "Events in Österreich"
-  cities_label: "Im Gespräch sind wir bereits in"
+  cities_label: "Im Gespräch sind wir bereits in:"
   cities: ["Graz", "Linz", "Pinkafeld", "Hartberg"]
-  cta_label: "Ihre Stadt fehlt? Schreiben Sie uns"
+  cta_label: "Ihre Stadt vorschlagen"
   cta_subject: "Ein Claude-Community-Event in meiner Stadt"
 
 take_part:

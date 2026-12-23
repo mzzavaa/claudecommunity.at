@@ -13,9 +13,9 @@
 {{- range $rows }}
 {{- $st := partial "event-state.html" . }}{{ $s.Add $st 1 }}
 {{- $cities = $cities | append .Params.card.city }}{{ $formats = $formats | append .Params.card.format }}
-{{- if and (not ($s.Get "feat")) (in (slice "published" "scheduled") $st) }}{{ $s.Set "feat" .File.UniqueID }}{{ end }}
+{{- if and (not $.plain) (not ($s.Get "feat")) (in (slice "published" "scheduled") $st) }}{{ $s.Set "feat" .File.UniqueID }}{{ end }}
 {{- end }}
-<div class="event-list" data-event-list>
+<div class="event-list" data-event-list{{ if .plain }} data-plain{{ end }}>
   {{- if .formats }}
   <div class="tl-head">
     <h1 id="page-title">{{ .title }}</h1>

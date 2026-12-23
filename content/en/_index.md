@@ -18,9 +18,9 @@ hero:
 
 strip:
   events_label: "Events in Austria"
-  cities_label: "Already talking to people in"
+  cities_label: "Already talking to people in:"
   cities: ["Graz", "Linz", "Pinkafeld", "Hartberg"]
-  cta_label: "Your city is missing? Write to us"
+  cta_label: "Suggest your city"
   cta_subject: "A Claude Community event in my city"
 
 # Three ways to take part. "attend" follows the Luma switch (params.luma_url).

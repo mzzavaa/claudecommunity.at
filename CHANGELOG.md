@@ -1,5 +1,15 @@
 # claudecommunity.at
 
+## v8.8  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Start page: the short strip of event chips is replaced by "Events in
+  Austria", the same timeline as on the events page (date, plate, title, host,
+  place, pictures), followed by the cities and two buttons.
+- The sentence with the sums ("4 events in 2 cities") is gone, on the start
+  page and the events page.
+- The four small bars in the "in 4 weeks" chip are gone, and the sentence that
+  explained them.
+
 ## v8.7  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Recap: the wish "A Discord community" is followed by a plain "Join" link.
