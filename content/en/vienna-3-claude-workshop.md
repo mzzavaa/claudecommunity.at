@@ -23,16 +23,16 @@ card:
 facts:
   - icon: "calendar"
     label: "When"
-    text: "February 2027. The date follows."
+    text: "February 2027, the date follows"
   - icon: "pin"
     label: "Where"
-    text: "Vienna. The location follows."
+    text: "Vienna, the location follows"
   - icon: "people"
     label: "Format"
-    text: "A Workshop: a hands-on session."
+    text: "Workshop, hands-on"
   - icon: "ticket"
     label: "Registration"
-    text: "Free, like every Claude Community event. Registration opens on [Luma](https://luma.com/claudecommunity)."
+    text: "Free. Opens on [Luma](https://luma.com/claudecommunity)"
 
 register:
   label: "Events on Luma"

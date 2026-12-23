@@ -1926,3 +1926,20 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
   .gallery .g-f { grid-column: span 2; grid-row: span 2; }
   .gallery .g-f:nth-child(3n+1) { grid-column: 1 / -1; grid-row: span 4; }
 }
+
+/* Event pages: the plate next to the title, and the talks with their speakers. */
+.hero-plate-side { justify-self: center; width: 100%; max-width: 420px; }
+.hero-plate-side .plate { display: block; width: 100%; height: auto; border-radius: 18px; }
+.event-hero-past { padding-bottom: 44px; }
+.talk-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.talk-card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border: 1px solid var(--line); border-top: 4px solid var(--terracotta); border-radius: var(--radius); background: var(--surface); }
+.talk-card-open { border-style: dashed; border-top-style: solid; background: transparent; }
+.talk-kicker { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.talk-card h3 { margin: 0; font-size: 1.45rem; line-height: 1.25; }
+.talk-card > p { margin: 0; }
+.talk-speaker { display: flex; align-items: center; gap: 14px; margin-top: auto !important; padding-top: 12px; }
+.talk-speaker .avatar { flex: none; width: 72px; height: 72px; }
+.talk-speaker strong { display: block; font-size: 1.05rem; }
+.talk-speaker span span { display: block; color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 900px) { .hero-plate-side { order: -1; max-width: 240px; justify-self: start; } }
+@media (max-width: 780px) { .talk-cards { grid-template-columns: 1fr; } }
