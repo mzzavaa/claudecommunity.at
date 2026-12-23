@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v5.9  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Recap: the two attendance numbers and the open mic paragraph are no longer
+  under "Thank you for coming". They are two sentences in "What came out of it"
+  near the end of the page.
+
 ## v5.8  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Recap, top of the page: the facts are one short line each, the buttons are
