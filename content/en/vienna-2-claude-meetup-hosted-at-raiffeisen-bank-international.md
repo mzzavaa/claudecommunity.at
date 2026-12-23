@@ -48,7 +48,9 @@ good_to_know:
   heading: "Program"
   items:
     - icon: "megaphone"
-      text: "The Claude Community, 5 minutes."
+      text: "The Claude Community, a short introduction. 5 minutes."
+    - icon: "people"
+      text: "Who is in the room: a few interactive questions. 5 minutes."
     - icon: "building"
       text: "Our host, 5 minutes."
     - icon: "mic"
