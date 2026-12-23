@@ -1,5 +1,13 @@
 # claudecommunity.at
 
+## v8.25  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- About: a large picture of Linda and Daniel at the first Conversation at the
+  top, then the organizers, then Claude Community Austria with three buttons,
+  then what the Claude Community is. "Get involved" is two cards.
+- Share a project: the form is there when the page opens, without the button
+  "Open the form".
+
 ## v8.24  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Start page, "How a meetup comes together": the five cards are one line of
