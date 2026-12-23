@@ -88,9 +88,9 @@ Wenn Sie den Newsletter abonnieren, werden Ihr Name, Ihre E-Mail-Adresse und, fa
 
 Rechtsgrundlage: Ihre Einwilligung, Art. 6 Abs. 1 lit. a DSGVO. Sie können sie jederzeit über den Link in jeder E-Mail oder mit einer Nachricht an mich widerrufen. Ihre Daten werden gespeichert, bis Sie sich abmelden. Kajabi hat seinen Sitz in den USA und verarbeitet die Daten nach seiner [Datenschutzerklärung](https://kajabi.com/policies/privacy).
 
-## Ein Projekt oder Event teilen {#projects}
+## Ein Projekt teilen {#projects}
 
-Das Formular für Projekte und Events geht auf demselben Weg an Kajabi, mit derselben Prüfung und der E-Mail zum Bestätigen. Ich verwende Ihre Angaben, um das Projekt zu prüfen und Ihnen zu antworten. Veröffentlicht wird nur, was die Projektseite braucht, und erst nachdem Sie sie gesehen haben: nie Ihr Name, Ihre E-Mail-Adresse oder Ihre Antwort zur Sicherheit, außer Sie tragen Namen unter „Namen, die wir dazu nennen dürfen“ ein.
+Das Formular für Projekte geht auf demselben Weg an Kajabi, mit derselben Prüfung und der E-Mail zum Bestätigen. Ich verwende Ihre Angaben, um das Projekt zu prüfen und Ihnen zu antworten. Veröffentlicht wird nur, was die Projektseite braucht: nie Ihr Name, Ihre E-Mail-Adresse oder Ihre Antwort zur Sicherheit, außer Sie tragen Namen oder einen Link unter „Wer es gemacht hat“ ein.
 
 Rechtsgrundlage: Ihre Einwilligung, Art. 6 Abs. 1 lit. a DSGVO. Schreiben Sie mir, wenn ein Eintrag oder eine Seite gelöscht werden soll. Einträge werden nur so lange gespeichert, wie die Prüfung sie braucht.
 

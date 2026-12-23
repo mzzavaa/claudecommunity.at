@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v8.19  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Project form: for projects only. The question "A project or an event" and
+  the event line are gone. Four links: website or live demo, code, a video or
+  post, and a profile link for the makers. Fields are grouped under headings.
+- In Kajabi: three fields renamed, one field added (custom_81).
+
 ## v8.18  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Portraits are circles everywhere. The speaker picture on the January page
