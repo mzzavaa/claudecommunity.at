@@ -123,18 +123,20 @@ agenda:
       minutes: 60
       icon: "door"
       label: "Einlass, Networking"
-    - time: "18:00 bis 18:10"
+    - time: "18:00 bis 18:05"
+      minutes: 5
+      icon: "screen"
+      label: "Begrüßung durch den Gastgeber"
+      detail: "5 Minuten"
+      kind: "stage"
+    - time: "18:05 bis 18:15"
       minutes: 10
       icon: "speech"
-      label: "Begrüßung und Einführung in die Claude Community"
+      label: "Die Claude Community, und wer im Raum ist"
+      detail: "mit ein paar interaktiven Fragen"
       kind: "stage"
-    - time: "18:10 bis 18:20"
-      minutes: 10
-      icon: "screen"
-      label: "Vorstellung des Gastgebers"
-      kind: "stage"
-    - time: "18:20 bis 19:00"
-      minutes: 40
+    - time: "18:15 bis 19:00"
+      minutes: 45
       icon: "mic"
       label: "Vortrag 1"
       detail: "mit Fragen am Ende"
@@ -154,7 +156,7 @@ agenda:
       icon: "people"
       label: "Networking, open end"
   notes:
-    - "Die Vorstellung des Gastgebers ist Ihr Slot, um zu zeigen, wie Ihr Unternehmen Claude einsetzt. Alle Vortragenden geben auf Sessionize an, ob sie auf Englisch oder Deutsch vortragen."
+    - "Die Begrüßung sind Ihre fünf Minuten als Gastgeber. Danach stellen wir die Community vor und stellen dem Raum ein paar Fragen. Alle Vortragenden geben auf Sessionize an, ob sie auf Englisch oder Deutsch vortragen."
 
 contact:
   heading: "Fragen?"
