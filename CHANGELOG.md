@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v8.0  ·  December 23, 2026
+Event pages in the new layout. Source: Linda, December 23, 2026.
+- Every event page opens like the recap: title, small buttons and one compact
+  fact box on the left, the plate of the format on the right.
+- January meetup: the talks with Florian Motlik and his picture, and the
+  agenda of the evening with times. The old "Program" list is gone.
+
 ## v7.5  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Recap pictures: nine pictures in a block without gaps on every screen, in

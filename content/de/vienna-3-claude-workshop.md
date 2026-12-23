@@ -23,16 +23,16 @@ card:
 facts:
   - icon: "calendar"
     label: "Wann"
-    text: "Februar 2027. Das Datum folgt."
+    text: "Februar 2027, der Termin folgt"
   - icon: "pin"
     label: "Wo"
-    text: "Wien. Der Ort folgt."
+    text: "Wien, der Ort folgt"
   - icon: "people"
     label: "Format"
-    text: "Ein Workshop: eine Hands-on-Session."
+    text: "Workshop, zum Mitmachen"
   - icon: "ticket"
     label: "Anmeldung"
-    text: "Kostenlos, wie jedes Event der Claude Community. Die Anmeldung öffnet auf [Luma](https://luma.com/claudecommunity)."
+    text: "Kostenlos. Öffnet auf [Luma](https://luma.com/claudecommunity)"
 
 register:
   label: "Events auf Luma"

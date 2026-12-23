@@ -19,8 +19,9 @@
 {{- $past := $p.recap }}
 {{- $pics0 := dict }}
 {{- if $p.hero_pictures }}{{ $pics0 = index hugo.Data.events (printf "%s-pictures" $key) }}{{ end }}
-<section class="page-hero event-hero{{ if $past }} event-hero-past{{ end }}" aria-labelledby="event-title">
-  <div class="container{{ if and $past $p.hero_pictures }} hero-split{{ end }}">
+{{- $plate := and (not $past) $p.card.plate site.Params.brand_plates }}
+<section class="page-hero event-hero event-hero-past" aria-labelledby="event-title">
+  <div class="container{{ if or (and $past $p.hero_pictures) $plate }} hero-split{{ end }}">
     <div class="hero-text">
     {{- with $p.kicker }}
     <p class="kicker">{{ . }}</p>
@@ -55,7 +56,7 @@
       <a class="button button-secondary" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>
       {{- end }}
     </p>
-    {{- if $past }}
+    {{- if true }}
     <ul class="event-facts event-facts-box">
       {{- range $p.facts }}
       <li>
@@ -82,27 +83,15 @@
       <figcaption>{{ i18n "picture_by" }} <a href="{{ $pics0.photographer.url }}" target="_blank">{{ $pics0.photographer.name }}</a></figcaption>
     </figure>
     {{- end }}
+    {{- if $plate }}
+    <div class="hero-plate-side">{{ partial "plate.html" (dict "slug" $p.card.plate "alt" $p.card.plate_alt "sizes" "(max-width: 900px) 60vw, 420px" "eager" true) }}</div>
+    {{- end }}
   </div>
   {{- with $p.highlights }}
   <div class="container">
     <ul class="hero-numbers">
       {{- range . }}
       <li>{{ with .href }}<a href="{{ . }}">{{ end }}<strong>{{ .value }}</strong><span>{{ .label }}</span>{{ with .href }}</a>{{ end }}</li>
-      {{- end }}
-    </ul>
-  </div>
-  {{- end }}
-  {{- if not $past }}
-  <div class="container">
-    <ul class="event-facts">
-      {{- range $p.facts }}
-      <li>
-        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
-        <div>
-          <h2>{{ .label }}</h2>
-          <p>{{ .text | markdownify }}</p>
-        </div>
-      </li>
       {{- end }}
     </ul>
   </div>
@@ -233,6 +222,33 @@
       <h2 id="question-title" class="event-question">{{ .heading }}</h2>
       <p class="lead">{{ .text }}</p>
     </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* The talks of a meetup, with the speakers (front matter `talks`). ------ */}}
+{{- with $p.talks }}
+<section id="talks" class="section" aria-labelledby="talks-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="talks-title">{{ .heading }}</h2>
+      {{- with .text }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    <ul class="talk-cards">
+      {{- range .items }}
+      <li class="talk-card{{ if not .speaker }} talk-card-open{{ end }}">
+        <p class="talk-kicker">{{ .kicker }}</p>
+        <h3 lang="en">{{ .title }}</h3>
+        {{- with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+        {{- with .speaker }}
+        <p class="talk-speaker">
+          {{- partial "avatar.html" (dict "person" (dict "name" .name "photo" .photo) "size" 72) }}
+          <span><strong>{{ .name }}</strong><span>{{ .role }}</span></span>
+        </p>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
   </div>
 </section>
 {{- end }}
