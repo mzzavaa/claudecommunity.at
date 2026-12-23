@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v6.0  ·  December 23, 2026
+Recap in a clear order. Source: Linda, December 23, 2026.
+- Recap page: after the top come the quotes, the pictures, a short thank you,
+  the slides and what came out of it. The thank you is one short line per
+  person instead of cards with paragraphs.
+
 ## v5.9  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Recap: the two attendance numbers and the open mic paragraph are no longer
