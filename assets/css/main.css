@@ -1511,11 +1511,15 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .picture-use p { margin: 0; }
 .picture-use .picture-copyright { margin-top: 0.5em; font-weight: 600; }
 /* Rows of equal height, nothing cropped: each picture grows by its ratio. */
-.gallery { --row: 210px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.gallery::after { content: ""; flex: 1000 0 0; }
-.gallery li { flex: var(--r) 1 calc(var(--r) * var(--row)); max-width: calc(var(--r) * var(--row) * 1.6); }
-.gallery a { display: block; border-radius: 6px; overflow: hidden; }
-.gallery img { display: block; width: 100%; height: auto; transition: opacity 0.15s; }
+.gallery-wrap { container-type: inline-size; }
+.gallery { --cols: 6; --gap: 8px; --u: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols)); list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: 120px; grid-auto-rows: calc(var(--u) * 2 / 3); grid-auto-flow: dense; gap: var(--gap); }
+.gallery .g-m { grid-column: span 2; grid-row: span 2; }
+.gallery .g-l { grid-column: span 4; grid-row: span 4; }
+.gallery .g-p { grid-row: span 2; }
+.gallery .g-p.g-m, .gallery .g-p.g-l { grid-column: span 2; grid-row: span 4; }
+.gallery a { display: block; height: 100%; border-radius: 10px; overflow: hidden; }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s, opacity 0.15s; }
+.gallery a:hover img { transform: scale(1.03); }
 .gallery a:hover img { opacity: 0.85; }
 .gallery a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
 .gallery-short .gallery-more { display: none; }
@@ -1533,8 +1537,12 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .viewer-bar .button:hover { background: rgba(250, 249, 245, 0.14); }
 .viewer :focus-visible { outline-color: #F0EEE6; }
 .viewer-count { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 5em; text-align: center; }
+@media (min-width: 781px) and (max-width: 1000px) { .gallery { --cols: 4; } }
 @media (max-width: 780px) {
-  .gallery { --row: 100px; gap: 6px; }
+  .gallery { --cols: 2; --gap: 6px; }
+  .gallery .g-m { grid-column: span 1; grid-row: span 1; }
+  .gallery .g-l { grid-column: span 2; grid-row: span 2; }
+  .gallery .g-p.g-m, .gallery .g-p.g-l { grid-column: span 1; grid-row: span 2; }
   .viewer-bar { gap: 6px; padding: 10px 6px; }
   .viewer-bar .button { padding: 8px 13px; }
   .viewer-count { min-width: 3.6em; }
@@ -1665,12 +1673,13 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .voices-rating { margin: 0; }
 .voices-rating strong { display: block; font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.1; }
 .voices-rating span { color: var(--muted); font-weight: 600; }
-.voices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; }
-.voices figure { margin: 0; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
-.voices blockquote { margin: 0; font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.4; }
-.voices blockquote p { margin: 0; quotes: "\201C" "\201D"; }
-.voices blockquote p::before { content: open-quote; } .voices blockquote p::after { content: close-quote; }
-:lang(de) .voices blockquote:not([lang]) p { quotes: "\201E" "\201C"; }
+.voices { list-style: none; margin: 0; padding: 0; columns: 3 280px; column-gap: 16px; }
+.voices li { break-inside: avoid; margin: 0 0 16px; }
+.voices figure { margin: 0; padding: 24px 26px; border-radius: 16px; background: var(--surface); }
+.voices figure::before { content: "\201C"; display: block; height: 0.55em; font-family: var(--font-serif); font-size: 3.4rem; line-height: 1; color: var(--terracotta); }
+.voices blockquote { margin: 0 0 14px; font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.4; }
+.voices li:nth-child(3n+1) blockquote { font-size: 1.55rem; }
+.voices blockquote p { margin: 0; }
 .voices figcaption { color: var(--muted); font-size: 0.92rem; }
 .voices-posts-title { margin-top: 36px; }
 .voices-posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 760px; }
