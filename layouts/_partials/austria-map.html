@@ -1,0 +1,47 @@
+{{- /* The map of Austria with one dot per city (data/cities.json): small and
+     gray while a city is in planning, orange once events run there, larger for
+     the selected city. Every dot and every name links to the city page.
+     Call: partial "austria-map.html" (dict "selected" "vienna" "filter" false).
+     "filter": true is for the events timeline: assets/js/events.js then shows
+     the events of the chosen city and its note instead of opening the page.
+     Outline: Natural Earth, public domain. */}}
+{{- $m := hugo.Data.cities }}{{ $sel := .selected | default "" }}{{ $filter := .filter }}
+{{- $pages := dict }}
+{{- range where site.RegularPages "Layout" "city" }}{{ $pages = merge $pages (dict .Params.city .RelPermalink) }}{{ end }}
+<div class="amap{{ if $filter }} amap-filter{{ end }}" data-city-map{{ if $filter }} data-filter{{ end }}>
+  <svg class="amap-svg" viewBox="0 0 {{ $m.w }} {{ $m.h }}" role="img" aria-label="{{ i18n "map_alt" }}">
+    <path class="amap-land" d="{{ $m.outline }}"/>
+    {{- range $m.cities }}
+    <a class="amap-dot is-{{ .state }}{{ if eq .slug $sel }} is-selected{{ end }}" href="{{ index $pages .slug }}" data-city="{{ .slug }}" aria-label="{{ i18n (printf "city_%s" .slug) }}">
+      <circle class="amap-hit" cx="{{ .x }}" cy="{{ .y }}" r="16"/>
+      <circle class="amap-pt" cx="{{ .x }}" cy="{{ .y }}" r="{{ if eq .state "active" }}7{{ else }}5{{ end }}"/>
+      <text x="{{ add .x .lx }}" y="{{ add .y .ly }}" text-anchor="{{ .anchor }}">{{ i18n (printf "city_%s" .slug) }}</text>
+    </a>
+    {{- end }}
+  </svg>
+  <div class="amap-side">
+    <ul class="amap-cities">
+      {{- range $m.cities }}
+      <li><a class="is-{{ .state }}{{ if eq .slug $sel }} is-selected{{ end }}" href="{{ index $pages .slug }}" data-city="{{ .slug }}"{{ if eq .slug $sel }} aria-current="page"{{ end }}><span class="amap-key" aria-hidden="true"></span>{{ i18n (printf "city_%s" .slug) }}</a></li>
+      {{- end }}
+    </ul>
+    <p class="amap-legend"><span class="is-active"><span class="amap-key" aria-hidden="true"></span>{{ i18n "map_active" }}</span><span class="is-planned"><span class="amap-key" aria-hidden="true"></span>{{ i18n "map_planned" }}</span></p>
+    {{- if $filter }}
+    <div class="amap-notes" aria-live="polite">
+      <p class="amap-note" data-city-note="">{{ i18n "map_pick" }}</p>
+      {{- range $m.cities }}
+      {{- $name := i18n (printf "city_%s" .slug) }}
+      <div class="amap-note" data-city-note="{{ .slug }}" hidden>
+        <p class="amap-note-title"><strong>{{ $name }}</strong> <span>{{ i18n (printf "map_%s" .state) }}</span></p>
+        {{- with .plan }}<p>{{ index . site.Language.Lang }}</p>{{ end }}
+        {{- with .people }}
+        {{- $n := slice }}{{ range . }}{{ $n = $n | append (index hugo.Data.people .).name }}{{ end }}
+        <p>{{ i18n "map_people" }} {{ delimit $n ", " }}</p>
+        {{- end }}
+        <p><a href="{{ index $pages .slug }}">{{ i18n "map_more" (dict "City" $name) }} →</a></p>
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</div>

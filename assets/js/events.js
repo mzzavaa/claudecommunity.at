@@ -20,8 +20,19 @@
     var next = rows.filter(function (r) { return r.dataset.state === 'published' || r.dataset.state === 'scheduled'; })[0];
     if (next && !list.hasAttribute('data-plain')) next.classList.add('is-featured');
     tl.classList.add('tl-js');
-    var fits = function (r) { return !menus.some(function (m) { return m.value && r.dataset[m.dataset.filter] !== m.value; }); };
+    // The map above the timeline: a click on a city shows its events and its
+    // note. Where there is a city menu, both show the same choice.
+    var map = list.querySelector('[data-city-map][data-filter]'), pick = '';
+    var cityMenu = menus.filter(function (m) { return m.dataset.filter === 'city'; })[0];
+    var paint = function () {
+      if (!map) return;
+      [].forEach.call(map.querySelectorAll('[data-city]'), function (a) { a.classList.toggle('is-selected', a.dataset.city === pick); });
+      [].forEach.call(map.querySelectorAll('[data-city-note]'), function (n) { n.hidden = n.dataset.cityNote !== pick; });
+    };
+    var fits = function (r) { return (!pick || r.dataset.city === pick) && !menus.some(function (m) { return m.value && r.dataset[m.dataset.filter] !== m.value; }); };
     var show = function () {
+      if (cityMenu) pick = cityMenu.value;
+      paint();
       var seen = [];
       rows.forEach(function (r) {
         r.hidden = !(fits(r) && (!state || r.dataset.state === state));
@@ -59,6 +70,15 @@
       list.querySelector('.tl-menus').hidden = false;
       list.querySelector('.tl-tabs').hidden = false;
     }
+    if (map) map.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-city]');
+      if (!a) return;
+      e.preventDefault();
+      pick = pick === a.dataset.city ? '' : a.dataset.city;
+      if (cityMenu) cityMenu.value = pick;
+      show();
+      if (tabs.length) keep();
+    });
     show();
   });
 })();

@@ -22,8 +22,8 @@
     <div class="tl-menus" hidden>
       <select data-filter="city" aria-label="{{ i18n "filter_city" }}">
         <option value="">{{ i18n "filter_all_cities" }}</option>
-        {{- range $cities | uniq | sort }}
-        <option value="{{ . }}">{{ i18n (printf "city_%s" .) }}</option>
+        {{- range hugo.Data.cities.cities }}
+        <option value="{{ .slug }}">{{ i18n (printf "city_%s" .slug) }}</option>
         {{- end }}
       </select>
       <select data-filter="format" aria-label="{{ i18n "filter_format" }}">
@@ -41,6 +41,7 @@
     {{- end }}
   </div>
   {{- end }}
+  {{- if .map }}{{ partial "austria-map.html" (dict "selected" "" "filter" true) }}{{ end }}
   <ol class="tl">
     {{- range $rows }}
     {{- $c := .Params.card }}{{ $st := partial "event-state.html" . }}{{ $page := . }}
@@ -55,7 +56,7 @@
         {{- end }}
       </p>
       {{- $pos := 0 }}{{ range $i, $e := sort (where site.RegularPages "Layout" "event") "Params.card.date" }}{{ if eq $e.File.UniqueID $page.File.UniqueID }}{{ $pos = add $i 1 }}{{ end }}{{ end }}
-      <div class="tl-dot"><span class="tl-num">{{ $pos }}</span></div>
+      <div class="tl-dot"><span class="tl-num">{{ if $.local }}{{ $c.number }}{{ else }}{{ $pos }}{{ end }}</span></div>
       <div class="tl-main">
         <div class="tl-thumb">
           {{- if $c.image }}
