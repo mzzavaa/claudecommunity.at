@@ -12,7 +12,8 @@ card:
   format: "conversation"
   number: 1
   host: "EBCONT"
-  thumbs: ["524", "539", "610", "562"]
+  thumbs: ["436", "610", "543", "634"]
+  place: "Millennium Tower, Vienna"
   photo_by: "Dmytro Hlotenko"
   date: "2026-12-22"
   start: "2026-12-22T17:00:00+01:00"
