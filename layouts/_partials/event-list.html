@@ -71,14 +71,11 @@
           <p class="tl-host">{{ $c.host | default $c.where }}</p>
           <p class="tl-status">{{ $c.status }}</p>
         </div>
-        <p class="tl-meta">{{ $c.where }}</p>
+        <p class="tl-meta">{{ $c.where }}{{ if $c.photo }}<small>{{ i18n "picture_by" }} {{ $c.photo_by }}</small>{{ end }}</p>
         <p class="tl-right"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span> →</p>
       </div>
     </li>
     {{- end }}
   </ol>
-  {{- range $rows }}{{ with .Params.card }}{{ if .photo }}
-  <p class="tl-credit">{{ i18n "picture_by" }} {{ i18n "event_number" }} #{{ .number }}, {{ .photo_by }}</p>
-  {{- end }}{{ end }}{{ end }}
   <p class="event-none" role="status"{{ if .pages }} hidden{{ end }}>{{ .none }}</p>
 </div>

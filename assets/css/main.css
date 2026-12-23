@@ -1581,6 +1581,7 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .tl-row[data-state="past"] h3 { color: var(--muted); }
 .tl-label, .tl-host, .tl-status { display: none; }
 .tl-meta, .tl-right { color: var(--muted); font-size: 0.95rem; }
+.tl-meta small { display: block; font-size: 0.82rem; }
 .tl-credit { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; }
 .tl-right { white-space: nowrap; text-align: right; }
 .is-featured .tl-date { color: var(--fg); }
