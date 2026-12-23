@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v7.1  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- The evening of a meetup, on the start page and in the host guide: 5 minutes
+  welcome by the host, then 10 minutes on the community and who is in the
+  room, with a few interactive questions. Talk 1 starts at 18:15.
+
 ## v7.0  ·  December 23, 2026
 Numbers per city. Source: Linda, December 23, 2026.
 - Events are numbered per city instead of across Austria: Bregenz #1,

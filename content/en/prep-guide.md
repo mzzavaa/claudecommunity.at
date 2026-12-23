@@ -123,18 +123,20 @@ agenda:
       minutes: 60
       icon: "door"
       label: "Doors open, networking"
-    - time: "18:00 to 18:10"
+    - time: "18:00 to 18:05"
+      minutes: 5
+      icon: "screen"
+      label: "Welcome by the host"
+      detail: "5 minutes"
+      kind: "stage"
+    - time: "18:05 to 18:15"
       minutes: 10
       icon: "speech"
-      label: "Welcome and introduction to the Claude Community"
+      label: "The Claude Community, and who is in the room"
+      detail: "with a few interactive questions"
       kind: "stage"
-    - time: "18:10 to 18:20"
-      minutes: 10
-      icon: "screen"
-      label: "Host introduction"
-      kind: "stage"
-    - time: "18:20 to 19:00"
-      minutes: 40
+    - time: "18:15 to 19:00"
+      minutes: 45
       icon: "mic"
       label: "Talk 1"
       detail: "with questions at the end"
@@ -154,7 +156,7 @@ agenda:
       icon: "people"
       label: "Networking, open end"
   notes:
-    - "The host introduction is your slot to show how your company uses Claude. Each speaker says on Sessionize whether they present in English or German."
+    - "The welcome is your five minutes as the host. After that we introduce the community and ask the room a few questions. Each speaker says on Sessionize whether they present in English or German."
 
 contact:
   heading: "Questions?"
