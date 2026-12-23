@@ -182,7 +182,7 @@ exiftool -overwrite_original -all= static/images/organizer/linda-mohamed-*.jpg
 
 ## Event pages and prompt cards
 
-An event has one content file per language with `layout: "event"` (see `content/en/1st-claude-conversation-vienna-hosted-at-ebcont.md`) and one data file, `data/events/<event>.json`: the name of the deck PDF, one alt text per slide and a `hold` list.
+An event has one content file per language with `layout: "event"` (see `content/en/event-2-claude-conversation-vienna-hosted-at-ebcont.md`) and one data file, `data/events/<event>.json`: the name of the deck PDF, one alt text per slide and a `hold` list.
 
 - **Slides:** `make event-slides EVENT=vienna-conversation DECK=/path/to/deck.pdf` writes `static/events/<event>/slides/NN.webp` and the deck PDF (needs uv). A slide number in `hold` is left out of the viewer and cut from the PDF; run the target again after changing the list, and before the commit, so a held slide never enters the history. The alt texts in the data file are public too: keep the one of a held slide neutral.
 - **Handouts:** PDF files in `static/events/<event>/downloads/`, listed under `resources` in the content file. The page links each one with a plain "Open" link that opens it in the browser in a new tab; there is no download button and no file size, and the same goes for the deck under the slides (`slides.open_label`). They are copies; the originals stay where Linda keeps them. A handout that is only partly released gets a copy with those pages only, and the page range in its file name.
@@ -190,7 +190,7 @@ An event has one content file per language with `layout: "event"` (see `content/
 - **The footer** links to the page named in `event_path` in `i18n/*.toml`. The start page finds the next event by itself.
 - **Agenda details:** an agenda item with a `detail` block opens on a click into a panel (plain `<details>`, works without JavaScript): `lead`, `steps` (icon, title, text; `flow: true` draws arrows between them), `groups` (label, items, note), `questions` (label, items with icon and text), `notes` (the field notes pages), `hosts: true` (the people of the `hosts` block) and `pacman: true` (the drawing of the `pacman` block). The length of each part is worked out from the times; `open: true` marks an open end, `optional: true` a part people may skip. A plain `more` list still works. On the evening the running part opens by itself.
 - **The hosts:** the `hosts` block of an event page (heading, text, people with name, role, text, link and either `photo` or `initials`, note). A person without a released picture gets `initials`.
-- **An event that is only announced** needs no data file: leave out `event`, `agenda`, `slides` and `resources`, and add a `soon` block (see `content/en/1st-claude-meetup-vienna-hosted-at-raiffeisen-bank-international.md`).
+- **An event that is only announced** needs no data file: leave out `event`, `agenda`, `slides` and `resources`, and add a `soon` block (see `content/en/event-3-claude-meetup-vienna-hosted-at-raiffeisen-bank-international.md`).
 - **The overview** (`layout: "events"`, `/events/` and `/de/termine/`) lists every page with `layout: "event"`, the next one first, with filters for upcoming, planned and past and for the format. It reads the `card` block of each event page.
 - **How far away an event is:** `card.start` and `card.end` (date-time with offset, for example `"2027-01-21T17:00:00+01:00"`), or `card.month` (`"2027-02"`) while only the month is known. `layouts/_partials/when.html` and `assets/js/when.js` turn them into the chip with the bars; the nearest event gets "Next up" and the pulsing dot. No date field, no chip.
 - **The pre-show** (`layout: "preshow"`, see the version of December 22, 2026 in the git history) is for the room screen: the slides listed under `slides` rotate, and a bar follows the agenda of the event page named in `event_page` by the clock. A slide on the `hold` list is never shown, even if it is listed.
@@ -198,7 +198,7 @@ An event has one content file per language with `layout: "event"` (see `content/
 ### Formats and events
 
 - **A format** (`layout: "format"`, `/vienna-conversation/`, `/vienna-meetup/`, `/vienna-workshop/`, `/vienna-impact-lab/`, `/vienna-build-day/`) says how we run it in Austria and how to host it. It stays general and never names one date in its address. It lists every event whose `card.format` matches, by itself.
-- **An event** has its own page, forever. The address holds the number (per format), the format, the city and the host: `/1st-claude-conversation-vienna-hosted-at-ebcont/`. Start from `archetypes/event.md`. If an address changes, for example once the host is known, add the old one to `aliases`.
+- **An event** has its own page, forever. The address holds the number (one count for every official Claude Community event in Austria, ours or not; Event #1 is Bregenz, November 24, 2026, whose card links to Luma), the format, the city and the host: `/event-2-claude-conversation-vienna-hosted-at-ebcont/`. Start from `archetypes/event.md`. If an address changes, for example once the host is known, add the old one to `aliases`.
 
 ### After an event: the recap
 
