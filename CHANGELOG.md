@@ -1,5 +1,19 @@
 # claudecommunity.at
 
+## v8.11  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- A map of Austria above the events, on the start page and the events page.
+  Gray small dots are cities in planning, orange dots are cities where events
+  run, the chosen city is larger. A click shows the events of that city and
+  what is planned there.
+- One page per city: Vienna, Bregenz, Linz, Graz, Hartberg, Pinkafeld, with
+  the people (Vienna: Linda and Daniel, Bregenz: Malcolm), the events there or
+  what is planned.
+- Plans as given by Linda: a Build Day in Graz in May, two days House of
+  Claude in Linz in March, both not fixed; Hartberg and Pinkafeld in
+  discussion about dates and format.
+- The line "Already talking to people in" is replaced by the map.
+
 ## v8.10  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Events timeline: the January host shows as "Hosted at RBI". The page title

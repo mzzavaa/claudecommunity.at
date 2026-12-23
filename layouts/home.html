@@ -66,9 +66,8 @@
 <section id="events" class="section section-tint home-events" aria-labelledby="home-events-title">
   <div class="container">
     <h2 id="home-events-title" class="section-head">{{ .events_label }}</h2>
-    {{- partial "event-list.html" (dict "pages" (where site.RegularPages "Layout" "event") "formats" false "plain" true "none" "") }}
+    {{- partial "event-list.html" (dict "pages" (where site.RegularPages "Layout" "event") "formats" false "plain" true "map" true "none" "") }}
     <div class="home-cities">
-      <p><strong>{{ .cities_label }}</strong> {{ delimit .cities " · " }}</p>
       <p class="button-row">
         {{- with site.GetPage (i18n "events_path") }}
         <a class="button button-primary" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>
@@ -234,7 +233,9 @@
 {{- end }}
 {{- end }}
 
-{{- with resources.Get "js/when.js" | minify | fingerprint }}
+{{- range slice "js/when.js" "js/events.js" }}
+{{- with resources.Get . | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
 {{- end }}
 {{- end }}

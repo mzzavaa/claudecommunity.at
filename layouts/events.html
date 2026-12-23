@@ -5,7 +5,7 @@
 {{- $p := .Params }}
 <section id="events" class="section section-tint events-top" aria-labelledby="page-title">
   <div class="container">
-    {{- partial "event-list.html" (dict "pages" (where site.RegularPages "Layout" "event") "formats" true "title" ($p.heading | default .Title) "none" $p.list.none) }}
+    {{- partial "event-list.html" (dict "pages" (where site.RegularPages "Layout" "event") "formats" true "map" true "title" ($p.heading | default .Title) "none" $p.list.none) }}
     <p class="tl-credit">{{ $p.list.cities | markdownify }}</p>
   </div>
 </section>

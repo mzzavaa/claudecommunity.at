@@ -1,0 +1,63 @@
+{{- define "main" }}
+{{- /* One city (layout: city): the map with this city large, the people, the
+     events there or what is planned. Texts per city: data/cities.json and the
+     front matter. People have the same card, whoever they are. */}}
+{{- $p := .Params }}{{ $slug := $p.city }}
+{{- $city := index (where hugo.Data.cities.cities "slug" $slug) 0 }}
+{{- $name := i18n (printf "city_%s" $slug) }}
+{{- $events := where (where site.RegularPages "Layout" "event") "Params.card.city" $slug }}
+<section class="page-hero city-hero" aria-labelledby="page-title">
+  <div class="container city-hero-inner">
+    <div>
+      <p class="kicker">{{ $p.kicker }}</p>
+      <h1 id="page-title">{{ .Title }}</h1>
+      <p class="city-state is-{{ $city.state }}"><span class="amap-key" aria-hidden="true"></span>{{ i18n (printf "map_%s" $city.state) }}</p>
+      {{ with $p.lead }}<p class="lead">{{ . }}</p>{{ end }}
+    </div>
+    {{- partial "austria-map.html" (dict "selected" $slug "filter" false) }}
+  </div>
+</section>
+
+{{- with $city.people }}
+<section class="section" aria-labelledby="city-people-title">
+  <div class="container">
+    <h2 id="city-people-title">{{ i18n "city_people" (dict "City" $name) }}</h2>
+    <ul class="city-people">
+      {{- range . }}
+      {{- $x := index hugo.Data.people . }}
+      <li>
+        {{- partial "avatar.html" (dict "person" (dict "name" $x.name "photo" $x.photo "initials" $x.initials) "size" 96) }}
+        <div>
+          <p class="reach-name">{{ $x.name }}</p>
+          <p class="reach-role">{{ i18n $x.role }}</p>
+          {{- range first 1 (where $x.links "icon" "linkedin") }}
+          <p class="support-links"><a href="{{ .url }}" target="_blank">{{ partial "icon.html" "linkedin" }}<span>LinkedIn</span></a></p>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+<section class="section section-tint" aria-labelledby="city-events-title">
+  <div class="container">
+    {{- if $events }}
+    <h2 id="city-events-title" class="section-head">{{ i18n "city_events" (dict "City" $name) }}</h2>
+    {{- partial "event-list.html" (dict "pages" $events "formats" false "plain" true "local" true "none" "") }}
+    {{- else }}
+    <h2 id="city-events-title" class="section-head">{{ i18n "city_plan" }}</h2>
+    <div class="city-plan">
+      {{- with $city.plan }}<p class="city-plan-text">{{ index . site.Language.Lang }}</p>{{ end }}
+      <p>{{ i18n "city_help" (dict "City" $name) }}</p>
+      <p class="button-row"><a class="button button-primary" href="{{ partial "mailto.html" (dict "to" site.Params.email "subject" (i18n "city_help_subject" (dict "City" $name))) | safeURL }}">{{ i18n "city_help_button" }}</a></p>
+    </div>
+    {{- end }}
+    {{- with site.GetPage (i18n "events_path") }}
+    <p class="city-all"><a href="{{ .RelPermalink }}">{{ i18n "events_all" }} →</a></p>
+    {{- end }}
+  </div>
+</section>
+{{- partial "event-scripts.html" . }}
+{{- end }}

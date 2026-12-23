@@ -1989,3 +1989,52 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 
 /* Timeline: city and its number in one place, also in the large row. */
 .is-featured .tl-meta { display: block; grid-column: 2; margin: 0; }
+
+/* The map of Austria (layouts/_partials/austria-map.html). Gray and small:
+   in planning. Terracotta: events run there. Large with a ring: selected. */
+.amap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px 40px; align-items: center; margin: 4px 0 28px; }
+.amap-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.amap-land { fill: var(--hover-tint); stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; }
+.amap-hit { fill: transparent; }
+.amap-pt { fill: var(--muted); stroke: var(--bg); stroke-width: 2; transition: r 0.15s ease; }
+.amap-dot.is-active .amap-pt { fill: var(--terracotta); }
+.amap-dot.is-selected .amap-pt { r: 11px; stroke: var(--fg); stroke-width: 2.5; }
+.amap-dot text { font: 500 15px var(--font-sans); fill: var(--muted); }
+.amap-dot.is-active text, .amap-dot.is-selected text { fill: var(--fg); }
+.amap-dot.is-selected text { font-weight: 700; }
+.amap-dot:hover .amap-pt, .amap-dot:focus-visible .amap-pt { stroke: var(--fg); }
+.amap-dot:focus { outline: none; }
+.amap-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+.is-active > .amap-key { background: var(--terracotta); }
+.amap-cities { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.amap-cities a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+.amap-cities a:hover { border-color: var(--fg); }
+.amap-cities a.is-selected { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
+.amap-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; font-size: 0.85rem; color: var(--muted); }
+.amap-legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.amap-note { margin: 0; color: var(--muted); }
+div.amap-note { padding: 14px 16px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); color: var(--fg); }
+div.amap-note p { margin: 0 0 6px; }
+div.amap-note p:last-child { margin-bottom: 0; }
+.amap-note-title span { margin-left: 6px; font-size: 0.85rem; color: var(--muted); }
+.amap-note a { font-weight: 600; }
+@media (max-width: 760px) {
+  .amap { grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+  .amap-dot text { display: none; }
+  .amap-dot.is-selected text { display: block; font-size: 22px; }
+}
+
+/* City pages (layouts/city.html). */
+.city-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: center; }
+.city-hero .amap { grid-template-columns: 1fr; margin: 0; }
+.city-hero .amap-legend { margin-bottom: 0; }
+.city-state { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; font-weight: 600; font-size: 0.95rem; }
+.city-people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.city-people li { display: flex; align-items: center; gap: 18px; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.city-people p { margin: 0; }
+.city-people .support-links { margin-top: 8px; }
+.city-plan { max-width: 62ch; padding: 22px 24px; border-radius: var(--radius); background: var(--bg); border: 1px solid var(--line); }
+.city-plan-text { font-family: var(--font-serif); font-size: 1.35rem; line-height: 1.35; margin: 0 0 12px; }
+.city-all { margin: 24px 0 0; font-weight: 600; }
+@media (max-width: 760px) { .city-hero-inner { grid-template-columns: 1fr; } }
+.amap-dot, .amap-dot text { text-decoration: none; }
