@@ -209,6 +209,15 @@
           </a>
         </li>
         {{- end }}
+        {{- with $p.community.idea }}
+        <li class="format-idea">
+          {{ partial "icon.html" "bulb" }}
+          <strong>{{ .title }}</strong>
+          <span>{{ .text }}</span>
+          <a href="{{ partial "mailto.html" (dict "subject" .subject) | safeURL }}">{{ partial "icon.html" "mail" }}{{ .mail_label }}</a>
+          <a href="{{ site.Params.booking_15min }}" target="_blank">{{ partial "icon.html" "phone-call" }}{{ .call_label }}</a>
+        </li>
+        {{- end }}
       </ul>
       <p class="note"><a href="{{ $formats.RelPermalink }}">{{ $p.community.formats_more }}</a></p>
     </div>
