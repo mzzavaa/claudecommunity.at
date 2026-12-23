@@ -1,0 +1,6 @@
+{{- /* planned, upcoming or past, at build time. Pass the page. */ -}}
+{{- $c := .Params.card -}}
+{{- $s := "upcoming" -}}
+{{- if $c.month }}{{ $s = "planned" }}{{ end -}}
+{{- if $c.past }}{{ $s = "past" }}{{ else }}{{ with $c.end }}{{ if lt (time.AsTime .) now }}{{ $s = "past" }}{{ end }}{{ end }}{{ end -}}
+{{- return $s -}}

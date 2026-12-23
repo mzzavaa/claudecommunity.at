@@ -1,9 +1,8 @@
 {{- define "main" }}
-{{- /* All events (layout: events): one card per page that uses layout "event",
-     in date order (front matter card.date). The card texts come from the
+{{- /* All events (layout: events): every page that uses layout "event", with
+     filters (layouts/_partials/event-list.html). The card texts come from the
      front matter of each event page, so there is one place per event. */}}
 {{- $p := .Params }}
-{{- $all := slice }}
 <section class="page-hero" aria-labelledby="page-title">
   <div class="container">
     {{- with $p.kicker }}
@@ -11,44 +10,24 @@
     {{- end }}
     <h1 id="page-title">{{ .Title }}</h1>
     {{- with $p.lead }}
-    <p class="lead">{{ . }}</p>
+    <p class="lead">{{ . | markdownify }}</p>
     {{- end }}
   </div>
 </section>
 
 <section id="events" class="section section-tint" aria-labelledby="events-title">
   <div class="container">
-    <div class="prose section-head">
-      <h2 id="events-title">{{ $p.list.heading }}</h2>
-      {{- with $p.list.text }}
-      <p>{{ . | markdownify }}</p>
-      {{- end }}
-    </div>
-    {{- $all = sort (where site.RegularPages "Layout" "event") "Params.card.date" }}
-    <ul class="format-grid">
-      {{- range $all }}{{ if not .Params.card.past }}{{ partial "event-card.html" . }}{{ end }}{{ end }}
-    </ul>
+    <h2 id="events-title" class="visually-hidden">{{ $p.list.heading }}</h2>
+    {{- partial "event-list.html" (dict "pages" (where site.RegularPages "Layout" "event") "formats" true "none" $p.list.none) }}
     <p class="note prose when-legend" hidden>{{ i18n "when_legend" }}</p>
-    {{- range $p.list.notes }}
-    <p class="note prose">{{ . | markdownify }}</p>
-    {{- end }}
   </div>
 </section>
-{{- $past := where $all "Params.card.past" true }}
-{{- with $past }}
-<section id="past" class="section" aria-labelledby="past-title">
+
+<section class="section" aria-labelledby="formats-title">
   <div class="container">
-    <div class="prose section-head">
-      <h2 id="past-title">{{ $p.past.heading }}</h2>
-      <p>{{ $p.past.text }}</p>
-    </div>
-    <ul class="format-grid">
-      {{- range sort . "Params.card.date" "desc" }}{{ partial "event-card.html" . }}{{ end }}
-    </ul>
+    <h2 id="formats-title">{{ $p.formats.heading }}</h2>
+    {{- partial "format-links.html" "" }}
   </div>
 </section>
-{{- end }}
-{{- with resources.Get "js/when.js" | minify | fingerprint }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
-{{- end }}
+{{- partial "event-scripts.html" . }}
 {{- end }}

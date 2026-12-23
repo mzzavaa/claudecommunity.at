@@ -1,77 +1,86 @@
 ---
-title: "Vienna Claude Conversation"
-linkTitle: "December 22: Conversation"
-translationKey: "vienna-conversation"
-layout: "event"
-description: "The first Claude Community event in Vienna, December 22, 2026: pictures, slides and handouts of the Conversation at EBCONT in Millennium Tower."
-event: "vienna-conversation"
-card:
-  date: "2026-12-22"
-  start: "2026-12-22T17:00:00+01:00"
-  end: "2026-12-22T22:00:00+01:00"
-  plate: "vienna-conversation"
-  plate_alt: "Claude Community Vienna Conversation plate."
-  when: "Conversation · Tuesday, December 22, 2026"
-  where: "EBCONT, Millennium Tower, Vienna"
-  status: "Thank you for coming. Pictures, slides and handouts are on the page."
-  past: true
-kicker: "Tuesday, December 22, 2026 · Vienna"
-lead: "The first Claude Community event in Vienna was a Conversation. No talks, no stage: the people building with Claude in this city, in one room."
-
-recap:
-  kicker: "Looking back"
-  heading: "Thank you for coming"
-  text: "The first evening of the Claude Community in Vienna is behind us. Thank you to everyone who came, joined a group and shared how they work with Claude."
-  stats:
-    - value: "42"
-      label: "people checked in"
-    - value: "about 10"
-      label: "more walked in without a registration"
-  thanks:
-    - icon: "camera"
-      title: "Dmytro Hlotenko"
-      text: "A special thank you to [Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/), who took all the pictures of the evening."
-    - icon: "tag"
-      title: "Shakira Mohamed"
-      text: "Thank you for your support with the check-in and the name tags, and for moderating the group of the students in the question rounds."
-    - icon: "people"
-      title: "Daniel Baumgartner"
-      text: "Thank you for co-organizing the evening, and for moderating one of the groups."
-    - icon: "building"
-      title: "EBCONT"
-      text: "Thank you to Markus Stangl and Rene for the opportunity to hold the event at EBCONT, to Rene for the catering and the hosting, and to Robert Haslinger for moderating the group of the engineers in the question rounds. And thank you to everyone else from EBCONT who helped during the evening."
-
-pictures:
-  heading: "Pictures"
-  text: "The evening in 91 pictures. Click one to see it large."
-  use_heading: "You can use these pictures"
-  use: "Post them, share them, put them in your slides. Please mention the photographer every time: **Dmytro Hlotenko** (Dima), and link to [his LinkedIn profile](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)."
-  copyright: "All pictures © 2026 Dmytro Hlotenko."
-  remove: "You are in a picture and do not want to be? [Write to us](mailto:letstalk@lindamohamed.com?subject=Picture%20of%20the%20Conversation) and we take it down. Name tags of guests are blurred."
-  more: "Show all 91 pictures"
+title: "Conversation"
+linkTitle: "Conversation"
+translationKey: "format-conversation"
+layout: "format"
+format: "conversation"
+description: "The Conversation format of the Claude Community Austria: how it works, the agenda, the handouts, what came out of the first one, and how to host one."
+kicker: "How we do events in Austria"
+lead: "One big open question, and the whole room answers it. No talks, no stage, no audience: everyone takes part."
+plate: "vienna-conversation"
+plate_alt: "Claude Community Vienna Conversation plate: two speech bubbles."
 
 facts:
-  - icon: "calendar"
-    label: "When"
-    text: "Tuesday, December 22, 2026. Doors opened at 17:00, the program started at 18:00."
-  - icon: "pin"
-    label: "Where"
-    text: "EBCONT, Millennium Tower, 36th floor, Vienna."
+  - icon: "clock"
+    label: "Time"
+    text: "One evening. Our first one had three short rounds and three breaks."
   - icon: "people"
-    label: "Hosts"
-    text: "Linda Mohamed and Daniel Baumgartner. Both are volunteers, not Anthropic employees."
-  - icon: "calendar"
-    label: "Next event"
-    text: "The first meetup is on January 21, 2027. [See the program](/vienna-meetup-january/)."
+    label: "Group"
+    text: "Our first one had about 50 people, in groups that change every round."
+  - icon: "building"
+    label: "Room"
+    text: "Open space and high tables. No stage and no rows of chairs."
+  - icon: "check"
+    label: "To prepare"
+    text: "One question, one moderator per group and the handouts below."
 
-question:
-  kicker: "The question of the evening"
-  heading: "What should the Claude Community in Vienna be for?"
-  text: "We asked two things: how people use Claude today, and what they need from this community next year."
+how:
+  heading: "How it works"
+  steps:
+    - icon: "question"
+      title: "One question"
+      text: "Ours was: What should the Claude Community in Vienna be for?"
+    - icon: "people"
+      title: "Small groups"
+      text: "Four groups, one moderator each. First by what you do, then by how you use Claude."
+    - icon: "pen"
+      title: "Alone, then together"
+      text: "Two minutes of writing, then pairs, then the group."
+    - icon: "cup"
+      title: "Long breaks"
+      text: "Twenty minutes after every round. That is where people connect."
+    - icon: "mic"
+      title: "Every group presents"
+      text: "Four minutes each: best tips, wishes, open questions."
+
+outcome:
+  heading: "What came out of the first one"
+  text: "From the evening on December 22, 2026, and from the registrations. No names."
+  blocks:
+    - heading: "Talks you would come for"
+      text: "15 submitted talks, 10 votes on Slido, as many choices as you like. These got the most votes."
+      max: 10
+      bars:
+        - { label: "Running a company alone with a team of Claude agents", value: 9 }
+        - { label: "Four ways to split work across agents, measured on cost", value: 6 }
+        - { label: "Loop engineering: when to let an agent run and when to step in", value: 6 }
+        - { label: "Spending real money on AI: where is the business value?", value: 6 }
+        - { label: "Local models first, cloud when needed: a hybrid approach", value: 5 }
+        - { label: "Many agent-built worlds fused into one (live demos)", value: 5 }
+        - { label: "After the first working app: judgment, ownership and maintenance", value: 5 }
+    - heading: "Topics you asked for"
+      text: "From 67 registrations on Luma, one topic per person, grouped by us."
+      max: 22
+      bars:
+        - { label: "Daily workflow", value: 22 }
+        - { label: "Agents", value: 18 }
+        - { label: "Beyond code", value: 10 }
+        - { label: "What is new", value: 10 }
+        - { label: "Getting started, or something general", value: 7 }
+  wishes:
+    heading: "What else you wished for"
+    items:
+      - { icon: "speech", text: "A Discord community" }
+      - { icon: "bulb", text: "How do you get expertise?" }
+      - { icon: "book", text: "Deep dives" }
+      - { icon: "flag", text: "Focused events" }
+      - { icon: "people", text: "Small groups" }
+      - { icon: "share", text: "Connect with others" }
+    note: "There were more wishes. We will work them into the upcoming events."
 
 agenda:
   heading: "Agenda"
-  text: "How the evening was planned, for anyone who wants to run one like it. The groups changed every round. Click a part to see how it works."
+  text: "The plan of our first evening, as a template. Click a part to see how it works."
   date: "2026-12-22"
   offset: "+01:00"
   end: "22:00"
@@ -99,13 +108,12 @@ agenda:
       icon: "megaphone"
       label: "Welcome"
       detail:
-        hosts: true
         steps:
           - icon: "megaphone"
             title: "Welcome, 5 minutes"
             text: "Linda and Daniel open the evening."
           - icon: "building"
-            title: "EBCONT, 5 minutes"
+            title: "The host, 5 minutes"
             text: "A few words from our host, and housekeeping."
           - icon: "camera"
             title: "Pictures"
@@ -255,9 +263,7 @@ agenda:
             text: "Drop it in the box at the exit."
           - icon: "book"
             title: "Field notes"
-            text: "Keep them, and bring them on January 21."
-  notes:
-    - "This is the agenda as it was published on [Luma](https://luma.com/claude-vp88) before the evening."
+            text: "Keep them, and bring them to the next event."
 
 pacman:
   title: "Stand like Pac-Man"
@@ -268,33 +274,10 @@ pacman:
     - "On your own: look for a gap. It is an invitation."
   credit: "The [Pac-Man rule](https://ericholscher.com/blog/2017/aug/2/pacman-rule-conferences/) is by Eric Holscher."
 
-hosts:
-  heading: "Meet your hosts"
-  text: "The two people who organize the Claude Community events in Vienna. Both are volunteers."
-  people:
-    - name: "Linda Mohamed"
-      role: "Organizer, Claude Community Ambassador"
-      text: "Independent AI & Cloud Consultant and AWS Community Hero, based in Vienna."
-      photo: "images/organizer/linda-mohamed"
-      photo_alt: "Portrait of Linda Mohamed"
-      who: "linda"
-    - name: "Daniel Baumgartner"
-      role: "Co-organizer"
-      text: "Finds venues, helps select the speakers and takes care of the organization around the events."
-      photo: "images/organizer/daniel-baumgartner"
-      photo_alt: "Portrait of Daniel Baumgartner"
-      who: "daniel"
-
-slides:
-  heading: "Slides"
-  text: "The deck of the evening, slide by slide. Use the arrow keys, or swipe."
-  open_label: "Open the whole deck in a new tab"
-  notes:
-    - "Some slides of the deck are not published here."
-
+assets: "vienna-conversation"
 resources:
   heading: "Handouts"
-  text: "What lay on the tables and hung on the wall. The field notes are free to copy for your own community."
+  text: "What lies on the tables and hangs on the wall. The field notes are free to copy for your own community."
   open_label: "Open"
   notes:
     - "The exit pass, the last page of the field notes and the second page of the practice canvas are not published here."
@@ -331,12 +314,29 @@ prompts:
   text: "The cards that let your own Claude take you through the evening: one starter message, then one short card per part."
   label: "Prompt cards"
 
-after:
-  heading: "Still to come"
-  text: "We will publish the three best tips of every group on this page. No names."
+events:
+  heading: "Conversation events"
+  text: "Every Conversation in Austria, with pictures and slides once it is over."
+  none: "No date yet. The first one can be yours."
 
-next:
-  heading: "What happens next"
-  text: "On January 21 we hold the first meetup, with two talks on Claude Code at enterprise scale. February is a hands-on workshop. Everything after that comes out of this evening."
-  label: "Events on Luma"
+open:
+  heading: "Your idea, your structure"
+  text: "This is how we run it today, not a rule. Another length, another group, another question, another language, another city: tell us your idea and we work it out together."
+
+host:
+  heading: "You want to host this format?"
+  text: "Vienna, Linz, Graz or anywhere else in Austria: you bring the room, we help with the rest. It starts with a 15-minute call."
+  call: "Book a call about hosting"
+  guide: "What a host needs"
+
+cities:
+  heading: "In other cities"
+  text: "Anthropic does not publish a definition of each format. These event pages show how other cities run it."
+  items:
+    - label: "Oslo"
+      url: "https://luma.com/claude-326i"
+    - label: "Zurich"
+      url: "https://luma.com/claude-ycsc"
+    - label: "Munich"
+      url: "https://luma.com/claude-ic8e"
 ---

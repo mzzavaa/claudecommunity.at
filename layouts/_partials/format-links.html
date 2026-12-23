@@ -1,0 +1,13 @@
+{{- /* The five formats as small links to their pages. Pass the format to leave out, or "". */}}
+{{- $skip := . }}
+<ul class="format-links">
+  {{- range slice "meetup" "workshop" "conversation" "impact-lab" "build-day" }}
+  {{- if ne . $skip }}
+  {{- with site.GetPage (printf "/vienna-%s" .) }}
+  <li><a href="{{ .RelPermalink }}">
+    {{- if site.Params.brand_plates }}{{ partial "plate.html" (dict "slug" .Params.plate "alt" "" "sizes" "72px") }}{{ end }}
+    <span><strong>{{ .Title }}</strong><span>{{ .Params.lead }}</span></span></a></li>
+  {{- end }}
+  {{- end }}
+  {{- end }}
+</ul>

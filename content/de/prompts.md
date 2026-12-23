@@ -41,13 +41,13 @@ everything:
   link:
     when: "Kostenlos"
     title: "Als Link"
-    text: "Die Agenda und die veröffentlichten Folien und Unterlagen stehen auf der Eventseite, zum Öffnen und Lesen."
+    text: "Die Agenda und die Unterlagen stehen auf der Seite des Formats, zum Öffnen und Lesen."
     label: "Unterlagen öffnen"
     qr_alt: "QR-Code, der die Unterlagen des Abends am Handy öffnet."
   claude:
     when: "Freiwillig · über Ihr eigenes Kontingent"
     title: "Claude lesen lassen"
-    prompt: "Lies die Seite EVENT_URL und gib mir einen Überblick in fünf Zeilen. Es ist die Seite der Claude Conversation in Wien am 22. Dezember 2026, mit der Agenda und einer Zeile zu jeder veröffentlichten Folie und Unterlage. Frage mich dann, was ich damit machen will."
+    prompt: "Lies die Seite EVENT_URL und gib mir einen Überblick in fünf Zeilen. Es ist die Seite des Formats Conversation der Claude Community Austria, mit der Agenda, den Ergebnissen des ersten Abends und einer Zeile zu jeder Unterlage. Frage mich dann, was ich damit machen will."
     cost: "Claude liest dafür eine Webseite und verbraucht daher mehr von Ihrem Kontingent als eine Karte. Der Webzugriff muss in Claude eingeschaltet sein. Claude bekommt den Text der Seite und eine Zeile pro Folie. Die Folien und Unterlagen selbst sind Bilder, und die liest Claude von der Seite nicht."
     qr_alt: "QR-Code, der diesen Prompt am Handy öffnet."
 

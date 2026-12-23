@@ -36,6 +36,11 @@
       <a class="button button-secondary" href="{{ .RelPermalink }}">{{ $p.prompts.label }}</a>
       {{- end }}
       {{- end }}
+      {{- with $p.format_link }}
+      {{- with site.GetPage .page }}
+      <a class="button button-secondary" href="{{ .RelPermalink }}">{{ $p.format_link.label }}</a>
+      {{- end }}
+      {{- end }}
       {{- with $p.register }}
       <a class="button button-primary" href="{{ site.Params.luma_url }}"{{ if partial "is-external.html" site.Params.luma_url }} target="_blank"{{ end }}>{{ .label }}</a>
       {{- end }}
@@ -83,6 +88,39 @@
 </section>
 {{- end }}
 
+{{- /* What the community said: quotes without names, and posts (front matter `voices`) */}}
+{{- with $p.voices }}
+<section id="voices" class="section" aria-labelledby="voices-title">
+  <div class="container">
+    <div class="section-head voices-head">
+      <div class="prose">
+        <h2 id="voices-title">{{ .heading }}</h2>
+        <p class="lead">{{ .text }}</p>
+      </div>
+      {{- with .rating }}
+      <p class="voices-rating"><strong>{{ .value }}</strong><span>{{ .label }}</span></p>
+      {{- end }}
+    </div>
+    <ul class="voices">
+      {{- range .quotes }}
+      <li><figure><blockquote{{ with .lang }} lang="{{ . }}"{{ end }}><p>{{ .text }}</p></blockquote><figcaption>{{ .from }}</figcaption></figure></li>
+      {{- end }}
+    </ul>
+    {{- with .posts }}
+    <h3 class="voices-posts-title">{{ $p.voices.posts_heading }}</h3>
+    <ul class="voices-posts">
+      {{- range . }}
+      <li><a href="{{ .url }}" target="_blank">{{ partial "icon.html" "linkedin" }}<span><strong lang="en">{{ .title }}</strong><span>{{ .by }}</span></span></a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- with .posts_note }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
 {{- /* Pictures: data/events/<event>-pictures.json, files by
      scripts/event-pictures.py. The highlights are visible, the others open
      with a click. Every picture is a link to the large file, so the gallery
@@ -119,6 +157,20 @@
 </section>
 {{- end }}
 
+{{- /* What came out of it lives on the page of the format -------------------- */}}
+{{- with $p.format_link }}
+{{- $f := site.GetPage .page }}
+<section class="section" aria-labelledby="outcome-link-title">
+  <div class="container">
+    <div class="prose">
+      <h2 id="outcome-link-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+      <p class="button-row"><a class="button button-primary" href="{{ $f.RelPermalink }}#outcome">{{ .heading }}</a><a class="button button-secondary" href="{{ $f.RelPermalink }}#resources">{{ i18n "handouts" }}</a></p>
+    </div>
+  </div>
+</section>
+{{- end }}
+
 {{- /* Details follow: an event that is announced but not planned out yet ----- */}}
 {{- with $p.soon }}
 <section class="section" aria-labelledby="soon-title">
@@ -145,112 +197,7 @@
 </section>
 {{- end }}
 
-{{- /* Agenda --------------------------------------------------------------- */}}
-{{- with $p.agenda }}
-{{- $day := .date }}
-{{- $offset := .offset }}
-<section id="agenda" class="section section-tint" aria-labelledby="agenda-title">
-  <div class="container">
-    <div class="section-head prose">
-      <h2 id="agenda-title">{{ .heading }}</h2>
-      <p class="lead">{{ .text }}</p>
-    </div>
-    <ol class="agenda event-agenda" data-now-label="{{ .now_label }}">
-      {{- $items := .items }}
-      {{- $last := .end }}
-      {{- range $i, $item := $items }}
-      {{- $end := $last }}
-      {{- with index $items (add $i 1) }}{{ $end = .time }}{{ end }}
-      {{- /* How long the part is: the minutes until the next part starts. */}}
-      {{- $a := split $item.time ":" }}
-      {{- $b := split $end ":" }}
-      {{- $from := add (mul (sub (int (printf "1%s" (index $a 0))) 100) 60) (sub (int (printf "1%s" (index $a 1))) 100) }}
-      {{- $to := add (mul (sub (int (printf "1%s" (index $b 0))) 100) 60) (sub (int (printf "1%s" (index $b 1))) 100) }}
-      {{- $mins := sub $to $from }}
-      <li class="agenda-row{{ with $item.kind }} agenda-{{ . }}{{ end }}{{ if $item.optional }} agenda-optional{{ end }}" data-start="{{ $day }}T{{ $item.time }}:00{{ $offset }}" data-end="{{ $day }}T{{ $end }}:00{{ $offset }}">
-        <span class="agenda-time">{{ $item.time }}{{ if not $item.open }}<span class="agenda-mins">{{ $mins }} {{ i18n "agenda_min" }}</span>{{ end }}</span>
-        <span class="agenda-icon">{{ partial "icon.html" $item.icon }}</span>
-        {{- if $item.detail }}
-        {{- $d := $item.detail }}
-        <details class="agenda-label agenda-more">
-          <summary><span class="agenda-summary-text">{{ $item.label }}{{ if $item.optional }}<span class="agenda-tag">{{ i18n "agenda_optional" }}</span>{{ end }}</span></summary>
-          <div class="agenda-panel">
-            <p class="agenda-meta">
-              <span class="agenda-chip">{{ partial "icon.html" "clock" }}<span>{{ if $item.open }}{{ i18n "agenda_from" }} {{ $item.time }} · {{ i18n "agenda_open" }}{{ else }}{{ $item.time }} {{ i18n "agenda_to" }} {{ $end }} · {{ $mins }} {{ i18n "agenda_minutes" }}{{ end }}</span></span>
-              {{- with $d.notes }}
-              <span class="agenda-chip">{{ partial "icon.html" "book" }}<span>{{ . }}</span></span>
-              {{- end }}
-            </p>
-            {{- with $d.lead }}
-            <p class="agenda-lead">{{ . }}</p>
-            {{- end }}
-            {{- with $d.groups }}
-            <div class="agenda-block">
-              <p class="agenda-block-label">{{ .label }}</p>
-              <ol class="agenda-groups">
-                {{- range $n, $g := .items }}
-                <li><span class="agenda-group-n">{{ add $n 1 }}</span>{{ $g }}</li>
-                {{- end }}
-              </ol>
-              {{- with .note }}
-              <p class="agenda-block-note">{{ . }}</p>
-              {{- end }}
-            </div>
-            {{- end }}
-            {{- with $d.steps }}
-            <ol class="agenda-steps{{ if $d.flow }} agenda-steps-flow{{ end }}">
-              {{- range . }}
-              <li><span class="agenda-step-icon">{{ partial "icon.html" .icon }}</span><span class="agenda-step-text"><strong>{{ .title }}</strong>{{ with .text }}<span>{{ . }}</span>{{ end }}</span></li>
-              {{- end }}
-            </ol>
-            {{- end }}
-            {{- with $d.questions }}
-            <div class="agenda-block">
-              <p class="agenda-block-label">{{ .label }}</p>
-              <ul class="agenda-questions">
-                {{- range .items }}
-                <li>{{ partial "icon.html" .icon }}<span>{{ .text }}</span></li>
-                {{- end }}
-              </ul>
-            </div>
-            {{- end }}
-            {{- if $d.hosts }}
-            {{- with $p.hosts }}
-            <ul class="agenda-people">
-              {{- range .people }}
-              <li>{{ partial "avatar.html" (dict "person" . "size" 48) }}<span><strong>{{ .name }}</strong><span>{{ .role }}</span></span></li>
-              {{- end }}
-            </ul>
-            {{- end }}
-            {{- end }}
-            {{- if $d.pacman }}
-            {{- with $p.pacman }}
-            {{- partial "pacman.html" . }}
-            {{- end }}
-            {{- end }}
-          </div>
-        </details>
-        {{- else if $item.more }}
-        <details class="agenda-label agenda-more">
-          <summary>{{ $item.label }}</summary>
-          <div class="agenda-more-body">
-            {{- range $item.more }}
-            <p>{{ . | markdownify }}</p>
-            {{- end }}
-          </div>
-        </details>
-        {{- else }}
-        <span class="agenda-label">{{ $item.label }}{{ with $item.detail }}<span class="agenda-detail">{{ . }}</span>{{ end }}</span>
-        {{- end }}
-      </li>
-      {{- end }}
-    </ol>
-    {{- range .notes }}
-    <p class="note prose">{{ . | markdownify }}</p>
-    {{- end }}
-  </div>
-</section>
-{{- end }}
+{{- partial "event-agenda.html" . }}
 
 {{- /* The hosts -------------------------------------------------------------- */}}
 {{- with $p.hosts }}
@@ -348,49 +295,9 @@
 </section>
 {{- end }}
 
-{{- /* Handouts and everything else to take along --------------------------- */}}
-{{- with $p.resources }}
-<section id="resources" class="section" aria-labelledby="resources-title">
-  <div class="container">
-    <div class="section-head prose">
-      <h2 id="resources-title">{{ .heading }}</h2>
-      <p class="lead">{{ .text }}</p>
-    </div>
-    <ul class="tool-grid download-grid">
-      {{- range .items }}
-      {{- $file := printf "%s/downloads/%s" $base .file }}
-      <li class="tool-card">
-        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
-        <h3>{{ .title }}</h3>
-        {{- with .format }}
-        <p class="tool-format">{{ . }}</p>
-        {{- end }}
-        <p>{{ .text }}</p>
-        <p class="tool-link"><a href="{{ $file | relURL }}" target="_blank" aria-label="{{ $p.resources.open_label }}: {{ .title }}">{{ $p.resources.open_label }}</a></p>
-      </li>
-      {{- end }}
-    </ul>
-    {{- range .notes }}
-    <p class="note prose">{{ . | markdownify }}</p>
-    {{- end }}
-  </div>
-</section>
-{{- end }}
+{{- partial "event-resources.html" . }}
 
-{{- /* Prompt cards --------------------------------------------------------- */}}
-{{- with $p.prompts }}
-{{- with $prompts }}
-<section class="section section-tint" aria-labelledby="event-prompts-title">
-  <div class="container">
-    <div class="prose">
-      <h2 id="event-prompts-title">{{ $p.prompts.heading }}</h2>
-      <p class="lead">{{ $p.prompts.text }}</p>
-      <p class="button-row"><a class="button button-primary" href="{{ .RelPermalink }}">{{ $p.prompts.label }}</a></p>
-    </div>
-  </div>
-</section>
-{{- end }}
-{{- end }}
+{{- partial "event-prompts.html" . }}
 
 {{- /* After the evening, and what comes next -------------------------------- */}}
 <section class="section section-ink" aria-labelledby="next-title">

@@ -3,15 +3,13 @@ title: "Termine"
 linkTitle: "Alle Termine"
 translationKey: "events"
 layout: "events"
-description: "Alle Events der Claude Community in Wien: die Conversation am 22. Dezember 2026, das erste Meetup am 21. Jänner 2027 und der Workshop im Februar 2027, jedes mit eigener Seite."
-kicker: "Claude Community Austria · Wien"
-lead: "Alle Events der Claude Community in Wien, jedes mit eigener Seite."
+description: "Alle Events der Claude Community in Österreich, geplant, bevorstehend und vergangen, mit Filtern nach Datum und Format. Jedes Event hat eine eigene Seite."
+kicker: "Claude Community Austria"
+lead: "Alles, was geplant ist, was bevorsteht und was vorbei ist. Alle Events sind kostenlos, die Anmeldung läuft über [Luma](https://luma.com/claudecommunity)."
 
 list:
-  heading: "Nächste Events in Wien"
-  text: "Die Anmeldung zu jedem Event läuft über [Luma](https://luma.com/claudecommunity). Alle Events sind kostenlos."
-
-past:
-  heading: "Vergangene Events"
-  text: "Fotos, Folien und Unterlagen bleiben online."
+  heading: "Alle Events"
+  none: "Hier gibt es noch kein Event."
+formats:
+  heading: "So machen wir Events in Österreich"
 ---

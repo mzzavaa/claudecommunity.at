@@ -1,0 +1,31 @@
+{{- /* Handouts (front matter `resources`, files of the event named in `assets` or `event`). Pass the page. */}}
+{{- $p := .Params }}
+{{- $base := printf "events/%s" ($p.assets | default $p.event) }}
+{{- /* Handouts and everything else to take along --------------------------- */}}
+{{- with $p.resources }}
+<section id="resources" class="section" aria-labelledby="resources-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="resources-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <ul class="tool-grid download-grid">
+      {{- range .items }}
+      {{- $file := printf "%s/downloads/%s" $base .file }}
+      <li class="tool-card">
+        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
+        <h3>{{ .title }}</h3>
+        {{- with .format }}
+        <p class="tool-format">{{ . }}</p>
+        {{- end }}
+        <p>{{ .text }}</p>
+        <p class="tool-link"><a href="{{ $file | relURL }}" target="_blank" aria-label="{{ $p.resources.open_label }}: {{ .title }}">{{ $p.resources.open_label }}</a></p>
+      </li>
+      {{- end }}
+    </ul>
+    {{- range .notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
