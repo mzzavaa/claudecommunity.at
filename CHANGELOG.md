@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.7  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Recap: the wish "A Discord community" is followed by a plain "Join" link.
+  The footer link reads "Join the Discord".
+
 ## v8.6  ·  December 23, 2026
 Discord. Source: Linda, December 23, 2026.
 - New page /discord/ (and /de/discord/): what the Discord is for and a button

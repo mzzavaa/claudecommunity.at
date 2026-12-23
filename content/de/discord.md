@@ -1,5 +1,6 @@
 ---
 title: "Discord"
+linkTitle: "Dem Discord beitreten"
 translationKey: "discord"
 layout: "join"
 link: "discord_url"
