@@ -1,42 +1,42 @@
-// Event lists with filters (layouts/_partials/event-list.html). Without
-// JavaScript every event is visible and the filters stay hidden.
+// Event lists (layouts/_partials/event-list.html): menus for city and format, and
+// events move to "Past events" once they are over. Without JavaScript every event
+// is visible and the menus stay hidden.
 (function () {
   document.querySelectorAll('[data-event-list]').forEach(function (list) {
     var tiles = [].slice.call(list.querySelectorAll('.event-tile'));
     var bar = list.querySelector('.event-filters'), none = list.querySelector('.event-none');
-    var buttons = [].slice.call(list.querySelectorAll('[data-filter]'));
-    var on = { state: '', format: '', city: '' }, link = list.hasAttribute('data-link');
+    var groups = [].slice.call(list.querySelectorAll('[data-group]'));
+    var menus = [].slice.call(list.querySelectorAll('select[data-filter]'));
     if (!tiles.length) return;
-    // An event that ended after the last build counts as past.
-    var past = list.querySelector('[data-value="past"]');
+    var past = list.querySelector('[data-group="past"] .event-tiles');
     tiles.forEach(function (t) {
-      if (t.dataset.end && Date.parse(t.dataset.end) < Date.now() && t.dataset.state !== 'past') {
+      if (t.dataset.end && t.dataset.state !== 'past' && Date.parse(t.dataset.end) < Date.now()) {
         t.dataset.state = 'past';
-        t.querySelector('.tag-state').textContent = past.textContent;
+        past.insertBefore(t, past.firstChild);
       }
     });
     var show = function () {
-      var n = 0;
       tiles.forEach(function (t) {
-        var hit = (!on.state || t.dataset.state === on.state) && (!on.format || t.dataset.format === on.format) && (!on.city || t.dataset.city === on.city);
-        t.hidden = !hit; if (hit) n++;
+        t.hidden = menus.some(function (m) { return m.value && t.dataset[m.dataset.filter] !== m.value; });
       });
-      none.hidden = n > 0;
-      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(on[b.dataset.filter] === b.dataset.value)); });
+      groups.forEach(function (g) { g.hidden = !g.querySelector('.event-tile:not([hidden])'); });
+      none.hidden = tiles.some(function (t) { return !t.hidden; });
     };
-    buttons.forEach(function (b) { b.addEventListener('click', function () { on[b.dataset.filter] = b.dataset.value; show(); keep(); }); });
-    // The filters are part of the address: /events/?city=vienna can be shared.
-    var keep = function () {
-      if (!link) return;
-      var q = new URLSearchParams();
-      Object.keys(on).forEach(function (k) { if (on[k]) q.set(k, on[k]); });
-      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
-    };
-    if (link) {
+    if (bar) {
+      // The choice is part of the address: /events/?city=vienna can be shared.
       var from = new URLSearchParams(location.search);
-      buttons.forEach(function (b) { if (b.dataset.value && from.get(b.dataset.filter) === b.dataset.value) on[b.dataset.filter] = b.dataset.value; });
+      menus.forEach(function (m) {
+        var v = from.get(m.dataset.filter);
+        if ([].some.call(m.options, function (o) { return o.value === v; })) m.value = v;
+        m.addEventListener('change', function () {
+          var q = new URLSearchParams();
+          menus.forEach(function (x) { if (x.value) q.set(x.dataset.filter, x.value); });
+          history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+          show();
+        });
+      });
+      bar.hidden = false;
     }
-    bar.hidden = false;
     show();
   });
 })();

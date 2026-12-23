@@ -1,5 +1,14 @@
 # claudecommunity.at
 
+## v5.0  ·  December 23, 2026
+One count for Austria. Source: Linda, December 23, 2026.
+- Events are numbered across Austria, over all cities and formats: #1 Meetup
+  Bregenz (links to Luma), #2 Conversation at EBCONT, #3 Meetup at Raiffeisen
+  Bank International, #4 Workshop. The tags show "Event #2", then the format.
+  Addresses start with event-2-…, the old ones redirect.
+- Events page: "Coming up" and "Past events", and two menus for city and format
+  instead of rows of buttons.
+
 ## v4.6  ·  December 23, 2026
 After a test of both forms from start to end.
 - Both forms say that an email with a link to confirm follows.

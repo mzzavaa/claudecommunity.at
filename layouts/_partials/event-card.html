@@ -9,14 +9,16 @@
           {{- if $c.photo }}
           <img src="{{ printf "%s.webp" $c.photo | relURL }}" width="600" height="400" alt="{{ $c.photo_alt }}" loading="lazy" decoding="async">
           <span class="event-tile-credit">© {{ $c.photo_by }}</span>
+          {{- else if not $c.plate }}
+          <p class="event-tile-name" aria-hidden="true">{{ i18n (printf "city_%s" $c.city) }}</p>
           {{- else if site.Params.brand_plates }}
           {{- partial "plate.html" (dict "slug" $c.plate "alt" $c.plate_alt "sizes" "(max-width: 780px) 90vw, 360px") }}
           {{- end }}
         </div>
         <div class="event-tile-body">
-          <p class="event-tile-tags"><span class="tag">{{ index site.Params.format_names $c.format }}{{ with $c.number }} #{{ . }}{{ end }}</span>{{ with $c.city }}<span class="tag">{{ i18n (printf "city_%s" .) }}</span>{{ end }}<span class="tag tag-state">{{ i18n (printf "state_%s" $state) }}</span></p>
+          <p class="event-tile-tags">{{ with $c.number }}<span class="tag">{{ i18n "event_number" }} #{{ . }}</span>{{ end }}<span class="tag">{{ index site.Params.format_names $c.format }}</span>{{ with $c.city }}<span class="tag tag-city">{{ i18n (printf "city_%s" .) }}</span>{{ end }}{{ if eq $state "planned" }}<span class="tag tag-state">{{ i18n "state_planned" }}</span>{{ end }}</p>
           {{- partial "when.html" . }}
-          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <h4><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>{{ .Title }}</a></h4>
           <p class="event-tile-when">{{ $c.when }}</p>
           <p>{{ $c.where }}</p>
           {{- with $c.status }}

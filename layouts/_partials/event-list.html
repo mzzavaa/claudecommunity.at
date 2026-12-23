@@ -1,40 +1,39 @@
-{{- /* All events of a list with filters: what is planned, what is coming up, what
-     is over, and which format. Call: partial "event-list.html" (dict "pages"
-     $pages "formats" true "none" "..."). The next event comes first, past events
-     follow, newest first. Without JavaScript every event is visible and the
-     filters are hidden. The full list keeps its filters in the address, so
-     /events/?city=vienna can be shared. */}}
-{{- $next := slice }}{{ $past := slice }}
+{{- /* All events of a list: what is coming up, then what is over, newest first.
+     Call: partial "event-list.html" (dict "pages" $pages "formats" true "none"
+     "..."). "formats": true adds the two menus for city and format, which keep
+     their choice in the address, so /events/?city=vienna can be shared. Without
+     JavaScript every event is visible and the menus are hidden. */}}
+{{- $next := slice }}{{ $past := slice }}{{ $cities := slice }}{{ $formats := slice }}
 {{- range sort .pages "Params.card.date" }}
+{{- $cities = $cities | append .Params.card.city }}{{ $formats = $formats | append .Params.card.format }}
 {{- if eq (partial "event-state.html" .) "past" }}{{ $past = slice . | append $past }}{{ else }}{{ $next = $next | append . }}{{ end }}
 {{- end }}
-<div class="event-list" data-event-list{{ if .formats }} data-link{{ end }}>
+<div class="event-list" data-event-list>
+  {{- if .formats }}
   <div class="event-filters" hidden>
-    <div class="event-filter" role="group" aria-label="{{ i18n "filter_when" }}">
-      <button type="button" class="filter" data-filter="state" data-value="" aria-pressed="true">{{ i18n "filter_all" }}</button>
-      {{- range slice "upcoming" "planned" "past" }}
-      <button type="button" class="filter" data-filter="state" data-value="{{ . }}" aria-pressed="false">{{ i18n (printf "state_%s" .) }}</button>
-      {{- end }}
-    </div>
-    {{- if .formats }}
-    {{- $cities := slice }}{{ range .pages }}{{ with .Params.card.city }}{{ $cities = $cities | append . }}{{ end }}{{ end }}
-    <div class="event-filter" role="group" aria-label="{{ i18n "filter_city" }}">
-      <button type="button" class="filter" data-filter="city" data-value="" aria-pressed="true">{{ i18n "filter_all_cities" }}</button>
-      {{- range $cities | uniq | sort }}
-      <button type="button" class="filter" data-filter="city" data-value="{{ . }}" aria-pressed="false">{{ i18n (printf "city_%s" .) }}</button>
-      {{- end }}
-    </div>
-    <div class="event-filter" role="group" aria-label="{{ i18n "filter_format" }}">
-      <button type="button" class="filter" data-filter="format" data-value="" aria-pressed="true">{{ i18n "filter_all_formats" }}</button>
-      {{- range slice "meetup" "workshop" "conversation" "impact-lab" "build-day" }}
-      <button type="button" class="filter" data-filter="format" data-value="{{ . }}" aria-pressed="false">{{ index site.Params.format_names . }}</button>
-      {{- end }}
-    </div>
-    {{- end }}
+    <label class="event-filter"><span>{{ i18n "filter_city" }}</span>
+      <select data-filter="city">
+        <option value="">{{ i18n "filter_all_cities" }}</option>
+        {{- range $cities | uniq | sort }}
+        <option value="{{ . }}">{{ i18n (printf "city_%s" .) }}</option>
+        {{- end }}
+      </select></label>
+    <label class="event-filter"><span>{{ i18n "filter_format" }}</span>
+      <select data-filter="format">
+        <option value="">{{ i18n "filter_all_formats" }}</option>
+        {{- range slice "meetup" "workshop" "conversation" "impact-lab" "build-day" }}{{ if in $formats . }}
+        <option value="{{ . }}">{{ index site.Params.format_names . }}</option>
+        {{- end }}{{ end }}
+      </select></label>
   </div>
-  <ul class="event-tiles">
-    {{- range $next }}{{ partial "event-card.html" . }}{{ end }}
-    {{- range $past }}{{ partial "event-card.html" . }}{{ end }}
-  </ul>
+  {{- end }}
+  <div data-group="next"{{ if not $next }} hidden{{ end }}>
+    <h3 class="event-group">{{ i18n "events_next" }}</h3>
+    <ul class="event-tiles">{{ range $next }}{{ partial "event-card.html" . }}{{ end }}</ul>
+  </div>
+  <div data-group="past"{{ if not $past }} hidden{{ end }}>
+    <h3 class="event-group">{{ i18n "events_past" }}</h3>
+    <ul class="event-tiles">{{ range $past }}{{ partial "event-card.html" . }}{{ end }}</ul>
+  </div>
   <p class="event-none" role="status"{{ if .pages }} hidden{{ end }}>{{ .none }}</p>
 </div>

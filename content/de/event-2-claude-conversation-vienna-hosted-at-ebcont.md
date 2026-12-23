@@ -1,15 +1,15 @@
 ---
-title: "1. Claude Conversation Wien, zu Gast bei EBCONT"
-linkTitle: "Conversation #1"
+title: "Claude Conversation Wien, zu Gast bei EBCONT"
+linkTitle: "Event #2"
 translationKey: "conversation-1"
-aliases: ["/vienna-conversation-preshow/"]
+aliases: ["/1st-claude-conversation-vienna-hosted-at-ebcont/", "/vienna-conversation-preshow/"]
 layout: "event"
 description: "Das erste Event der Claude Community in Wien, 22. Dezember 2026: Fotos, Stimmen und Folien der Conversation bei EBCONT im Millennium Tower."
 event: "vienna-conversation"
 card:
   city: "vienna"
   format: "conversation"
-  number: 1
+  number: 2
   host: "EBCONT"
   photo: "events/vienna-conversation/pictures/524"
   photo_alt: "Viele Gäste heben die Hand."
@@ -23,7 +23,7 @@ card:
   where: "EBCONT, Millennium Tower, Wien"
   status: "42 Personen eingecheckt. Fotos, Stimmen und Folien sind online."
   past: true
-kicker: "Conversation #1 · Dienstag, 22. Dezember 2026 · Wien"
+kicker: "Event #2 · Conversation · Dienstag, 22. Dezember 2026 · Wien"
 lead: "Das erste Event der Claude Community in Wien war eine Conversation. Keine Vorträge, keine Bühne: die Menschen, die in dieser Stadt mit Claude arbeiten, in einem Raum."
 
 recap:
@@ -73,7 +73,7 @@ facts:
     text: "Linda Mohamed und Daniel Baumgartner. Beide arbeiten ehrenamtlich und sind nicht bei Anthropic angestellt."
   - icon: "calendar"
     label: "Nächstes Event"
-    text: "Das erste Meetup findet am 21. Jänner 2027 statt. [Zum Programm](/de/1st-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/)."
+    text: "Das erste Meetup findet am 21. Jänner 2027 statt. [Zum Programm](/de/event-3-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/)."
 
 voices:
   heading: "Was die Community gesagt hat"
