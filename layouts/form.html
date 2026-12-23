@@ -5,6 +5,71 @@
      only reads the page. Nothing is sent to Kajabi before "send". The names of the
      fields are the ones of the form in Kajabi. */}}
 {{- $p := .Params }}
+{{- if $p.benefits }}
+{{- /* Newsletter: what you get on the left, the form on the right, the steps below. */}}
+<section class="page-hero signup-hero" aria-labelledby="page-title">
+  <div class="container signup-grid">
+    <div>
+      <p class="kicker">{{ $p.kicker }}</p>
+      <h1 id="page-title">{{ $p.heading | default .Title }}</h1>
+      <p class="lead">{{ $p.lead }}</p>
+      <ul class="signup-benefits">
+        {{- range $p.benefits }}
+        <li>{{ partial "icon.html" .icon }}<span><strong>{{ .title }}</strong><span>{{ .text }}</span></span></li>
+        {{- end }}
+      </ul>
+    </div>
+    <div>
+      <div class="form-box signup-box" data-form="{{ $p.form.id }}"{{ if $p.form.auto }} data-auto{{ end }}>
+        <h2>{{ $p.form.heading }}</h2>
+        <p class="signup-promise">{{ $p.form.promise }}</p>
+        <button class="button button-primary form-open" type="button" hidden>{{ $p.form.open }}</button>
+        <noscript><p>{{ i18n "form_no_script" }} <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p></noscript>
+        <template>
+          <form method="post" accept-charset="UTF-8">
+            <p class="note">{{ i18n "form_required" }}</p>
+            {{- range $p.form.fields }}
+            {{- $n := printf "form_submission[%s]" .name }}{{ $id := printf "f-%s" .name }}
+            {{- if eq .type "checkbox" }}
+            <label class="form-check"><input type="hidden" name="{{ $n }}" value="0"><input type="checkbox" name="{{ $n }}" value="1"{{ if .required }} required{{ end }}><span>{{ .label }}{{ if .required }} *{{ end }}</span></label>
+            {{- else }}
+            <div class="form-row">
+              <label for="{{ $id }}">{{ .label }}{{ if .required }} *{{ end }}</label>
+              {{- if eq .type "select" }}
+              <select id="{{ $id }}" name="{{ $n }}"{{ if .required }} required{{ end }}>
+                <option value="">{{ i18n "form_choose" }}</option>
+                {{- range .options }}
+                <option value="{{ .value }}">{{ .label | default .value }}</option>
+                {{- end }}
+              </select>
+              {{- else if eq .type "textarea" }}
+              <textarea id="{{ $id }}" name="{{ $n }}" rows="4"{{ if .required }} required{{ end }}></textarea>
+              {{- else }}
+              <input id="{{ $id }}" type="{{ .type }}" name="{{ $n }}"{{ with .autocomplete }} autocomplete="{{ . }}"{{ end }}{{ if .required }} required{{ end }}>
+              {{- end }}
+            </div>
+            {{- end }}
+            {{- end }}
+            <button class="button button-primary" type="submit">{{ $p.form.send }}</button>
+            <p class="note">{{ $p.form.after }}</p>
+          </form>
+        </template>
+      </div>
+      <p class="note signup-privacy">{{ $p.privacy | markdownify }}</p>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="form-title">
+  <div class="container">
+    <h2 id="form-title" class="section-head">{{ $p.steps_heading }}</h2>
+    <ol class="signup-steps">
+      {{- range $i, $s := $p.steps }}
+      <li><span class="signup-num">{{ add $i 1 }}</span><p><strong>{{ $s.title }}</strong>{{ $s.text | markdownify }}</p></li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{- else }}
 <section class="page-hero" aria-labelledby="page-title">
   <div class="container">
     <p class="kicker">{{ $p.kicker }}</p>
@@ -58,6 +123,7 @@
     </div>
   </div>
 </section>
+{{- end }}
 {{- $js := resources.Get "js/form.js" | minify | fingerprint }}
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 {{- end }}

@@ -1881,3 +1881,25 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .support-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px !important; font-size: 0.92rem; }
 .support-links a { display: inline-flex; align-items: center; gap: 6px; }
 .support-links .icon { width: 18px; height: 18px; }
+
+/* Newsletter (layouts/form.html with `benefits`): what you get, the form, the steps. */
+.signup-hero { padding: 48px 0 52px; }
+.signup-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; }
+.signup-hero h1 { font-size: clamp(2rem, 3.8vw, 2.9rem); }
+.signup-benefits { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 16px; }
+.signup-benefits li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: center; }
+.signup-benefits .icon { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: var(--terracotta); color: var(--ink); }
+.signup-benefits strong { display: block; font-family: var(--font-serif); font-weight: 500; font-size: 1.2rem; }
+.signup-benefits span span { display: block; color: var(--muted); }
+.signup-box { background: var(--bg); box-shadow: 0 10px 30px rgba(20, 20, 19, 0.08); }
+.signup-box h2 { margin: 0 0 4px; font-size: 1.6rem; }
+.signup-promise { margin: 0 0 18px; color: var(--muted); }
+.signup-box .form-open { width: 100%; }
+.signup-box form > .button { justify-self: stretch; }
+.signup-privacy { margin: 14px 4px 0; }
+.signup-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.signup-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); }
+.signup-num { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--terracotta); font-family: var(--font-serif); font-size: 1.2rem; }
+.signup-steps p { margin: 0; }
+.signup-steps strong { display: block; font-family: var(--font-serif); font-weight: 500; font-size: 1.15rem; }
+@media (max-width: 860px) { .signup-grid, .signup-steps { grid-template-columns: 1fr; } .signup-hero { padding: 32px 0 36px; } }
