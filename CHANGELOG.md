@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v5.3  ·  December 23, 2026
+Events as a timeline, after a mockup by Linda, December 23, 2026.
+- Events page: one timeline in date order with date, number, picture, title,
+  place and state in a row. The next event is shown large. Tabs with counts
+  (all, published, scheduled, planned, past), the two menus next to the title.
+- Format pages use the same timeline for their events.
+
 ## v5.2  ·  December 23, 2026
 Events as a board. Source: Linda, December 23, 2026.
 - Events page and format pages: three lanes next to each other (coming up,

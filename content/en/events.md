@@ -3,6 +3,7 @@ title: "Events"
 linkTitle: "All events"
 translationKey: "events"
 layout: "events"
+heading: "Events in Austria"
 description: "All Claude Community events in Austria, planned, upcoming and past, with menus for city and format. Every event has its own page."
 lead: "All official Claude Community events in Austria. All are free."
 
