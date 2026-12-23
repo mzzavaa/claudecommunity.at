@@ -32,14 +32,6 @@ recap:
   kicker: "Looking back"
   heading: "Thank you for coming"
   text: "The first evening of the Claude Community in Vienna is behind us. Thank you to everyone who came, joined a group and shared how they work with Claude."
-  stats:
-    - value: "42"
-      label: "people checked in"
-    - value: "about 10"
-      label: "more walked in without a registration"
-  highlight:
-    heading: "Open mic"
-    text: "In the last round anyone could take the microphone: what they are working on, where they need support, or a question. The room was eager to answer, and people who should know each other found each other. We had prepared anonymous questions and did not need them: everyone asked directly."
   thanks:
     - icon: "camera"
       title: "[Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)"
@@ -138,7 +130,7 @@ voices:
 
 format_link:
   heading: "What came out of it"
-  text: "Which talks the room voted for, what people asked for and what they wished for: it is on the page of the format, together with the agenda and all handouts."
+  text: "42 people checked in and about 10 more walked in without a registration. The last round was an open mic: anyone could say what they are working on, where they need support, or ask a question, and the room answered. Which talks the room voted for, what people asked for and what they wished for: it is on the page of the format, together with the agenda and all handouts."
   label: "The Conversation format"
   page: "/vienna-conversation"
 

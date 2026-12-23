@@ -32,14 +32,6 @@ recap:
   kicker: "Rückblick"
   heading: "Danke fürs Kommen"
   text: "Der erste Abend der Claude Community in Wien liegt hinter uns. Danke an alle, die gekommen sind, in den Gruppen mitgemacht und erzählt haben, wie sie mit Claude arbeiten."
-  stats:
-    - value: "42"
-      label: "Personen eingecheckt"
-    - value: "rund 10"
-      label: "kamen spontan ohne Anmeldung dazu"
-  highlight:
-    heading: "Open Mic"
-    text: "In der letzten Runde konnten alle ans Mikrofon: woran sie arbeiten, wo sie Unterstützung brauchen, oder mit einer Frage. Der Raum hat gern geantwortet, und Menschen, die sich kennen sollten, haben sich gefunden. Wir hatten anonyme Fragen vorbereitet und brauchten sie nicht: Alle haben direkt gefragt."
   thanks:
     - icon: "camera"
       title: "[Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)"
@@ -142,7 +134,7 @@ voices:
 
 format_link:
   heading: "Was dabei herausgekommen ist"
-  text: "Für welche Vorträge der Raum gestimmt hat, was gefragt war und was sich die Gäste gewünscht haben: Das steht auf der Seite des Formats, zusammen mit der Agenda und allen Unterlagen."
+  text: "42 Personen haben eingecheckt, rund 10 weitere kamen spontan ohne Anmeldung dazu. Die letzte Runde war ein Open Mic: Wer wollte, erzählte, woran er oder sie arbeitet, wo Unterstützung fehlt, oder stellte eine Frage, und der Raum antwortete. Für welche Vorträge der Raum gestimmt hat, was gefragt war und was sich die Gäste gewünscht haben: Das steht auf der Seite des Formats, zusammen mit der Agenda und allen Unterlagen."
   label: "Das Format Conversation"
   page: "/vienna-conversation"
 
