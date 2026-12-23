@@ -24,6 +24,17 @@ facts:
     label: "Vorbereitung"
     text: "Ein lokaler Partner, etwa eine Non-Profit-Organisation oder eine Stadt, mit einem echten Problem."
 
+research:
+  heading: "Dieses Format haben wir noch nicht gemacht"
+  text: "Diese Seite ist Recherche: wie andere Städte ein Impact Lab umsetzen und was wir daraus übernehmen. Sobald unser erstes Event vorbei ist, finden Sie hier unsere eigene Erfahrung."
+  items:
+    - label: "Melbourne"
+      url: "https://luma.com/claude-ggvx"
+      text: "mit der lokalen Verwaltung und Non-Profit-Organisationen."
+    - label: "Nürnberg"
+      url: "https://luma.com/claude-98gz"
+      text: "Prototypen für drei lokale Aufgaben an einem Tag."
+
 how:
   heading: "So kann es funktionieren"
   steps:
@@ -47,7 +58,7 @@ events:
 
 open:
   heading: "Ihre Idee, Ihre Struktur"
-  text: "So machen wir es heute, eine Regel ist das nicht. Andere Länge, andere Gruppe, andere Frage, andere Sprache, andere Stadt: Erzählen Sie uns Ihre Idee, und wir arbeiten sie gemeinsam aus."
+  text: "Das ist ein Ausgangspunkt, keine Regel. Andere Länge, andere Gruppe, andere Frage, andere Sprache, andere Stadt: Erzählen Sie uns Ihre Idee, und wir arbeiten sie gemeinsam aus."
 
 host:
   heading: "Sie möchten dieses Format hosten?"
@@ -55,12 +66,4 @@ host:
   call: "Gespräch zum Hosten buchen"
   guide: "Was ein Host braucht"
 
-cities:
-  heading: "In anderen Städten"
-  text: "Anthropic veröffentlicht keine Definition der einzelnen Formate. Diese Eventseiten zeigen, wie andere Städte sie umsetzen."
-  items:
-    - label: "Melbourne"
-      url: "https://luma.com/claude-ggvx"
-    - label: "Nürnberg"
-      url: "https://luma.com/claude-98gz"
 ---

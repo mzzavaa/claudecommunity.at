@@ -24,6 +24,17 @@ facts:
     label: "Vorbereitung"
     text: "Ein Thema und ein Ziel. Alle bringen einen Laptop mit."
 
+research:
+  heading: "Dieses Format haben wir noch nicht gemacht"
+  text: "Diese Seite ist Recherche: wie andere Städte einen Workshop umsetzen und was wir daraus übernehmen. Sobald unser erstes Event vorbei ist, finden Sie hier unsere eigene Erfahrung."
+  items:
+    - label: "Nürnberg"
+      url: "https://luma.com/claude-uhyq"
+      text: "ein Workshop für Lehrende."
+    - label: "Mexiko-Stadt"
+      url: "https://luma.com/claude-jgiu"
+      text: "KI-Agenten von Grund auf, für eine Universität."
+
 how:
   heading: "So planen wir es"
   steps:
@@ -47,7 +58,7 @@ events:
 
 open:
   heading: "Ihre Idee, Ihre Struktur"
-  text: "So machen wir es heute, eine Regel ist das nicht. Andere Länge, andere Gruppe, andere Frage, andere Sprache, andere Stadt: Erzählen Sie uns Ihre Idee, und wir arbeiten sie gemeinsam aus."
+  text: "Das ist ein Ausgangspunkt, keine Regel. Andere Länge, andere Gruppe, andere Frage, andere Sprache, andere Stadt: Erzählen Sie uns Ihre Idee, und wir arbeiten sie gemeinsam aus."
 
 host:
   heading: "Sie möchten dieses Format hosten?"
@@ -55,12 +66,4 @@ host:
   call: "Gespräch zum Hosten buchen"
   guide: "Was ein Host braucht"
 
-cities:
-  heading: "In anderen Städten"
-  text: "Anthropic veröffentlicht keine Definition der einzelnen Formate. Diese Eventseiten zeigen, wie andere Städte sie umsetzen."
-  items:
-    - label: "Nürnberg"
-      url: "https://luma.com/claude-uhyq"
-    - label: "Mexiko-Stadt"
-      url: "https://luma.com/claude-jgiu"
 ---

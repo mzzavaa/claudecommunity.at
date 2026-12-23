@@ -21,8 +21,8 @@ take_part:
   heading: "Three ways to take part"
   attend:
     title: "Attend"
-    text: "All meetups in Vienna are published on Luma. You register there too."
-    register_label: "Register on Luma"
+    text: "Every event in Vienna in one list. Open one to see the program and to register."
+    register_label: "Events in Vienna"
     soon_text: "The first date is not out yet. Send a short email and you get a note when registration opens."
     notify_label: "Notify me"
     global_text: "Events in other cities:"

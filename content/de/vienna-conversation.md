@@ -67,6 +67,47 @@ outcome:
         - { label: "Mehr als Code", value: 10 }
         - { label: "Was ist neu", value: 10 }
         - { label: "Einstieg oder Allgemeines", value: 7 }
+  groups:
+    heading: "Gruppe für Gruppe"
+    text: "Worüber jede Gruppe gesprochen hat: die Themen aus den Anmeldungen, die zum Abend gepasst haben, und was die Moderation gehört hat."
+    items:
+      - icon: "tools"
+        title: "Engineers"
+        text: "Die größte Mischung an Interessen."
+        topics:
+          - "Subagenten und mehrere Agenten parallel"
+          - "Tokenverbrauch, Kosten und Grenzen des Kontexts"
+          - "Hooks, MCP-Server und Code-Reviews in größeren Codebasen"
+          - "Prompts, Skills und Regeln testen"
+          - "Computer Use und Sprache"
+          - "Wie Agenten-Frameworks als Nächstes aussehen"
+      - icon: "building"
+        title: "Gründung und Business"
+        text: "Vom ersten Prototyp bis zur Firma, die damit arbeitet."
+        topics:
+          - "Agenten und Automatisierung im Alltag"
+          - "Schnell Prototypen bauen"
+          - "Lange Agenten-Sessions zuverlässig halten"
+          - "Texte schreiben und neue Funktionen"
+          - "Umgang mit Halluzinationen"
+          - "Kosten"
+      - icon: "book"
+        title: "Studium und Forschung"
+        text: "Claude für die Forschung und für das Studium."
+        topics:
+          - "Forschung und Life Sciences"
+          - "Wie man verschiedene Lerntypen unterstützt"
+          - "Unterrichten mit Claude"
+          - "Wo man anfängt"
+      - icon: "screen"
+        title: "Studierende, die bauen"
+        text: "Sie programmieren damit und veröffentlichen."
+        topics:
+          - "Agententeams und Automatisierung"
+          - "Skills, CLAUDE.md und Kontext"
+          - "Programmieren und andere Tools anbinden"
+          - "Design"
+          - "Limits und Preis"
   wishes:
     heading: "Was Sie sich noch gewünscht haben"
     items:

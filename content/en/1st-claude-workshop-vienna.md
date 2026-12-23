@@ -8,6 +8,7 @@ description: "A hands-on Claude Community workshop in Vienna in February 2027. D
 kicker: "Workshop #1 · February 2027 · Vienna"
 lead: "A hands-on workshop in Vienna. Details coming soon."
 card:
+  city: "vienna"
   format: "workshop"
   number: 1
   date: "2027-02"

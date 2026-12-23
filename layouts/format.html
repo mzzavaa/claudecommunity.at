@@ -27,6 +27,18 @@
 <section id="how" class="section" aria-labelledby="how-title">
   <div class="container">
     <h2 id="how-title" class="section-head">{{ $p.how.heading }}</h2>
+    {{- /* A format we have not run yet: say so, and show how other cities do it. */}}
+    {{- with $p.research }}
+    <div class="research">
+      <h3>{{ .heading }}</h3>
+      <p>{{ .text }}</p>
+      <ul>
+        {{- range .items }}
+        <li><a href="{{ .url }}" target="_blank">{{ .label }}</a>: {{ .text }}</li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
     <ol class="flow{{ if eq (len $p.how.steps) 4 }} flow-4{{ end }}">
       {{- range $p.how.steps }}
       <li class="flow-step">
@@ -83,6 +95,16 @@
       </div>
       {{- end }}
     </div>
+    {{- with .groups }}
+    <h3 class="wishes-title">{{ .heading }}</h3>
+    <p>{{ .text }}</p>
+    <ul class="group-cards">
+      {{- range .items }}
+      <li><h4>{{ partial "icon.html" .icon }}{{ .title }}</h4><p>{{ .text }}</p>
+        <ul>{{ range .topics }}<li>{{ . }}</li>{{ end }}</ul></li>
+      {{- end }}
+    </ul>
+    {{- end }}
     {{- with .wishes }}
     <h3 class="wishes-title">{{ .heading }}</h3>
     <ul class="wishes">

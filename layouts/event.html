@@ -42,7 +42,7 @@
       {{- end }}
       {{- end }}
       {{- with $p.register }}
-      <a class="button button-primary" href="{{ site.Params.luma_url }}"{{ if partial "is-external.html" site.Params.luma_url }} target="_blank"{{ end }}>{{ .label }}</a>
+      <a class="button button-primary" href="{{ .url | default site.Params.luma_url }}" target="_blank">{{ .label }}</a>
       {{- end }}
       {{- with site.GetPage (i18n "events_path") }}
       <a class="button button-secondary" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>

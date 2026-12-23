@@ -20,8 +20,8 @@ take_part:
   heading: "Drei Wege, mitzumachen"
   attend:
     title: "Teilnehmen"
-    text: "Alle Meetups in Wien werden auf Luma veröffentlicht. Dort melden Sie sich auch an."
-    register_label: "Auf Luma anmelden"
+    text: "Alle Events in Wien in einer Liste. Öffnen Sie eines, um das Programm zu sehen und sich anzumelden."
+    register_label: "Events in Wien"
     soon_text: "Der erste Termin steht noch nicht fest. Schreiben Sie eine kurze E-Mail, dann erhalten Sie eine Nachricht, sobald die Anmeldung offen ist."
     notify_label: "Benachrichtigung anfordern"
     global_text: "Events in anderen Städten:"

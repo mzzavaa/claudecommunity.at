@@ -73,15 +73,12 @@
         <p>{{ if $luma }}{{ .text }}{{ else }}{{ .soon_text }}{{ end }}</p>
         <p class="button-row">
           {{- if $luma }}
-          <a class="button button-primary" href="{{ $luma }}"{{ if partial "is-external.html" $luma }} target="_blank"{{ end }}>{{ .register_label }}</a>
+          <a class="button button-primary" href="{{ with site.GetPage (i18n "events_path") }}{{ .RelPermalink }}{{ end }}?city=vienna">{{ .register_label }}</a>
           {{- else }}
           <a class="button button-primary" href="#contact">{{ .notify_label }}</a>
           {{- end }}
         </p>
-        {{- /* Skip the pointer to the global calendar when the button already goes there. */}}
-        {{- if ne $luma site.Params.luma_global_url }}
         <p class="path-more">{{ .global_text }} <a href="{{ site.Params.luma_global_url }}" target="_blank">{{ .global_label }}</a></p>
-        {{- end }}
       </li>
       {{- end }}
       {{- with .speak }}

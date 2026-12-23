@@ -10,6 +10,7 @@ description: ""
 kicker: "Meetup #2 · DATE · Vienna"
 lead: ""
 card:
+  city: "vienna"  # key of city_... in i18n/en.toml and i18n/de.toml, add a line there for a new city
   format: "meetup"          # meetup, workshop, conversation, impact-lab, build-day
   number: 2                 # counts per format
   host: "COMPANY"

@@ -2,12 +2,13 @@
      is over, and which format. Call: partial "event-list.html" (dict "pages"
      $pages "formats" true "none" "..."). The next event comes first, past events
      follow, newest first. Without JavaScript every event is visible and the
-     filters are hidden. */}}
+     filters are hidden. The full list keeps its filters in the address, so
+     /events/?city=vienna can be shared. */}}
 {{- $next := slice }}{{ $past := slice }}
 {{- range sort .pages "Params.card.date" }}
 {{- if eq (partial "event-state.html" .) "past" }}{{ $past = slice . | append $past }}{{ else }}{{ $next = $next | append . }}{{ end }}
 {{- end }}
-<div class="event-list" data-event-list>
+<div class="event-list" data-event-list{{ if .formats }} data-link{{ end }}>
   <div class="event-filters" hidden>
     <div class="event-filter" role="group" aria-label="{{ i18n "filter_when" }}">
       <button type="button" class="filter" data-filter="state" data-value="" aria-pressed="true">{{ i18n "filter_all" }}</button>
@@ -16,6 +17,13 @@
       {{- end }}
     </div>
     {{- if .formats }}
+    {{- $cities := slice }}{{ range .pages }}{{ with .Params.card.city }}{{ $cities = $cities | append . }}{{ end }}{{ end }}
+    <div class="event-filter" role="group" aria-label="{{ i18n "filter_city" }}">
+      <button type="button" class="filter" data-filter="city" data-value="" aria-pressed="true">{{ i18n "filter_all_cities" }}</button>
+      {{- range $cities | uniq | sort }}
+      <button type="button" class="filter" data-filter="city" data-value="{{ . }}" aria-pressed="false">{{ i18n (printf "city_%s" .) }}</button>
+      {{- end }}
+    </div>
     <div class="event-filter" role="group" aria-label="{{ i18n "filter_format" }}">
       <button type="button" class="filter" data-filter="format" data-value="" aria-pressed="true">{{ i18n "filter_all_formats" }}</button>
       {{- range slice "meetup" "workshop" "conversation" "impact-lab" "build-day" }}

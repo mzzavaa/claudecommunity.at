@@ -19,6 +19,7 @@
   <div class="container">
     <h2 id="events-title" class="visually-hidden">{{ $p.list.heading }}</h2>
     {{- partial "event-list.html" (dict "pages" (where site.RegularPages "Layout" "event") "formats" true "none" $p.list.none) }}
+    <p class="note prose">{{ $p.list.cities | markdownify }}</p>
     <p class="note prose when-legend" hidden>{{ i18n "when_legend" }}</p>
   </div>
 </section>
