@@ -137,28 +137,46 @@
       <h2 id="how-title">{{ .heading }}</h2>
       <p class="lead">{{ .text }}</p>
     </div>
-    <ol class="flow">
+    {{- /* Before the evening: five steps on one line, an icon and one word each. */}}
+    <ol class="steps-line">
       {{- range .steps }}
-      <li class="flow-step">
-        <span class="flow-icon">{{ partial "icon.html" .icon }}</span>
-        <h3>{{ .title }}</h3>
-        <p>{{ if and site.Params.vote_api .text_vote }}{{ .text_vote }}{{ else }}{{ .text }}{{ end }}</p>
+      <li>
+        <span class="steps-icon">{{ partial "icon.html" .icon }}</span>
+        <strong>{{ .title }}</strong>
+        <span class="steps-text">{{ .short }}</span>
       </li>
       {{- end }}
     </ol>
 
     {{- with $guide }}
     {{- with .Params.agenda }}
-    <div class="evening">
-      <h3 class="evening-title">{{ $p.flow.evening_heading }}</h3>
-      {{- /* Widths are proportional to the minutes in the prep guide agenda.
-           The last item (networking, open end) fades out. */}}
-      {{- $n := len .items }}
-      <ol class="evening-bar">
-        {{- range $i, $it := .items }}
-        <li class="evening-seg{{ with $it.kind }} evening-{{ . }}{{ end }}{{ if eq (add $i 1) $n }} evening-open{{ end }}" style="flex-grow: {{ $it.minutes | default 10 }}">
-          <span class="evening-time">{{ index (findRE `[0-9]{2}:[0-9]{2}` $it.time 1) 0 }}</span>
-          <span class="evening-label">{{ $it.label }}</span>
+    <div class="night">
+      <h3 class="night-title">{{ $p.flow.evening_heading }}</h3>
+      {{- /* One bar for the evening. Widths follow the minutes in the prep guide
+           agenda, so the times live in one place. The short items on stage
+           before the first talk are one block, "Welcome". */}}
+      {{- $segs := slice }}{{ $open := false }}
+      {{- range .items }}
+      {{- $start := index (findRE `[0-9]{2}:[0-9]{2}` .time 1) 0 }}
+      {{- $min := .minutes | default 30 }}
+      {{- if and (eq .kind "stage") (lt $min 10) }}
+        {{- if $open }}
+          {{- $last := index $segs (sub (len $segs) 1) }}
+          {{- $segs = first (sub (len $segs) 1) $segs | append (merge $last (dict "min" (add $last.min $min))) }}
+        {{- else }}
+          {{- $segs = $segs | append (dict "start" $start "min" $min "icon" "speech" "label" $p.flow.welcome "kind" "stage") }}{{ $open = true }}
+        {{- end }}
+      {{- else }}
+        {{- $segs = $segs | append (dict "start" $start "min" $min "icon" .icon "label" .label "kind" (.kind | default "free")) }}{{ $open = false }}
+      {{- end }}
+      {{- end }}
+      {{- $n := len $segs }}
+      <ol class="night-bar">
+        {{- range $i, $it := $segs }}
+        <li class="night-seg night-{{ $it.kind }}{{ if eq (add $i 1) $n }} night-open{{ end }}" style="flex-grow: {{ $it.min }}">
+          <span class="night-time">{{ $it.start }}</span>
+          <span class="night-block">{{ partial "icon.html" $it.icon }}</span>
+          <span class="night-label">{{ $it.label }}</span>
         </li>
         {{- end }}
       </ol>

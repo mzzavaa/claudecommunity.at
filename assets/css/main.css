@@ -2115,3 +2115,39 @@ picture:has(> .avatar) { flex: none; display: block; }
 /* Seven menu items: on narrower desktops the city tag goes and the gaps are tighter, so the menu stays on one line. */
 .site-nav a { white-space: nowrap; }
 @media (min-width: 1101px) and (max-width: 1439px) { .brand-chapter { display: none; } .site-nav { gap: 14px; } .site-nav ul { gap: 14px; } .site-nav a { font-size: 0.9rem; } .site-nav .nav-cta a { padding: 6px 13px; } }
+
+/* Start page, "How a meetup comes together": five steps on one line, then the
+   evening as one bar whose blocks are as wide as they are long. */
+.steps-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.steps-line::before { content: ""; position: absolute; top: 27px; left: 10%; right: 10%; height: 2px; background: var(--terracotta); }
+.steps-line li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 0 8px; }
+.steps-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--terracotta); color: var(--ink); margin-bottom: 10px; box-shadow: 0 0 0 6px var(--surface); }
+.steps-icon .icon { width: 24px; height: 24px; }
+.steps-line strong { font-family: var(--font-serif); font-weight: 500; font-size: 1.25rem; }
+.steps-text { color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
+
+.night { margin-top: 44px; }
+.night-title { font-size: 1.2rem; margin-bottom: 14px; }
+.night-bar { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.night-seg { flex-basis: 5.4rem; flex-shrink: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.night-time { font-weight: 600; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.night-block { display: grid; place-items: center; height: 64px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.night-block .icon { width: 26px; height: 26px; }
+.night-stage .night-block { background: var(--terracotta); border-color: var(--terracotta); color: var(--ink); }
+.night-open .night-block { background: linear-gradient(90deg, var(--bg), transparent); border-right-color: transparent; }
+.night-label { font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+@media (max-width: 760px) {
+  .steps-line { grid-template-columns: 1fr; gap: 14px; }
+  .steps-line::before { top: 22px; bottom: 22px; left: 21px; right: auto; width: 2px; height: auto; }
+  .steps-line li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: center; text-align: left; padding: 0; }
+  .steps-icon { width: 44px; height: 44px; margin: 0; grid-row: 1 / span 2; box-shadow: 0 0 0 4px var(--surface); }
+  .steps-icon .icon { width: 20px; height: 20px; }
+  .steps-line strong { align-self: end; font-size: 1.1rem; }
+  .steps-text { align-self: start; }
+  .night-bar { flex-direction: column; gap: 6px; }
+  .night-seg { flex-basis: auto; flex-direction: row; align-items: center; gap: 12px; }
+  .night-time { min-width: 3.1em; }
+  .night-block { height: 40px; width: 52px; flex: none; }
+  .night-block .icon { width: 20px; height: 20px; }
+  .night-open .night-block { background: linear-gradient(180deg, var(--bg), transparent); border-right-color: var(--line); border-bottom-color: transparent; }
+}

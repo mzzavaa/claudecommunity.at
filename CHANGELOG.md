@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v8.24  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Start page, "How a meetup comes together": the five cards are one line of
+  five icons with a word and a few words each. The evening is one bar with six
+  blocks; the three short items before the first talk are one block, "Welcome".
+
 ## v8.23  ·  December 24, 2026
 Source: Linda, December 23, 2026.
 - Header: "Ambassadors" is in the menu, between Projects and About.

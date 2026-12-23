@@ -47,25 +47,31 @@ take_part:
 # prep guide, so the times live in one place.
 flow:
   heading: "How a meetup comes together"
-  text: "From a submitted talk to the evening of the meetup."
+  text: "Five steps before, one evening."
   steps:
     - icon: "clipboard"
       title: "Submit"
+      short: "a talk on Sessionize"
       text: "Speakers submit talks and workshops on Sessionize."
     - icon: "people"
       title: "Choose"
+      short: "we set the program"
       text: "The organizers put the program together."
       text_vote: "The organizers put the program together. The community's votes help."
     - icon: "building"
       title: "Host"
+      short: "a company gives the room"
       text: "A host provides the room, agreed in a call."
     - icon: "ticket"
       title: "Publish"
+      short: "registration opens on Luma"
       text: "The event goes on Luma, and registration opens there."
     - icon: "flag"
       title: "Meet"
+      short: "the evening"
       text: "One evening of talks, questions and networking."
   evening_heading: "The evening"
+  welcome: "Welcome"
   evening_link: "The full agenda"
 
 community:
