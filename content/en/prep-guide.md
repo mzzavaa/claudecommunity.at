@@ -141,12 +141,12 @@ agenda:
       label: "Talk 1"
       detail: "with questions at the end"
       kind: "stage"
-    - time: "19:00 to 19:20"
-      minutes: 20
+    - time: "19:00 to 19:15"
+      minutes: 15
       icon: "cup"
       label: "Break"
-    - time: "19:20 to 20:00"
-      minutes: 40
+    - time: "19:15 to 20:00"
+      minutes: 45
       icon: "mic"
       label: "Talk 2"
       detail: "with questions at the end"

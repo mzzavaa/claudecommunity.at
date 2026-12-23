@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v7.2  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Meetup evening: both talks are 45 minutes. The break is 19:00 to 19:15,
+  Talk 2 runs 19:15 to 20:00.
+
 ## v7.1  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - The evening of a meetup, on the start page and in the host guide: 5 minutes

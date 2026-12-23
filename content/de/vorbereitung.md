@@ -141,12 +141,12 @@ agenda:
       label: "Vortrag 1"
       detail: "mit Fragen am Ende"
       kind: "stage"
-    - time: "19:00 bis 19:20"
-      minutes: 20
+    - time: "19:00 bis 19:15"
+      minutes: 15
       icon: "cup"
       label: "Pause"
-    - time: "19:20 bis 20:00"
-      minutes: 40
+    - time: "19:15 bis 20:00"
+      minutes: 45
       icon: "mic"
       label: "Vortrag 2"
       detail: "mit Fragen am Ende"
