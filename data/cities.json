@@ -64,8 +64,8 @@
    "state": "planned",
    "x": 497.6,
    "y": 206.4,
-   "lx": 8,
-   "ly": 22,
+   "lx": 14,
+   "ly": 24,
    "anchor": "start",
    "people": [],
    "plan": {
@@ -79,9 +79,9 @@
    "state": "planned",
    "x": 509,
    "y": 196.2,
-   "lx": 16,
-   "ly": 0,
-   "anchor": "start",
+   "lx": -12,
+   "ly": -8,
+   "anchor": "end",
    "people": [],
    "plan": {
     "en": "Dates and format are in discussion.",
