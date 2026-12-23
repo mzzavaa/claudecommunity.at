@@ -18,11 +18,14 @@
       <ul>
         {{- /* Real pages, not anchors on the start page. The current page gets aria-current. */}}
         {{- $cur := . }}
-        {{- range slice (slice "events_path" "nav_events") (slice "about_path" "nav_about") (slice "formats_path" "nav_formats") (slice "prep_guide_path" "nav_host") (slice "speak_path" "nav_speak") (slice "models_path" "nav_models") (slice "claude_page_path" "nav_this_site") }}
+        {{- range slice (slice "events_path" "nav_events") (slice "formats_path" "nav_formats") (slice "speak_path" "nav_speak") (slice "prep_guide_path" "nav_host") (slice "projects_path" "nav_projects") (slice "about_path" "nav_about") }}
         {{- $label := i18n (index . 1) }}
         {{- with site.GetPage (i18n (index . 0)) }}
         <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur.RelPermalink }} aria-current="page"{{ end }}>{{ $label }}</a></li>
         {{- end }}
+        {{- end }}
+        {{- if not (in (slice "preshow" "vote") .Layout) }}
+        <li class="nav-cta"><a href="#contact">{{ i18n "nav_contact" }}</a></li>
         {{- end }}
       </ul>
       {{- partial "lang-switch.html" . }}

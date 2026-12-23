@@ -420,12 +420,5 @@
     {{- end }}
   </div>
 </section>
-{{- else }}
-<section id="contact" class="section" aria-labelledby="reach-title">
-  <div class="container">
-    <h2 id="reach-title">{{ i18n "reach_title" }}</h2>
-    {{- partial "reach-out.html" (dict "subject" $p.title) }}
-  </div>
-</section>
 {{- end }}
 {{- end }}

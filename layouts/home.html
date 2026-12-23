@@ -231,22 +231,6 @@
 {{- end }}
 {{- end }}
 
-{{- /* Contact ---------------------------------------------------------------- */}}
-{{- with $p.contact }}
-<section id="contact" class="section section-ink" aria-labelledby="contact-title">
-  <div class="container">
-    <div class="prose">
-      <h2 id="contact-title">{{ .heading }}</h2>
-      <p class="lead">{{ .text }}</p>
-    </div>
-    {{- partial "reach-out.html" (dict "subject" $mail.question.subject) }}
-    <ul class="contact-tiles contact-tiles-two">
-      <li><a class="contact-tile" href="{{ site.Params.booking_15min }}" target="_blank"><span class="icon-list-icon">{{ partial "icon.html" "phone-call" }}</span><span>{{ .booking_label }}</span></a></li>
-      <li><a class="contact-tile" href="{{ site.Params.sessionize_url }}" target="_blank"><span class="icon-list-icon">{{ partial "icon.html" "clipboard" }}</span><span>{{ .talk_label }}</span></a></li>
-    </ul>
-  </div>
-</section>
-{{- end }}
 {{- with resources.Get "js/when.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
 {{- end }}

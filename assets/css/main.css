@@ -1838,3 +1838,46 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .strip-cities { margin: 0; font-weight: 600; }
 .strip-cta { margin: 4px 0 0; font-size: 0.92rem; }
 @media (max-width: 900px) { .home-strip-inner { grid-template-columns: 1fr; } }
+
+/* --------------------------------------------------------------------------
+   On every page above the footer: how to contribute, who to contact
+   (layouts/_partials/support.html). Header button and footer columns.
+   -------------------------------------------------------------------------- */
+.support { background: var(--surface); border-top: 4px solid var(--terracotta); padding: 56px 0; scroll-margin-top: 80px; }
+.support-head { max-width: 62ch; margin-bottom: 28px; }
+.support-head h2 { margin-bottom: 0.3em; }
+.support-head p { margin: 0; font-size: 1.08rem; }
+.support-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px 48px; align-items: start; }
+.support-ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.support-ways a { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 14px; align-items: start; height: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); text-decoration: none; }
+.support-ways a:hover { border-color: var(--fg); }
+.support-ways .icon { width: 24px; height: 24px; color: var(--terracotta); margin-top: 2px; }
+.support-ways strong { display: block; font-family: var(--font-serif); font-weight: 500; font-size: 1.15rem; }
+.support-ways span span { display: block; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+.support-who h3 { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.support-who > p { margin: 0 0 16px; }
+.support-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.support-people li { display: flex; gap: 16px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.support-people p { margin: 0; }
+@media (max-width: 900px) { .support-grid { grid-template-columns: 1fr; } .support { padding: 40px 0; } }
+@media (max-width: 520px) { .support-ways { grid-template-columns: 1fr; } }
+
+.site-nav .nav-cta a { display: inline-block; padding: 6px 16px; border-radius: 999px; background: var(--btn-bg); color: var(--btn-fg); font-weight: 600; text-decoration: none; }
+.site-nav .nav-cta a:hover { background: var(--btn-hover); text-decoration: none; }
+@media (max-width: 1100px) { .site-nav ul:not(.lang-switch) .nav-cta { border-bottom: 0; padding-top: 12px; } .site-nav ul:not(.lang-switch) .nav-cta a { display: inline-block; padding: 8px 18px; } }
+
+.footer-inner { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
+.footer-col h2 { font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-deep-muted); margin: 6px 0 12px; }
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.footer-col a { text-decoration: none; }
+.footer-col a:hover { text-decoration: underline; text-decoration-color: var(--terracotta); }
+.footer-disclaimer { margin: 0 0 16px; max-width: 30rem; }
+.footer-kit { margin: 0; }
+.footer-small { border-top: 1px solid rgba(250, 249, 245, 0.18); padding-top: 18px; margin-top: 12px; }
+@media (max-width: 900px) { .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-about { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .footer-inner { grid-template-columns: 1fr; } }
+.support-people .avatar { flex: none; width: 56px; height: 56px; }
+.support-people li { align-items: center; }
+.support-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px !important; font-size: 0.92rem; }
+.support-links a { display: inline-flex; align-items: center; gap: 6px; }
+.support-links .icon { width: 18px; height: 18px; }

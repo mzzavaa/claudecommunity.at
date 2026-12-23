@@ -1,0 +1,51 @@
+{{- /* On every page, above the footer: how to contribute and who to contact.
+     Both organizers have the same card. The id "contact" is the target of
+     the Contact button in the header. */}}
+<section id="contact" class="support" aria-labelledby="support-title">
+  <div class="container">
+    <div class="support-head">
+      <h2 id="support-title">{{ i18n "support_title" }}</h2>
+      <p>{{ i18n "support_text" }}</p>
+    </div>
+    <div class="support-grid">
+      <ul class="support-ways">
+        {{- $events := "" }}{{ with site.GetPage (i18n "events_path") }}{{ $events = .RelPermalink }}{{ end }}
+        {{- $speak := "" }}{{ with site.GetPage (i18n "speak_path") }}{{ $speak = .RelPermalink }}{{ end }}
+        {{- $host := "" }}{{ with site.GetPage (i18n "prep_guide_path") }}{{ $host = .RelPermalink }}{{ end }}
+        {{- $share := "" }}{{ with site.GetPage (i18n "share_path") }}{{ $share = .RelPermalink }}{{ end }}
+        {{- $help := partial "mailto.html" (dict "subject" (i18n "support_help_subject")) }}
+        {{- $city := partial "mailto.html" (dict "subject" (i18n "support_city_subject")) }}
+        {{- range slice (slice "ticket" "attend" $events) (slice "mic" "speak" $speak) (slice "building" "host" $host) (slice "people" "help" $help) (slice "share" "project" $share) (slice "pin" "city" $city) }}
+        {{- if index . 2 }}
+        <li><a href="{{ index . 2 | safeURL }}">
+          {{ partial "icon.html" (index . 0) }}
+          <span><strong>{{ i18n (printf "support_%s" (index . 1)) }}</strong><span>{{ i18n (printf "support_%s_text" (index . 1)) }}</span></span>
+        </a></li>
+        {{- end }}
+        {{- end }}
+      </ul>
+      <div class="support-who">
+        <h3>{{ i18n "support_who" }}</h3>
+        <p>{{ i18n "support_who_text" }}</p>
+        <ul class="support-people">
+          {{- range slice "linda" "daniel" }}
+          {{- $x := index hugo.Data.people . }}
+          <li>
+            {{- partial "avatar.html" (dict "person" (dict "name" $x.name "photo" $x.photo) "size" 56) }}
+            <div>
+              <p class="reach-name">{{ $x.name }}</p>
+              <p class="reach-role">{{ i18n $x.role }}</p>
+              <p class="support-links">
+                <a href="{{ partial "mailto.html" (dict "to" (index site.Params $x.email) "subject" (i18n "support_subject")) | safeURL }}">{{ partial "icon.html" "mail" }}<span>{{ i18n "support_mail" }}</span></a>
+                {{- range first 1 (where $x.links "icon" "linkedin") }}
+                <a href="{{ .url }}" target="_blank">{{ partial "icon.html" "linkedin" }}<span>LinkedIn</span></a>
+                {{- end }}
+              </p>
+            </div>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
