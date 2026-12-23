@@ -135,3 +135,4 @@ support_who_text = "A question, an idea, or something came up around an event: w
 support_subject = "Question: Claude Community Austria"
 support_mail = "Email"
 events_total = "{{ .n }} events in {{ .c }} cities, past and planned"
+post_connect = "Connect on LinkedIn"
