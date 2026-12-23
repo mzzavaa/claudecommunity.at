@@ -117,7 +117,6 @@
 {{- $pics := index hugo.Data.events (printf "%s-pictures" $key) }}
 {{- $by := $pics.photographer }}
 {{- $lang := $.Language.Lang }}
-{{- $show := .show | default 100 }}
 <section id="pictures" class="section section-tint" aria-labelledby="pictures-title">
   <div class="container">
     <div class="section-head prose">
@@ -136,15 +135,31 @@
          highlights are medium, the rest small. Upright pictures are tall. */}}
     <div class="gallery-wrap">
     <ul class="gallery" data-gallery data-credit="© {{ $by.name }}" data-credit-url="{{ $by.url }}" data-t-prev="{{ i18n "slides_prev" }}" data-t-next="{{ i18n "slides_next" }}" data-t-close="{{ i18n "picture_close" }}" data-t-open="{{ i18n "picture_open" }}">
+      {{- /* The pictures named in `feature` come first, in that order, in a
+           block without gaps: on wide screens large, two medium / three medium /
+           medium, large, medium; on narrow screens one wide, two halves. The
+           others follow and open with the button. */}}
+      {{- $feature := .feature | default slice }}
+      {{- $sizes := slice "g-l" "g-m" "g-m" "g-m" "g-m" "g-m" "g-m" "g-l" "g-m" }}
+      {{- range $i, $n := $feature }}
+      {{- range where $pics.pictures "n" $n }}
+      {{- $size := index $sizes (mod $i 9) }}
+      {{- $thumb := printf "%s/pictures/%s.webp" $base .n | relURL }}{{ $full := printf "%s/pictures/%s.jpg" $base .n | relURL }}
+      <li class="g-f {{ $size }}">
+        <a href="{{ $full }}" target="_blank"><img src="{{ $thumb }}" srcset="{{ $thumb }} 600w, {{ $full }} 1600w" sizes="{{ if eq $size "g-l" }}(max-width: 780px) 100vw, 760px{{ else }}(max-width: 780px) 50vw, 380px{{ end }}" width="{{ .w }}" height="{{ .h }}" loading="lazy" decoding="async" alt="{{ index . $lang }}"></a>
+      </li>
+      {{- end }}
+      {{- end }}
       {{- $t := newScratch }}{{ $t.Set "i" 0 }}
       {{- range $pics.pictures }}
+      {{- if not (in $feature .n) }}
       {{- $size := "g-s" }}
-      {{- $shown := false }}
-      {{- if .top }}{{ $size = cond (eq (mod ($t.Get "i") 6) 0) "g-l" "g-m" }}{{ $shown = lt ($t.Get "i") ($show | int) }}{{ $t.Add "i" 1 }}{{ end }}
+      {{- if .top }}{{ $size = cond (eq (mod ($t.Get "i") 6) 0) "g-l" "g-m" }}{{ $t.Add "i" 1 }}{{ end }}
       {{- $thumb := printf "%s/pictures/%s.webp" $base .n | relURL }}{{ $full := printf "%s/pictures/%s.jpg" $base .n | relURL }}
-      <li class="{{ $size }}{{ if lt .w .h }} g-p{{ end }}{{ if not $shown }} gallery-more{{ end }}">
+      <li class="{{ $size }}{{ if lt .w .h }} g-p{{ end }}{{ if $feature }} gallery-more{{ end }}">
         <a href="{{ $full }}" target="_blank"><img src="{{ $thumb }}"{{ if eq $size "g-l" }} srcset="{{ $thumb }} 600w, {{ $full }} 1600w" sizes="(max-width: 780px) 100vw, 760px"{{ end }} width="{{ .w }}" height="{{ .h }}" loading="lazy" decoding="async" alt="{{ index . $lang }}"></a>
       </li>
+      {{- end }}
       {{- end }}
     </ul>
     </div>
