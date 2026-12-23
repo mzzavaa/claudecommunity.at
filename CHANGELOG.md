@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v8.9  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Events timeline: the city and its number stand together ("Vienna #1"), the
+  title has no number, and the detailed location is gone. A host shows as
+  "Hosted at ...".
+
 ## v8.8  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Start page: the short strip of event chips is replaced by "Events in
