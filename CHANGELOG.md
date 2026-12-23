@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v7.3  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Meetup evening in the right order: 17:55 short introduction to the
+  community, 18:00 who is in the room, 18:05 the host for 5 minutes, then the
+  talks. Both talks are 40 minutes again, with a 20-minute break.
+
 ## v7.2  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Meetup evening: both talks are 45 minutes. The break is 19:00 to 19:15,

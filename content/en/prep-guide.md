@@ -119,44 +119,50 @@ agenda:
   heading: "The agenda"
   text: "The same evening as at the AWS User Group Vienna meetups."
   items:
-    - time: "17:00 to 18:00"
-      minutes: 60
+    - time: "17:00 to 17:55"
+      minutes: 55
       icon: "door"
       label: "Doors open, networking"
+    - time: "17:55 to 18:00"
+      minutes: 5
+      icon: "speech"
+      label: "Short introduction to the Claude Community"
+      detail: "5 minutes"
+      kind: "stage"
     - time: "18:00 to 18:05"
+      minutes: 5
+      icon: "people"
+      label: "Who is in the room"
+      detail: "a few interactive questions"
+      kind: "stage"
+    - time: "18:05 to 18:10"
       minutes: 5
       icon: "screen"
       label: "Welcome by the host"
       detail: "5 minutes"
       kind: "stage"
-    - time: "18:05 to 18:15"
-      minutes: 10
-      icon: "speech"
-      label: "The Claude Community, and who is in the room"
-      detail: "with a few interactive questions"
-      kind: "stage"
-    - time: "18:15 to 19:00"
-      minutes: 45
+    - time: "18:10 to 18:50"
+      minutes: 40
       icon: "mic"
       label: "Talk 1"
       detail: "with questions at the end"
       kind: "stage"
-    - time: "19:00 to 19:15"
-      minutes: 15
+    - time: "18:50 to 19:10"
+      minutes: 20
       icon: "cup"
       label: "Break"
-    - time: "19:15 to 20:00"
-      minutes: 45
+    - time: "19:10 to 19:50"
+      minutes: 40
       icon: "mic"
       label: "Talk 2"
       detail: "with questions at the end"
       kind: "stage"
-    - time: "From 20:00"
+    - time: "From 19:50"
       minutes: 40
       icon: "people"
       label: "Networking, open end"
   notes:
-    - "The welcome is your five minutes as the host. After that we introduce the community and ask the room a few questions. Each speaker says on Sessionize whether they present in English or German."
+    - "We open with a short introduction to the community and a few questions to the room. Then you have five minutes as the host, and the talks start. Each speaker says on Sessionize whether they present in English or German."
 
 contact:
   heading: "Questions?"

@@ -119,44 +119,50 @@ agenda:
   heading: "Der Ablauf"
   text: "Derselbe Abend wie bei den Meetups der AWS User Group Vienna."
   items:
-    - time: "17:00 bis 18:00"
-      minutes: 60
+    - time: "17:00 bis 17:55"
+      minutes: 55
       icon: "door"
       label: "Einlass, Networking"
+    - time: "17:55 bis 18:00"
+      minutes: 5
+      icon: "speech"
+      label: "Kurze Einführung in die Claude Community"
+      detail: "5 Minuten"
+      kind: "stage"
     - time: "18:00 bis 18:05"
+      minutes: 5
+      icon: "people"
+      label: "Wer ist im Raum"
+      detail: "ein paar interaktive Fragen"
+      kind: "stage"
+    - time: "18:05 bis 18:10"
       minutes: 5
       icon: "screen"
       label: "Begrüßung durch den Gastgeber"
       detail: "5 Minuten"
       kind: "stage"
-    - time: "18:05 bis 18:15"
-      minutes: 10
-      icon: "speech"
-      label: "Die Claude Community, und wer im Raum ist"
-      detail: "mit ein paar interaktiven Fragen"
-      kind: "stage"
-    - time: "18:15 bis 19:00"
-      minutes: 45
+    - time: "18:10 bis 18:50"
+      minutes: 40
       icon: "mic"
       label: "Vortrag 1"
       detail: "mit Fragen am Ende"
       kind: "stage"
-    - time: "19:00 bis 19:15"
-      minutes: 15
+    - time: "18:50 bis 19:10"
+      minutes: 20
       icon: "cup"
       label: "Pause"
-    - time: "19:15 bis 20:00"
-      minutes: 45
+    - time: "19:10 bis 19:50"
+      minutes: 40
       icon: "mic"
       label: "Vortrag 2"
       detail: "mit Fragen am Ende"
       kind: "stage"
-    - time: "Ab 20:00"
+    - time: "Ab 19:50"
       minutes: 40
       icon: "people"
       label: "Networking, open end"
   notes:
-    - "Die Begrüßung sind Ihre fünf Minuten als Gastgeber. Danach stellen wir die Community vor und stellen dem Raum ein paar Fragen. Alle Vortragenden geben auf Sessionize an, ob sie auf Englisch oder Deutsch vortragen."
+    - "Wir beginnen mit einer kurzen Einführung in die Community und ein paar Fragen an den Raum. Danach haben Sie fünf Minuten als Gastgeber, und die Vorträge beginnen. Alle Vortragenden geben auf Sessionize an, ob sie auf Englisch oder Deutsch vortragen."
 
 contact:
   heading: "Fragen?"
