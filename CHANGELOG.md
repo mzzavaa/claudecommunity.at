@@ -1,10 +1,16 @@
 # claudecommunity.at
 
-## v5.7 Recap opens with pictures (December 23, 2026)
+## v5.8  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Recap, top of the page: the facts are one short line each, the buttons are
+  smaller, and the row of numbers is gone. The two attendance numbers are back
+  under "Thank you for coming".
 
-- A past event now opens with three pictures of the evening next to the title, the facts in one small box, and the numbers of the evening (checked in, walk-ins, guest rating, pictures) in a row below.
-- "What the community said": one longer guest quote from the Luma feedback, shown first.
-- The LinkedIn post is shown with its text and all seven slides in a slider (arrows, swipe, arrow keys), with a button to the post.
+## v5.7  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- A past event opens with three pictures next to the title and the facts in one
+  small box. One longer guest quote. The LinkedIn post is shown with its text
+  and all seven slides in a slider.
 
 ## v5.6  ·  December 23, 2026
 Source: Linda, December 23, 2026.
