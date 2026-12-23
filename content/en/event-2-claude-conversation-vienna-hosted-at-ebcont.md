@@ -82,7 +82,7 @@ voices:
     - text: "Loved the semi-structured format."
       from: "Guest, on Luma"
     - text: "The best local tech scenes [...] start with one well-run room."
-      from: "Paul Breburda, on LinkedIn"
+      from: "Guest, on LinkedIn"
     - text: "Really cool event. Thanks for organizing, Linda."
       from: "Guest, on Luma"
     - text: "Thank you for that nice evening and arrangements."

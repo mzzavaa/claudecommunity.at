@@ -2,21 +2,22 @@
   <div class="container footer-inner">
     <div class="footer-about">
       <p class="footer-brand">Claude Community Austria</p>
-      {{- /* The Ambassador kit sits next to the brand, the disclaimer below it. */}}
+      <p class="footer-disclaimer">{{ i18n "footer_disclaimer" }}</p>
+      {{- /* The Ambassador kit sits below the brand. */}}
       {{- with site.GetPage (i18n "kit_path") }}
       <div class="footer-kit">
         <p class="footer-kit-question">{{ i18n "footer_kit_question" }}</p>
         <a class="button button-accent" href="{{ .RelPermalink }}">{{ i18n "footer_kit_button" }}</a>
       </div>
       {{- end }}
-      <p class="footer-disclaimer">{{ i18n "footer_disclaimer" }}</p>
     </div>
-    <nav class="footer-nav" aria-label="{{ i18n "footer_nav_label" }}">
+    <nav class="footer-col" aria-label="{{ i18n "footer_community" }}">
+      <h2>{{ i18n "footer_community" }}</h2>
       <ul>
         {{- with site.GetPage (i18n "events_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
-        {{- with site.GetPage (i18n "event_path") }}
+        {{- with site.GetPage (i18n "formats_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
         {{- with site.GetPage (i18n "ambassadors_path") }}
@@ -28,10 +29,29 @@
         {{- with site.GetPage (i18n "newsletter_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
-        {{- with site.GetPage (i18n "prompts_path") }}
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="{{ i18n "footer_take_part" }}">
+      <h2>{{ i18n "footer_take_part" }}</h2>
+      <ul>
+        {{- with site.GetPage (i18n "speak_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
         {{- with site.GetPage (i18n "prep_guide_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+        {{- with site.GetPage (i18n "share_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+        {{- with site.GetPage (i18n "prompts_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="{{ i18n "footer_site" }}">
+      <h2>{{ i18n "footer_site" }}</h2>
+      <ul>
+        {{- with site.GetPage (i18n "about_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
         {{- with site.GetPage (i18n "claude_page_path") }}

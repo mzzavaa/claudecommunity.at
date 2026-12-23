@@ -80,7 +80,7 @@ voices:
       from: "Gast, auf Luma"
       long: true
     - text: "The best local tech scenes [...] start with one well-run room."
-      from: "Paul Breburda, auf LinkedIn"
+      from: "Gast, auf LinkedIn"
       lang: "en"
     - text: "Loved the semi-structured format."
       from: "Gast, auf Luma"

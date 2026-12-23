@@ -1,5 +1,16 @@
 # claudecommunity.at
 
+## v6.3  ·  December 23, 2026
+Support banner, header, footer. Source: Linda, December 23, 2026.
+- Every page ends with "Be part of it" above the footer: six ways to
+  contribute (attend, speak, host, help organize, share a project, suggest a
+  city) and both organizers with their contact links, same size.
+- Header: Events, Formats, Speak, Host, Projects, About and a Contact button
+  that jumps to the banner. Models and This site moved to the footer.
+- Footer: three columns (Community, Take part, This site) instead of one list.
+- The start page and the event pages no longer have their own contact block.
+- Recap: the LinkedIn quote is shown without a name.
+
 ## v6.2  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Start page: a small strip under the hero lists all four events in Austria,

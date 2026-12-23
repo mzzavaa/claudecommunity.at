@@ -9,6 +9,7 @@
   <main id="main" tabindex="-1">
     {{- block "main" . }}{{ end }}
   </main>
+  {{- if not (in (slice "preshow" "vote") .Layout) }}{{ partial "support.html" . }}{{ end }}
   {{- partial "footer.html" . }}
   {{- with resources.Get "js/theme.js" | minify | fingerprint }}
   <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
