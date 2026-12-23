@@ -278,7 +278,7 @@ Wording on the relationship to Anthropic: the site says "community-run" and "Thi
 
 ## Still a placeholder
 
-- `params.luma_url` points at the global calendar. Replace it with the Vienna event page once it exists.
+- `params.luma_url` points at the global calendar. Once an event is public on Luma, set `register.url` on its page (en and de) to its own address. A link to the events of one city: `/events/?city=vienna`.
 - Prep guide agenda: one visible **TODO** line on both language versions. The times are the ones from the AWS User Group Vienna meetups and need Linda's confirmation. The deploy refuses to publish while it is there.
 - Impressum and Imprint follow the WKO brochure "Das korrekte Website Impressum für nicht im Firmenbuch eingetragene Einzelunternehmen" (Stand August 2025, https://www.wko.at/oe/internetrecht/das-korrekte-website-impressum-nicht-fb-eingetr-eu.pdf). Still open, and no longer shown on the page since 13.11.2026: a second direct contact besides email (usually a phone number), the UID number if there is one, and a check of the Fachgruppe in the Firmen A-Z. The gate matches `TODO (`, the form every placeholder line uses, so copy that merely mentions the word does not block a deploy. § 14 UGB is not cited because it applies only to businesses in the Firmenbuch. There is no reference to the EU OS platform: the ODR regulation was repealed with effect from July 20, 2025 (WKO). The deploy refuses to publish while a TODO is there.
 - `params.organizer_site_at_live = false`: the footer leaves out the link to `https://lindamohamed.at/` until that site is live. Set it to `true` once it is.

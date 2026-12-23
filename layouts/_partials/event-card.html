@@ -4,7 +4,7 @@
      event to "past" once it is over. */}}
 {{- $c := .Params.card }}
 {{- $state := partial "event-state.html" . }}
-      <li class="event-tile" data-state="{{ $state }}" data-format="{{ $c.format }}"{{ with $c.end }} data-end="{{ . }}"{{ end }}>
+      <li class="event-tile" data-state="{{ $state }}" data-format="{{ $c.format }}" data-city="{{ $c.city }}"{{ with $c.end }} data-end="{{ . }}"{{ end }}>
         <div class="event-tile-picture">
           {{- if $c.photo }}
           <img src="{{ printf "%s.webp" $c.photo | relURL }}" width="600" height="400" alt="{{ $c.photo_alt }}" loading="lazy" decoding="async">
@@ -14,7 +14,7 @@
           {{- end }}
         </div>
         <div class="event-tile-body">
-          <p class="event-tile-tags"><span class="tag">{{ index site.Params.format_names $c.format }}{{ with $c.number }} #{{ . }}{{ end }}</span><span class="tag tag-state">{{ i18n (printf "state_%s" $state) }}</span></p>
+          <p class="event-tile-tags"><span class="tag">{{ index site.Params.format_names $c.format }}{{ with $c.number }} #{{ . }}{{ end }}</span>{{ with $c.city }}<span class="tag">{{ i18n (printf "city_%s" .) }}</span>{{ end }}<span class="tag tag-state">{{ i18n (printf "state_%s" $state) }}</span></p>
           {{- partial "when.html" . }}
           <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
           <p class="event-tile-when">{{ $c.when }}</p>

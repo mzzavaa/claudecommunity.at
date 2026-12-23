@@ -67,6 +67,47 @@ outcome:
         - { label: "Beyond code", value: 10 }
         - { label: "What is new", value: 10 }
         - { label: "Getting started, or something general", value: 7 }
+  groups:
+    heading: "Group by group"
+    text: "What each group talked about: the topics from the registrations, which matched the evening, and what the moderators heard."
+    items:
+      - icon: "tools"
+        title: "Engineers"
+        text: "The biggest mix of interests."
+        topics:
+          - "Subagents and several agents working in parallel"
+          - "Token use, cost and context limits"
+          - "Hooks, MCP servers and code review in larger codebases"
+          - "Testing prompts, skills and rules"
+          - "Computer use and voice"
+          - "What agent frameworks look like next"
+      - icon: "building"
+        title: "Founders and business"
+        text: "From a first prototype to running a company with it."
+        topics:
+          - "Agents and automation for daily work"
+          - "Prototyping quickly"
+          - "Keeping long agent sessions reliable"
+          - "Writing, and new features"
+          - "Handling hallucinations"
+          - "Cost"
+      - icon: "book"
+        title: "Study and research"
+        text: "Claude for research and for studying."
+        topics:
+          - "Research and life sciences"
+          - "How to support different ways of studying"
+          - "Teaching with Claude"
+          - "Where to begin"
+      - icon: "screen"
+        title: "Students who build"
+        text: "They code with it and ship things."
+        topics:
+          - "Agent teams and automation"
+          - "Skills, CLAUDE.md and context"
+          - "Coding and connecting other tools"
+          - "Design"
+          - "Limits and price"
   wishes:
     heading: "What else you wished for"
     items:

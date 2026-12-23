@@ -1588,6 +1588,16 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .bar-row { display: flex; align-items: center; gap: 10px; }
 .bar { display: block; height: 18px; border-radius: 9px; background: var(--terracotta); }
 .wishes-title { margin-top: 48px; }
+.group-cards { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 700px) { .group-cards { grid-template-columns: 1fr; } }
+.group-cards > li { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.group-cards h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 1.15rem; }
+.group-cards .icon { width: 22px; height: 22px; flex: none; }
+.group-cards p { margin: 0 0 12px; }
+.group-cards ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.research { margin: 0 0 32px; padding: 24px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); max-width: 820px; }
+.research h3, .research p { margin: 0 0 10px; }
+.research ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .wishes { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .wishes li { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; }
 .wishes .icon { width: 20px; height: 20px; }

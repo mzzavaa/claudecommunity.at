@@ -1,5 +1,16 @@
 # claudecommunity.at
 
+## v4.3  ·  December 23, 2026
+Events by city. Source: Linda, December 23, 2026.
+- Events page: filter by city. The address keeps the choice, so
+  /events/?city=vienna is a link to the events in Vienna only. Luma has no
+  filter by city. The start page links there instead of the global calendar.
+- Conversation page: what each of the four groups wanted to talk about, from
+  the registrations, without names.
+- Workshop, Impact Lab and Build Day pages say that we have not done them yet
+  and show how other cities run them.
+- Event pages: `register.url` takes the Luma address of the event once public.
+
 ## v4.2  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Recap of the first Conversation: LinkedIn profiles of everyone we thank, and

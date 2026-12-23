@@ -8,6 +8,7 @@ description: "The first Claude Community meetup in Vienna, Thursday, January 21,
 kicker: "Meetup #1 · Thursday, January 21, 2027 · Vienna"
 lead: "The first meetup of the Claude Community in Vienna: two talks on Claude Code at enterprise scale, and time to talk."
 card:
+  city: "vienna"
   format: "meetup"
   number: 1
   host: "Raiffeisen Bank International"

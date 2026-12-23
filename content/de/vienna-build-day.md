@@ -24,6 +24,17 @@ facts:
     label: "Vorbereitung"
     text: "Zwei oder drei Tracks, und jemand, der hilft."
 
+research:
+  heading: "Dieses Format haben wir noch nicht gemacht"
+  text: "Diese Seite ist Recherche: wie andere Städte einen Build Day umsetzen und was wir daraus übernehmen. Sobald unser erstes Event vorbei ist, finden Sie hier unsere eigene Erfahrung."
+  items:
+    - label: "Detroit"
+      url: "https://luma.com/claude-fplq"
+      text: "Neuigkeiten und Demos, dann Tracks, allein oder in Teams von zwei bis vier Personen, und Demos von zwei Minuten."
+    - label: "Anthropic-Blog (Englisch)"
+      url: "https://claude.com/resources/articles/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon"
+      text: "ein Hackathon über 12 Stunden mit mehr als 300 Personen."
+
 how:
   heading: "So kann es funktionieren"
   steps:
@@ -47,7 +58,7 @@ events:
 
 open:
   heading: "Ihre Idee, Ihre Struktur"
-  text: "So machen wir es heute, eine Regel ist das nicht. Andere Länge, andere Gruppe, andere Frage, andere Sprache, andere Stadt: Erzählen Sie uns Ihre Idee, und wir arbeiten sie gemeinsam aus."
+  text: "Das ist ein Ausgangspunkt, keine Regel. Andere Länge, andere Gruppe, andere Frage, andere Sprache, andere Stadt: Erzählen Sie uns Ihre Idee, und wir arbeiten sie gemeinsam aus."
 
 host:
   heading: "Sie möchten dieses Format hosten?"
@@ -55,12 +66,4 @@ host:
   call: "Gespräch zum Hosten buchen"
   guide: "Was ein Host braucht"
 
-cities:
-  heading: "In anderen Städten"
-  text: "Anthropic veröffentlicht keine Definition der einzelnen Formate. Diese Eventseiten zeigen, wie andere Städte sie umsetzen."
-  items:
-    - label: "Detroit"
-      url: "https://luma.com/claude-fplq"
-    - label: "Anthropic-Blog (Englisch)"
-      url: "https://claude.com/resources/articles/meet-the-winners-of-our-claude-opus-4-8-build-day-hackathon"
 ---
