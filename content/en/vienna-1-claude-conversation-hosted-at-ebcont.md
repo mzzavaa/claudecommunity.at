@@ -12,7 +12,7 @@ card:
   format: "conversation"
   number: 1
   host: "EBCONT"
-  thumbs: ["436", "610", "543", "634"]
+  thumbs: ["436", "610", "543", "596"]
   place: "Millennium Tower, Vienna"
   photo_by: "Dmytro Hlotenko"
   date: "2026-12-22"
@@ -46,7 +46,7 @@ recap:
       text: "[Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) and [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) for hosting us, Rene for the catering, [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) for moderating the group of the engineers, and everyone else from EBCONT who helped."
 
 pictures:
-  feature: ["434", "539", "610", "436", "543", "562", "634", "524", "581"]
+  feature: ["434", "539", "610", "436", "543", "562", "596", "524", "581"]
   heading: "Pictures"
   text: "Pictures of the evening. Click one to see it large."
   use_heading: "You can use these pictures"

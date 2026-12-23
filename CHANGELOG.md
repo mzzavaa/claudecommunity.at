@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.5  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Recap and timeline: one picture swapped out of the pictures shown first. It
+  is still among all pictures.
+
 ## v8.4  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Events timeline: the dots count all events in Austria in order (1, 2, 3, 4).
