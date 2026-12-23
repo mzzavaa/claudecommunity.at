@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.15  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- City pages: the map names only the city of the page.
+- The link in the city box reads "More about Bregenz".
+
 ## v8.14  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Map: a thin line joins every dot and its name, and the names of Pinkafeld,
