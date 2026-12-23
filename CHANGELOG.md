@@ -1,5 +1,9 @@
 # claudecommunity.at
 
+## v4.6  ·  December 23, 2026
+After a test of both forms from start to end.
+- Both forms say that an email with a link to confirm follows.
+
 ## v4.5  ·  December 23, 2026
 Newsletter and community projects. Source: Linda, December 23, 2026.
 - Newsletter page with a sign-up form (Kajabi, double opt-in).
