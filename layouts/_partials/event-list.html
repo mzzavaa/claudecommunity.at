@@ -1,0 +1,32 @@
+{{- /* All events of a list with filters: what is planned, what is coming up, what
+     is over, and which format. Call: partial "event-list.html" (dict "pages"
+     $pages "formats" true "none" "..."). The next event comes first, past events
+     follow, newest first. Without JavaScript every event is visible and the
+     filters are hidden. */}}
+{{- $next := slice }}{{ $past := slice }}
+{{- range sort .pages "Params.card.date" }}
+{{- if eq (partial "event-state.html" .) "past" }}{{ $past = slice . | append $past }}{{ else }}{{ $next = $next | append . }}{{ end }}
+{{- end }}
+<div class="event-list" data-event-list>
+  <div class="event-filters" hidden>
+    <div class="event-filter" role="group" aria-label="{{ i18n "filter_when" }}">
+      <button type="button" class="filter" data-filter="state" data-value="" aria-pressed="true">{{ i18n "filter_all" }}</button>
+      {{- range slice "upcoming" "planned" "past" }}
+      <button type="button" class="filter" data-filter="state" data-value="{{ . }}" aria-pressed="false">{{ i18n (printf "state_%s" .) }}</button>
+      {{- end }}
+    </div>
+    {{- if .formats }}
+    <div class="event-filter" role="group" aria-label="{{ i18n "filter_format" }}">
+      <button type="button" class="filter" data-filter="format" data-value="" aria-pressed="true">{{ i18n "filter_all_formats" }}</button>
+      {{- range slice "meetup" "workshop" "conversation" "impact-lab" "build-day" }}
+      <button type="button" class="filter" data-filter="format" data-value="{{ . }}" aria-pressed="false">{{ index site.Params.format_names . }}</button>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+  <ul class="event-tiles">
+    {{- range $next }}{{ partial "event-card.html" . }}{{ end }}
+    {{- range $past }}{{ partial "event-card.html" . }}{{ end }}
+  </ul>
+  <p class="event-none" role="status"{{ if .pages }} hidden{{ end }}>{{ .none }}</p>
+</div>

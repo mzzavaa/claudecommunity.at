@@ -54,6 +54,14 @@ disableKinds = ["taxonomy", "term", "rss"]
   og_image = "images/brand/vienna-city-og.png"
   og_image_neutral = "images/neutral/og.png"
 
+  # The names of the five formats, the same in both languages.
+  [params.format_names]
+    meetup = "Meetup"
+    workshop = "Workshop"
+    conversation = "Conversation"
+    impact-lab = "Impact Lab"
+    build-day = "Build Day"
+
 [languages]
   [languages.en]
     label = "English"

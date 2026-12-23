@@ -1,0 +1,135 @@
+{{- define "main" }}
+{{- /* One format (layout: format): how we run it in Austria, what came out of it,
+     every event in this format, the handouts, and how to host one. The events
+     are found by `card.format` on the event pages, so a new event shows up here
+     by itself. Blocks without front matter are left out. */}}
+{{- $p := .Params }}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container format-hero">
+    <div>
+      <p class="kicker">{{ $p.kicker }}</p>
+      <h1 id="page-title">{{ .Title }}</h1>
+      <p class="lead">{{ $p.lead }}</p>
+      <p class="button-row">
+        <a class="button button-primary" href="#host">{{ $p.host.heading }}</a>
+        <a class="button button-secondary" href="#events">{{ $p.events.heading }}</a>
+        {{- with $p.resources }}
+        <a class="button button-secondary" href="#resources">{{ .heading }}</a>
+        {{- end }}
+      </p>
+    </div>
+    {{- if site.Params.brand_plates }}
+    {{- partial "plate.html" (dict "slug" $p.plate "alt" $p.plate_alt "sizes" "(max-width: 780px) 1px, 300px" "eager" true) }}
+    {{- end }}
+  </div>
+</section>
+
+<section id="how" class="section" aria-labelledby="how-title">
+  <div class="container">
+    <h2 id="how-title" class="section-head">{{ $p.how.heading }}</h2>
+    <ol class="flow{{ if eq (len $p.how.steps) 4 }} flow-4{{ end }}">
+      {{- range $p.how.steps }}
+      <li class="flow-step">
+        <span class="flow-icon">{{ partial "icon.html" .icon }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ol>
+    <ul class="event-facts format-facts">
+      {{- range $p.facts }}
+      <li>
+        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
+        <div><h3>{{ .label }}</h3><p>{{ .text | markdownify }}</p></div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+<section id="events" class="section section-tint" aria-labelledby="events-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="events-title">{{ $p.events.heading }}</h2>
+      <p class="lead">{{ $p.events.text }}</p>
+    </div>
+    {{- $pages := slice }}
+    {{- range where site.RegularPages "Layout" "event" }}{{ if eq .Params.card.format $p.format }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
+    {{- partial "event-list.html" (dict "pages" $pages "formats" false "none" $p.events.none) }}
+    {{- with site.GetPage (i18n "events_path") }}
+    <p class="button-row"><a class="button button-secondary" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a></p>
+    {{- end }}
+  </div>
+</section>
+
+{{- with $p.outcome }}
+<section id="outcome" class="section" aria-labelledby="outcome-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="outcome-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <div class="outcome-grid">
+      {{- range .blocks }}
+      {{- $max := .max }}
+      <div class="outcome">
+        <h3>{{ .heading }}</h3>
+        <p>{{ .text }}</p>
+        <ol class="bars">
+          {{- range .bars }}
+          <li><span class="bar-label">{{ .label }}</span><span class="bar-row"><span class="bar" style="width: {{ div (mul (float .value) 88) $max }}%"></span><strong>{{ .value }}</strong></span></li>
+          {{- end }}
+        </ol>
+      </div>
+      {{- end }}
+    </div>
+    {{- with .wishes }}
+    <h3 class="wishes-title">{{ .heading }}</h3>
+    <ul class="wishes">
+      {{- range .items }}
+      <li>{{ partial "icon.html" .icon }}<span>{{ .text }}</span></li>
+      {{- end }}
+    </ul>
+    <p class="wishes-note">{{ .note }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+{{- partial "event-agenda.html" . }}
+{{- partial "event-resources.html" . }}
+{{- partial "event-prompts.html" . }}
+
+<section id="host" class="section section-ink" aria-labelledby="host-title">
+  <div class="container">
+    <div class="host-cta">
+      <div>
+        <h2 id="host-title">{{ $p.host.heading }}</h2>
+        <p class="lead">{{ $p.host.text }}</p>
+        <p class="button-row">
+          <a class="button button-accent" href="{{ site.Params.booking_15min }}" target="_blank">{{ $p.host.call }}</a>
+          {{- with site.GetPage (i18n "prep_guide_path") }}
+          <a class="button button-outline-light" href="{{ .RelPermalink }}">{{ $p.host.guide }}</a>
+          {{- end }}
+        </p>
+      </div>
+      <div class="host-open">
+        <h3>{{ $p.open.heading }}</h3>
+        <p>{{ $p.open.text }}</p>
+      </div>
+    </div>
+    {{- partial "reach-out.html" (dict "subject" .Title) }}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="other-title">
+  <div class="container">
+    <h2 id="other-title">{{ i18n "other_formats" }}</h2>
+    {{- partial "format-links.html" $p.format }}
+    {{- with $p.cities }}
+    <p class="note prose">{{ .heading }}: {{ range $i, $s := .items }}{{ if $i }}, {{ end }}<a href="{{ $s.url }}" target="_blank">{{ $s.label }}</a>{{ end }}. {{ .text }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- partial "event-scripts.html" . }}
+{{- end }}

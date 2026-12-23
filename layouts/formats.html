@@ -24,8 +24,10 @@
         {{- partial "plate.html" (dict "slug" (printf "vienna-%s" .slug) "alt" .image_alt "sizes" "(max-width: 780px) 72px, 340px") }}
         {{- end }}
         <div class="format-body">
-          <h3>{{ .name }}</h3>
+          {{- $page := site.GetPage (printf "/vienna-%s" .slug) }}
+          <h3><a href="{{ $page.RelPermalink }}">{{ .name }}</a></h3>
           <p>{{ .text | markdownify }}</p>
+          <p class="tool-link"><a href="{{ $page.RelPermalink }}">{{ i18n "format_page" }}</a></p>
           <p class="format-sources">{{ i18n "sources" }}:
             {{- range $i, $s := .sources }}{{ if $i }},{{ end }} <a href="{{ $s.url }}"{{ if partial "is-external.html" $s.url }} target="_blank"{{ end }}>{{ $s.label }}</a>{{ end }}
           </p>

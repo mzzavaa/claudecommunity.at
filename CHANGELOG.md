@@ -1,5 +1,20 @@
 # claudecommunity.at
 
+## v4.0  ·  December 23, 2026
+Formats and events are separate pages. Source: Linda, December 23, 2026.
+- A page for each of the five formats: how we do it in Austria, all events in
+  this format, how to host one, and room for other ideas. The address
+  /vienna-conversation/ is now the Conversation format, with the agenda, the
+  handouts and what came out of the first evening: votes on the talks, topics
+  from the registrations and further wishes.
+- Every event keeps its own page with number and host in the address, starting
+  with /1st-claude-conversation-vienna-hosted-at-ebcont/. The addresses of the
+  January and February events moved too, the old ones redirect.
+- The recap has what the community said, without names, and a LinkedIn post.
+- Events page: filters for upcoming, planned and past, and for the format.
+- Slides of the evening from deck v13.7. The pre-show page is gone.
+- README: how to make a recap. Template: archetypes/event.md.
+
 ## v3.24  ·  December 23, 2026
 Who did what on the evening. Source: Linda, December 23, 2026.
 - The thank you of the Conversation names what each person did: Dmytro

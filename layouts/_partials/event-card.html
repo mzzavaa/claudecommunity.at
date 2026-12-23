@@ -1,18 +1,26 @@
-{{- /* One event as a card, for the overview (layouts/events.html). Pass the page. */}}
-{{- $plates := site.Params.brand_plates }}
-      {{- $c := .Params.card }}
-      <li class="format-card{{ if not $plates }} format-card-text{{ end }}">
-        {{- if $plates }}
-        {{- partial "plate.html" (dict "slug" $c.plate "alt" $c.plate_alt "sizes" "(max-width: 780px) 72px, 340px") }}
-        {{- end }}
-        <div class="format-body event-card-body">
+{{- /* One event as a card. Pass the page. A past event shows a picture of the
+     evening (card.photo), an event to come the plate of its format. The state is
+     "planned" (month only), "upcoming" or "past"; assets/js/events.js moves an
+     event to "past" once it is over. */}}
+{{- $c := .Params.card }}
+{{- $state := partial "event-state.html" . }}
+      <li class="event-tile" data-state="{{ $state }}" data-format="{{ $c.format }}"{{ with $c.end }} data-end="{{ . }}"{{ end }}>
+        <div class="event-tile-picture">
+          {{- if $c.photo }}
+          <img src="{{ printf "%s.webp" $c.photo | relURL }}" width="600" height="400" alt="{{ $c.photo_alt }}" loading="lazy" decoding="async">
+          <span class="event-tile-credit">© {{ $c.photo_by }}</span>
+          {{- else if site.Params.brand_plates }}
+          {{- partial "plate.html" (dict "slug" $c.plate "alt" $c.plate_alt "sizes" "(max-width: 780px) 90vw, 360px") }}
+          {{- end }}
+        </div>
+        <div class="event-tile-body">
+          <p class="event-tile-tags"><span class="tag">{{ index site.Params.format_names $c.format }}{{ with $c.number }} #{{ . }}{{ end }}</span><span class="tag tag-state">{{ i18n (printf "state_%s" $state) }}</span></p>
           {{- partial "when.html" . }}
           <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-          <p class="event-card-when">{{ $c.when }}</p>
+          <p class="event-tile-when">{{ $c.when }}</p>
           <p>{{ $c.where }}</p>
           {{- with $c.status }}
-          <p class="event-card-status">{{ . }}</p>
+          <p class="event-tile-status">{{ . }}</p>
           {{- end }}
-          <p class="tool-link"><a href="{{ .RelPermalink }}">{{ i18n "event_details" }}</a></p>
         </div>
       </li>

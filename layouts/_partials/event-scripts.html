@@ -1,0 +1,5 @@
+{{- range slice "js/events.js" "js/when.js" "js/event.js" }}
+{{- with resources.Get . | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}

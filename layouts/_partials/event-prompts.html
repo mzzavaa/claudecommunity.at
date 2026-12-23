@@ -1,0 +1,17 @@
+{{- /* The link to the prompt cards (front matter `prompts`). Pass the page. */}}
+{{- $p := .Params }}
+{{- $prompts := site.GetPage (i18n "prompts_path") }}
+{{- /* Prompt cards --------------------------------------------------------- */}}
+{{- with $p.prompts }}
+{{- with $prompts }}
+<section class="section section-tint" aria-labelledby="event-prompts-title">
+  <div class="container">
+    <div class="prose">
+      <h2 id="event-prompts-title">{{ $p.prompts.heading }}</h2>
+      <p class="lead">{{ $p.prompts.text }}</p>
+      <p class="button-row"><a class="button button-primary" href="{{ .RelPermalink }}">{{ $p.prompts.label }}</a></p>
+    </div>
+  </div>
+</section>
+{{- end }}
+{{- end }}

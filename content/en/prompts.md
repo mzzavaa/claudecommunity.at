@@ -41,13 +41,13 @@ everything:
   link:
     when: "Free"
     title: "As a link"
-    text: "The agenda and the published slides and handouts are on the event page, to open and read."
+    text: "The agenda and the handouts are on the page of the format, to open and read."
     label: "Open the handouts"
     qr_alt: "QR code that opens the handouts of the evening on a phone."
   claude:
     when: "Optional · on your own usage"
     title: "Let Claude read it"
-    prompt: "Read the page at EVENT_URL and give me an overview in five lines. It is the page of the Vienna Claude Conversation on December 22, 2026, with the agenda and a line on every published slide and handout. Then ask me what I want to do with it."
+    prompt: "Read the page at EVENT_URL and give me an overview in five lines. It is the page of the Conversation format of the Claude Community Austria, with the agenda, the results of the first evening and a line on every handout. Then ask me what I want to do with it."
     cost: "Claude reads a web page for this, so it uses more of your usage than a card. Web access has to be switched on in Claude. Claude gets the text of the page and one line per slide. The slides and handouts themselves are pictures, and Claude does not read those from the page."
     qr_alt: "QR code that opens this prompt on a phone."
 
