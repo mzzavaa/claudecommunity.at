@@ -2070,3 +2070,7 @@ div.amap-note p:last-child { margin-bottom: 0; }
    beside it, on any screen. */
 .avatar, .ambassador-photo { aspect-ratio: 1; max-width: none; flex: none; }
 picture:has(> .avatar) { flex: none; display: block; }
+
+/* Groups inside a long form. */
+.form-group { margin: 14px 0 -4px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 1.15rem; }
+.form-box form > .note + .form-row + .form-row + input + .form-group { margin-top: 6px; }

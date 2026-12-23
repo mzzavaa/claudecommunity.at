@@ -88,9 +88,9 @@ If you sign up for the newsletter, your name, email address and, if you choose o
 
 Legal basis: your consent, Art. 6(1)(a) GDPR. You can withdraw it at any time with the link in every email or by writing to me. Your data is kept until you unsubscribe. Kajabi is based in the United States and processes the data under its [privacy policy](https://kajabi.com/policies/privacy).
 
-## Sharing a project or an event {#projects}
+## Sharing a project {#projects}
 
-The form for projects and events goes to Kajabi in the same way, including the check and the email you confirm. I use what you enter to review the project and to answer you. Published is only what the project page needs, after you have seen it: never your name, your email address or your answer about security, unless you enter names under "Names we may show as the makers".
+The form for projects goes to Kajabi in the same way, including the check and the email you confirm. I use what you enter to review the project and to answer you. Published is only what the project page needs: never your name, your email address or your answer about security, unless you enter names or a link under "Who made it".
 
 Legal basis: your consent, Art. 6(1)(a) GDPR. Write to me to have an entry or a page deleted. Entries are kept only as long as the review needs them.
 
