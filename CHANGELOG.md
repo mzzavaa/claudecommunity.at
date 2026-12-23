@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v7.5  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Recap pictures: nine pictures in a block without gaps on every screen, in
+  different sizes, with more pictures of groups, conversations and networking.
+  The number of pictures is no longer mentioned.
+
 ## v7.4  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Start page, "The formats": a sixth box, "A new format?", with an email link
