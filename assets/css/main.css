@@ -1617,6 +1617,8 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
   .is-featured .tl-date-long { justify-items: start; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 8px; }
   .tl-date-long strong, .tl-date-long span { font-size: 1.1rem; } .tl-date-long small { margin: 0; }
   .is-featured .tl-num { width: 34px; height: 34px; }
+  .is-featured .tl-label .when { white-space: normal; }
+  .is-featured .tl-label .when-meter { display: none; }
   .tl-right { display: none; }
   .is-featured .tl-main { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; margin: 6px 0 10px; padding: 12px; }
   .is-featured .tl-thumb { grid-row: auto; width: 88px; height: 88px; }
