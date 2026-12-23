@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.17  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Header: the menu on the phone no longer shows as an open list for a moment
+  when a page loads. The header has its final shape before the first paint.
+
 ## v8.16  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Vienna and Bregenz pages: the paragraph under "Events running" is gone, so
