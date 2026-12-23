@@ -8,6 +8,10 @@ kicker: "Claude Community Austria · Vienna"
 lead: "Every Claude Community event in Vienna, each with its own page."
 
 list:
-  heading: "Vienna"
+  heading: "Coming up in Vienna"
   text: "Registration for every event is on [Luma](https://luma.com/claudecommunity). All events are free."
+
+past:
+  heading: "Past events"
+  text: "Pictures, slides and handouts stay online."
 ---

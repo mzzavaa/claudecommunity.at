@@ -1490,3 +1490,51 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 /* The card is dark in both themes, so the countdown keeps its own colors. */
 .next-event .when, .next-event .when-next { --when-bg: var(--cream); --when-fg: var(--ink); --when-line: var(--cream); color: var(--when-fg); }
 @media (max-width: 780px) { .hero-event h1 { font-size: clamp(1.25rem, 6.7vw, 2.2rem); } }
+
+/* A past event: thank you, numbers and pictures (layouts/event.html). -------- */
+.recap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px 64px; align-items: center; }
+.recap-stats { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px 48px; }
+.recap-stats li { max-width: 15rem; }
+.recap-stats strong { display: block; font-family: var(--font-serif); font-weight: 500; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.1; }
+.recap-stats span { color: var(--muted); font-weight: 600; }
+.recap-thanks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.recap-thanks li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.recap-thanks .icon-badge { margin: 0; width: 52px; height: 52px; }
+.recap-thanks h3 { font-size: 1.15rem; margin: 0 0 0.25em; }
+.recap-thanks p { margin: 0; }
+.picture-use { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 18px; align-items: start; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin-bottom: 28px; max-width: 860px; }
+.picture-use .icon-badge { margin: 0; width: 52px; height: 52px; }
+.picture-use h3 { margin: 0 0 0.3em; }
+.picture-use p { margin: 0; }
+.picture-use .picture-copyright { margin-top: 0.5em; font-weight: 600; }
+/* Rows of equal height, nothing cropped: each picture grows by its ratio. */
+.gallery { --row: 210px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.gallery::after { content: ""; flex: 1000 0 0; }
+.gallery li { flex: var(--r) 1 calc(var(--r) * var(--row)); max-width: calc(var(--r) * var(--row) * 1.6); }
+.gallery a { display: block; border-radius: 6px; overflow: hidden; }
+.gallery img { display: block; width: 100%; height: auto; transition: opacity 0.15s; }
+.gallery a:hover img { opacity: 0.85; }
+.gallery a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.gallery-short .gallery-more { display: none; }
+.gallery-button { margin-top: 24px; }
+.viewer { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #111110; color: #F0EEE6; }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer::backdrop { background: #111110; }
+.viewer-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.viewer-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.viewer-text { padding: 0 20px; text-align: center; font-size: 0.98rem; }
+.viewer-text p { margin: 0 0 0.3em; }
+.viewer-text a { color: inherit; }
+.viewer-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; padding: 12px; }
+.viewer-bar .button { min-height: 44px; padding: 8px 18px; border-color: #F0EEE6; color: #F0EEE6; background: transparent; }
+.viewer-bar .button:hover { background: rgba(250, 249, 245, 0.14); }
+.viewer :focus-visible { outline-color: #F0EEE6; }
+.viewer-count { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 5em; text-align: center; }
+@media (max-width: 780px) {
+  .recap { grid-template-columns: 1fr; }
+  .gallery { --row: 100px; gap: 6px; }
+  .viewer-bar { gap: 6px; padding: 10px 6px; }
+  .viewer-bar .button { padding: 8px 13px; }
+  .viewer-count { min-width: 3.6em; }
+}
+@media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } }

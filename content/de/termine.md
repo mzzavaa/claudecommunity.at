@@ -8,6 +8,10 @@ kicker: "Claude Community Austria · Wien"
 lead: "Alle Events der Claude Community in Wien, jedes mit eigener Seite."
 
 list:
-  heading: "Wien"
+  heading: "Nächste Events in Wien"
   text: "Die Anmeldung zu jedem Event läuft über [Luma](https://luma.com/claudecommunity). Alle Events sind kostenlos."
+
+past:
+  heading: "Vergangene Events"
+  text: "Fotos, Folien und Unterlagen bleiben online."
 ---

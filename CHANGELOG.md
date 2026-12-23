@@ -1,5 +1,16 @@
 # claudecommunity.at
 
+## v3.23  ·  December 23, 2026
+The Conversation is a past event, with pictures. Source: Linda, December 23, 2026.
+- Event page: thank you for coming, 42 people checked in and about 10 walk-ins,
+  thanks to Dmytro Hlotenko, Shakira Mohamed and EBCONT, texts in the past
+  tense.
+- Gallery with 91 pictures by Dmytro Hlotenko: his credit is on each picture and
+  in its metadata, and the page says that they are free to use if he is
+  mentioned. Name tags of guests are blurred, and so is the Slido code.
+- Events page: upcoming events first, past events below.
+- Privacy policy: a section on pictures of events.
+
 ## v3.22  ·  December 22, 2026
 The first talk of the January meetup. Source: Linda, December 22, 2026.
 - January page: the title of the first talk, "From Personal Speed to Team Productivity: Software Craftsmanship for AI Tooling in the Enterprise",
