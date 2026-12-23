@@ -46,54 +46,6 @@ how:
       title: "Open mic"
       text: "What are you working on, where do you need support, what is your question? The room answers."
 
-outcome:
-  heading: "What came out of the first one"
-  text: "From the evening on December 22, 2026, and from the registrations. No names."
-  blocks:
-    - heading: "Talks you would come for"
-      text: "From the submitted talks, the ones the room picked most often."
-      plain: true
-      max: 10
-      bars:
-        - { label: "Running a company alone with a team of Claude agents", value: 9 }
-        - { label: "Four ways to split work across agents, measured on cost", value: 6 }
-        - { label: "Loop engineering: when to let an agent run and when to step in", value: 6 }
-        - { label: "Spending real money on AI: where is the business value?", value: 6 }
-        - { label: "Local models first, cloud when needed: a hybrid approach", value: 5 }
-        - { label: "Many agent-built worlds fused into one (live demos)", value: 5 }
-        - { label: "After the first working app: judgment, ownership and maintenance", value: 5 }
-    - heading: "Topics you asked for"
-      text: "From 67 registrations on Luma, one topic per person, grouped by us."
-      max: 22
-      bars:
-        - { label: "Daily workflow", value: 22 }
-        - { label: "Agents", value: 18 }
-        - { label: "Beyond code", value: 10 }
-        - { label: "What is new", value: 10 }
-        - { label: "Getting started, or something general", value: 7 }
-  topics:
-    heading: "What we talked about"
-    text: "The groups changed every round, so this belongs to the whole room and not to one group. It comes from our notes, the recaps and the registrations."
-    items:
-      - "Working with several agents"
-      - "Daily workflow and context"
-      - "Skills, hooks and MCP"
-      - "Cost and limits"
-      - "Research and studying"
-      - "Different ways of learning"
-      - "Prototypes and automation"
-      - "Getting started"
-  wishes:
-    heading: "What else you wished for"
-    items:
-      - { icon: "speech", text: "A Discord community" }
-      - { icon: "bulb", text: "How do you get expertise?" }
-      - { icon: "book", text: "Deep dives" }
-      - { icon: "flag", text: "Focused events" }
-      - { icon: "people", text: "Small groups" }
-      - { icon: "share", text: "Connect with others" }
-    note: "There were more wishes. We will work them into the upcoming events."
-
 agenda:
   heading: "Agenda"
   text: "The plan of our first evening, as a template. Click a part to see how it works."

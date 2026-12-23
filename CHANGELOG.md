@@ -1,5 +1,13 @@
 # claudecommunity.at
 
+## v8.2  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- "What came out of it" (talks, topics, wishes) moved from the Conversation
+  format page to the recap of the evening.
+- Events timeline: the Conversation shows its format plate, a line of four
+  small pictures and "See all pictures", which opens the recap at the
+  pictures. Hosts read "Hosted at ...". The credit says "Pictures:".
+
 ## v8.1  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Recap: the LinkedIn section is now "Meet Vienna's ambassador", with the
