@@ -1,5 +1,9 @@
 # claudecommunity.at
 
+## v8.23  ·  December 24, 2026
+Source: Linda, December 23, 2026.
+- Header: "Ambassadors" is in the menu, between Projects and About.
+
 ## v8.22  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - "A new format?" tile: the bulb is centered and larger, the two links are

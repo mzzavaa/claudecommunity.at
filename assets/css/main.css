@@ -2112,3 +2112,6 @@ picture:has(> .avatar) { flex: none; display: block; }
 @media (max-width: 360px) { .format-idea-top > .icon { display: block; width: 24px; height: 24px; margin-bottom: 0; } .format-idea-top { gap: 3px; } }
 .format-idea-top a { white-space: nowrap; }
 @media (max-width: 360px) { .format-idea-top a { font-size: 0.68rem; gap: 4px; } .format-idea-top a .icon { width: 13px; height: 13px; } }
+/* Seven menu items: on narrower desktops the city tag goes and the gaps are tighter, so the menu stays on one line. */
+.site-nav a { white-space: nowrap; }
+@media (min-width: 1101px) and (max-width: 1439px) { .brand-chapter { display: none; } .site-nav { gap: 14px; } .site-nav ul { gap: 14px; } .site-nav a { font-size: 0.9rem; } .site-nav .nav-cta a { padding: 6px 13px; } }
