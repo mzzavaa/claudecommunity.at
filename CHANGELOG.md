@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v8.4  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Events timeline: the dots count all events in Austria in order (1, 2, 3, 4).
+  The number of the city is part of the title, for example "Claude
+  Conversation Vienna #1".
+
 ## v8.3  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Events timeline: the small pictures show one person or a few people, "All

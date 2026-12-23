@@ -54,7 +54,8 @@
         <span class="tl-date-long"><strong>{{ $c.when }}</strong></span>
         {{- end }}
       </p>
-      <div class="tl-dot"><span class="tl-num">#{{ $c.number }}</span></div>
+      {{- $pos := 0 }}{{ range $i, $e := sort (where site.RegularPages "Layout" "event") "Params.card.date" }}{{ if eq $e.File.UniqueID $page.File.UniqueID }}{{ $pos = add $i 1 }}{{ end }}{{ end }}
+      <div class="tl-dot"><span class="tl-num">{{ $pos }}</span></div>
       <div class="tl-main">
         <div class="tl-thumb">
           {{- if $c.image }}
@@ -66,8 +67,8 @@
           {{- end }}
         </div>
         <div class="tl-body">
-          <div class="tl-label"><span class="tl-citynum">{{ i18n (printf "city_%s" $c.city) }} #{{ $c.number }}</span><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span>{{ partial "when.html" . }}</div>
-          <h3><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>{{ index (split .Title ", ") 0 }}</a></h3>
+          <div class="tl-label"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span>{{ partial "when.html" . }}</div>
+          <h3><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>{{ index (split .Title ", ") 0 }} #{{ $c.number }}</a></h3>
           {{ with $c.host }}<p class="tl-host">{{ i18n "hosted_at" }} {{ . }}</p>{{ else }}<p class="tl-host tl-host-where">{{ $c.where }}</p>{{ end }}
           {{- with $c.thumbs }}
           <ul class="tl-pics">
