@@ -2091,3 +2091,13 @@ picture:has(> .avatar) { flex: none; display: block; }
   .hero-pic { grid-template-columns: 1fr; }
   .hero-pic-figure img { aspect-ratio: 5 / 2; object-fit: cover; object-position: center 30%; }
 }
+
+/* "A new format?" is a tile like the five formats: same size, same frame. The
+   square that holds the plate on the others holds the two ways to reach us. */
+.format-tile-idea { height: 100%; }
+.format-idea-top { aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 12px; background: var(--hover-tint); }
+.format-idea-top > .icon { width: 30px; height: 30px; color: var(--terracotta); margin-bottom: 2px; }
+.format-idea-top a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 600; line-height: 1.25; }
+.format-idea-top a .icon { width: 16px; height: 16px; flex: none; }
+@media (max-width: 1100px) { .format-idea-top { padding: 8px; gap: 6px; } .format-idea-top > .icon { width: 24px; height: 24px; } .format-idea-top a { font-size: 0.8rem; } }
+@media (max-width: 360px) { .format-tile span { font-size: 0.74rem; padding: 6px 6px 8px; } .format-idea-top a { font-size: 0.74rem; } }

@@ -80,10 +80,10 @@ community:
   formats_heading: "Die Formate"
   formats_more: "Alle Formate"
   idea:
-    title: "Ein neues Format?"
+    title: "Neues Format?"
     text: "Sie haben eine Idee für eine andere Art von Event."
-    mail_label: "E-Mail schreiben"
-    call_label: "Gespräch mit Linda buchen"
+    mail_label: "E-Mail"
+    call_label: "Gespräch"
     subject: "Eine Idee für ein neues Eventformat"
 
 organizer:
