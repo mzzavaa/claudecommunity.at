@@ -2105,3 +2105,10 @@ picture:has(> .avatar) { flex: none; display: block; }
 @media (max-width: 1100px) { .format-tile-idea > span { font-size: 0.78rem; letter-spacing: -0.01em; } }
 @media (max-width: 360px) { .format-tile-idea > span { font-size: 0.66rem; } }
 @media (max-width: 360px) { .format-idea-top > .icon { display: none; } }
+/* The bulb sits in the middle of the tile, like the drawing on a plate, with the two links centered under it. */
+.format-idea-top { align-items: center; text-align: center; gap: 6px; }
+.format-idea-top > .icon { width: 44px; height: 44px; margin-bottom: 8px; }
+@media (max-width: 1100px) { .format-idea-top > .icon { width: 34px; height: 34px; margin-bottom: 4px; } }
+@media (max-width: 360px) { .format-idea-top > .icon { display: block; width: 24px; height: 24px; margin-bottom: 0; } .format-idea-top { gap: 3px; } }
+.format-idea-top a { white-space: nowrap; }
+@media (max-width: 360px) { .format-idea-top a { font-size: 0.68rem; gap: 4px; } .format-idea-top a .icon { width: 13px; height: 13px; } }
