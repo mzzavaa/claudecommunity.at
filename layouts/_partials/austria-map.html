@@ -17,6 +17,7 @@
     {{- end }}
     {{- range $m.cities }}
     <a class="amap-dot is-{{ .state }}{{ if eq .slug $sel }} is-selected{{ end }}" href="{{ index $pages .slug }}" data-city="{{ .slug }}" data-land="{{ .land }}" aria-label="{{ i18n (printf "city_%s" .slug) }}">
+      <line class="amap-lead" x1="{{ .x }}" y1="{{ .y }}" x2="{{ add .x .tx }}" y2="{{ add .y .ty }}"/>
       <circle class="amap-hit" cx="{{ .x }}" cy="{{ .y }}" r="16"/>
       <circle class="amap-pt" cx="{{ .x }}" cy="{{ .y }}" r="{{ if eq .state "active" }}7{{ else }}5{{ end }}"/>
       <text x="{{ add .x .lx }}" y="{{ add .y .ly }}" text-anchor="{{ .anchor }}">{{ i18n (printf "city_%s" .slug) }}</text>
