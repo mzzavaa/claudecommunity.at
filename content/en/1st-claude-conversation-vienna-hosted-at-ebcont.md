@@ -36,17 +36,17 @@ recap:
       label: "more walked in without a registration"
   thanks:
     - icon: "camera"
-      title: "Dmytro Hlotenko"
-      text: "A special thank you to [Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/), who took all the pictures of the evening."
+      title: "[Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)"
+      text: "A special thank you to Dmytro, who took all the pictures of the evening."
     - icon: "tag"
-      title: "Shakira Mohamed"
+      title: "[Shakira Mohamed](https://www.linkedin.com/in/shakira-mohamed-1ab108260/)"
       text: "Thank you for your support with the check-in and the name tags, and for moderating the group of the students in the question rounds."
     - icon: "people"
-      title: "Daniel Baumgartner"
+      title: "[Daniel Baumgartner](https://www.linkedin.com/in/daniel-baumgartner-at-vie/)"
       text: "Thank you for co-organizing the evening, and for moderating one of the groups."
     - icon: "building"
       title: "EBCONT"
-      text: "Thank you to Markus Stangl and Rene Czachs for the opportunity to hold the event at EBCONT, to Rene for supporting us with the catering and looking after everything around it all evening, and to Robert Haslinger for moderating the group of the engineers in the question rounds. And thank you to everyone else from EBCONT who helped during the evening."
+      text: "Thank you to [Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) and [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) for the opportunity to hold the event at EBCONT, to Rene for supporting us with the catering and looking after everything around it all evening, and to [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) for moderating the group of the engineers in the question rounds. And thank you to everyone else from EBCONT who helped during the evening."
 
 pictures:
   heading: "Pictures"
@@ -73,15 +73,13 @@ facts:
 
 voices:
   heading: "What the community said"
-  text: "From the feedback on Luma and from posts on LinkedIn, without names."
+  text: "Quotes from the feedback on Luma and from LinkedIn, without names."
   rating:
     value: "4.8 / 5"
     label: "Guest rating on Luma"
   quotes:
     - text: "Loved the semi structured format."
       from: "Guest, on Luma"
-    - text: "The best local tech scenes [...] start with one well-run room."
-      from: "Guest, on LinkedIn"
     - text: "So many passionate people, coming together in one room."
       from: "Guest, on Luma, translated from German"
     - text: "Really cool event."
@@ -92,6 +90,9 @@ voices:
       from: "Guest, on LinkedIn"
   posts_heading: "On LinkedIn"
   posts:
+    - title: "The best local tech scenes [...] start with one well-run room."
+      by: "Paul Breburda, December 23, 2026"
+      url: "https://www.linkedin.com/posts/paul-breburda_claude-viennatech-ai-ugcPost-7541448879800590336-IwM8/"
     - title: "I reserved a table for 15. We are now at 70 registrations."
       by: "Linda Mohamed, December 22, 2026"
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7541145682385104896/"

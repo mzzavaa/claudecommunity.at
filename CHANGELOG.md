@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v4.2  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Recap of the first Conversation: LinkedIn profiles of everyone we thank, and
+  the post of a guest.
+
 ## v4.1  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Recap of the first Conversation: the thank you to Rene Czachs says what he
