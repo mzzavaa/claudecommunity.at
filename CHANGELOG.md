@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v6.1  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Recap page: the pictures come first, six of them, the rest behind "Show all
+  91 pictures". The LinkedIn post has its own section further down, after the
+  slides and "What came out of it".
+
 ## v6.0  ·  December 23, 2026
 Recap in a clear order. Source: Linda, December 23, 2026.
 - Recap page: after the top come the quotes, the pictures, a short thank you,

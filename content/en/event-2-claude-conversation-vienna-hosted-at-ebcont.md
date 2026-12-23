@@ -46,8 +46,9 @@ recap:
       text: "[Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) and [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) for hosting us, Rene for the catering, [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) for moderating the group of the engineers, and everyone else from EBCONT who helped."
 
 pictures:
+  show: 6
   heading: "Pictures"
-  text: "The evening in 91 pictures. Click one to see it large."
+  text: "A few of the 91 pictures of the evening. Click one to see it large."
   use_heading: "You can use these pictures"
   use: "Post them, share them, put them in your slides. Please mention the photographer every time: **Dmytro Hlotenko** (Dima), and link to [his LinkedIn profile](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)."
   copyright: "All pictures © 2026 Dmytro Hlotenko."

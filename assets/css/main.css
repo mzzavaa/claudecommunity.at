@@ -1822,3 +1822,4 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .thanks-list strong { display: block; font-family: var(--font-serif); font-weight: 500; font-size: 1.15rem; }
 #thank-you .section-head { margin-bottom: 24px; }
 @media (max-width: 860px) { .thanks-list { grid-template-columns: 1fr; } }
+#post .voices-posts-title { margin-top: 0; margin-bottom: 28px; }

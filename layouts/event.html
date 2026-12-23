@@ -109,66 +109,6 @@
   {{- end }}
 </section>
 
-{{- /* What the community said: quotes without names, and posts (front matter `voices`) */}}
-{{- with $p.voices }}
-<section id="voices" class="section" aria-labelledby="voices-title">
-  <div class="container">
-    <div class="section-head voices-head">
-      <div class="prose">
-        <h2 id="voices-title">{{ .heading }}</h2>
-        <p class="lead">{{ .text }}</p>
-      </div>
-      {{- with .rating }}
-      <p class="voices-rating"><strong>{{ .value }}</strong><span>{{ .label }}</span></p>
-      {{- end }}
-    </div>
-    <ul class="voices">
-      {{- range .quotes }}
-      <li{{ if .long }} class="voice-long"{{ end }}><figure><blockquote{{ with .lang }} lang="{{ . }}"{{ end }}><p>{{ .text }}</p></blockquote><figcaption>{{ .from }}</figcaption></figure></li>
-      {{- end }}
-    </ul>
-    {{- with .posts }}
-    <h3 class="voices-posts-title">{{ $p.voices.posts_heading }}</h3>
-    {{- $lang := $.Language.Lang }}
-    {{- range . }}
-    {{- if .slides }}
-    {{- $post := . }}
-    <article class="post-card">
-      <div class="post-body">
-        <p class="post-by">{{ partial "icon.html" "linkedin" }}<span><strong>{{ .by }}</strong><span>{{ .date }}</span></span></p>
-        <div class="post-text" lang="en">{{ .text | markdownify }}</div>
-        <p class="button-row"><a class="button button-primary" href="{{ .url }}" target="_blank">{{ i18n "post_open" }}</a></p>
-      </div>
-      <div class="carousel" data-carousel>
-        <ol class="carousel-track" tabindex="0" aria-label="{{ .title }}">
-          {{- range $i, $alt := .slides }}
-          <li><img src="{{ printf "%s/%s/%02d.webp" $base $post.dir (add $i 1) | relURL }}" width="1000" height="1000" alt="{{ i18n "slide" }} {{ add $i 1 }}: {{ index $alt $lang }}"{{ if gt $i 0 }} loading="lazy"{{ end }} decoding="async"></li>
-          {{- end }}
-        </ol>
-        <div class="carousel-bar" hidden>
-          <button class="carousel-prev" type="button" aria-label="{{ i18n "slides_prev" }}">{{ partial "icon.html" "chevron" }}</button>
-          <span class="carousel-count" aria-live="polite"><span data-carousel-current>1</span> / {{ len .slides }}</span>
-          <button class="carousel-next" type="button" aria-label="{{ i18n "slides_next" }}">{{ partial "icon.html" "chevron" }}</button>
-        </div>
-      </div>
-    </article>
-    {{- end }}
-    {{- end }}
-    {{- with where . "slides" nil }}
-    <ul class="voices-posts">
-      {{- range . }}
-      <li><a href="{{ .url }}" target="_blank">{{ partial "icon.html" "linkedin" }}<span><strong lang="en">{{ .title }}</strong><span>{{ .by }}</span></span></a></li>
-      {{- end }}
-    </ul>
-    {{- end }}
-    {{- end }}
-    {{- with .posts_note }}
-    <p class="note prose">{{ . | markdownify }}</p>
-    {{- end }}
-  </div>
-</section>
-{{- end }}
-
 {{- /* Pictures: data/events/<event>-pictures.json, files by
      scripts/event-pictures.py. The highlights are visible, the others open
      with a click. Every picture is a link to the large file, so the gallery
@@ -177,6 +117,7 @@
 {{- $pics := index hugo.Data.events (printf "%s-pictures" $key) }}
 {{- $by := $pics.photographer }}
 {{- $lang := $.Language.Lang }}
+{{- $show := .show | default 100 }}
 <section id="pictures" class="section section-tint" aria-labelledby="pictures-title">
   <div class="container">
     <div class="section-head prose">
@@ -198,9 +139,10 @@
       {{- $t := newScratch }}{{ $t.Set "i" 0 }}
       {{- range $pics.pictures }}
       {{- $size := "g-s" }}
-      {{- if .top }}{{ $size = cond (eq (mod ($t.Get "i") 6) 0) "g-l" "g-m" }}{{ $t.Add "i" 1 }}{{ end }}
+      {{- $shown := false }}
+      {{- if .top }}{{ $size = cond (eq (mod ($t.Get "i") 6) 0) "g-l" "g-m" }}{{ $shown = lt ($t.Get "i") ($show | int) }}{{ $t.Add "i" 1 }}{{ end }}
       {{- $thumb := printf "%s/pictures/%s.webp" $base .n | relURL }}{{ $full := printf "%s/pictures/%s.jpg" $base .n | relURL }}
-      <li class="{{ $size }}{{ if lt .w .h }} g-p{{ end }}{{ if not .top }} gallery-more{{ end }}">
+      <li class="{{ $size }}{{ if lt .w .h }} g-p{{ end }}{{ if not $shown }} gallery-more{{ end }}">
         <a href="{{ $full }}" target="_blank"><img src="{{ $thumb }}"{{ if eq $size "g-l" }} srcset="{{ $thumb }} 600w, {{ $full }} 1600w" sizes="(max-width: 780px) 100vw, 760px"{{ end }} width="{{ .w }}" height="{{ .h }}" loading="lazy" decoding="async" alt="{{ index . $lang }}"></a>
       </li>
       {{- end }}
@@ -208,6 +150,28 @@
     </div>
     <p class="button-row gallery-button" hidden><button class="button button-primary" type="button" data-gallery-more>{{ .more }}</button></p>
     <p class="note prose">{{ .remove | markdownify }}</p>
+  </div>
+</section>
+{{- end }}
+
+{{- /* What the community said: quotes without names, and posts (front matter `voices`) */}}
+{{- with $p.voices }}
+<section id="voices" class="section" aria-labelledby="voices-title">
+  <div class="container">
+    <div class="section-head voices-head">
+      <div class="prose">
+        <h2 id="voices-title">{{ .heading }}</h2>
+        <p class="lead">{{ .text }}</p>
+      </div>
+      {{- with .rating }}
+      <p class="voices-rating"><strong>{{ .value }}</strong><span>{{ .label }}</span></p>
+      {{- end }}
+    </div>
+    <ul class="voices">
+      {{- range .quotes }}
+      <li{{ if .long }} class="voice-long"{{ end }}><figure><blockquote{{ with .lang }} lang="{{ . }}"{{ end }}><p>{{ .text }}</p></blockquote><figcaption>{{ .from }}</figcaption></figure></li>
+      {{- end }}
+    </ul>
   </div>
 </section>
 {{- end }}
@@ -335,6 +299,54 @@
     </div>
   </div>
 </section>
+{{- end }}
+
+{{- /* The post about the evening, with its slides (front matter `voices.posts`). */}}
+{{- with $p.voices }}
+{{- if .posts }}
+<section id="post" class="section" aria-labelledby="post-title">
+  <div class="container">
+    {{- with .posts }}
+    <h2 id="post-title" class="voices-posts-title">{{ $p.voices.posts_heading }}</h2>
+    {{- $lang := $.Language.Lang }}
+    {{- range . }}
+    {{- if .slides }}
+    {{- $post := . }}
+    <article class="post-card">
+      <div class="post-body">
+        <p class="post-by">{{ partial "icon.html" "linkedin" }}<span><strong>{{ .by }}</strong><span>{{ .date }}</span></span></p>
+        <div class="post-text" lang="en">{{ .text | markdownify }}</div>
+        <p class="button-row"><a class="button button-primary" href="{{ .url }}" target="_blank">{{ i18n "post_open" }}</a></p>
+      </div>
+      <div class="carousel" data-carousel>
+        <ol class="carousel-track" tabindex="0" aria-label="{{ .title }}">
+          {{- range $i, $alt := .slides }}
+          <li><img src="{{ printf "%s/%s/%02d.webp" $base $post.dir (add $i 1) | relURL }}" width="1000" height="1000" alt="{{ i18n "slide" }} {{ add $i 1 }}: {{ index $alt $lang }}"{{ if gt $i 0 }} loading="lazy"{{ end }} decoding="async"></li>
+          {{- end }}
+        </ol>
+        <div class="carousel-bar" hidden>
+          <button class="carousel-prev" type="button" aria-label="{{ i18n "slides_prev" }}">{{ partial "icon.html" "chevron" }}</button>
+          <span class="carousel-count" aria-live="polite"><span data-carousel-current>1</span> / {{ len .slides }}</span>
+          <button class="carousel-next" type="button" aria-label="{{ i18n "slides_next" }}">{{ partial "icon.html" "chevron" }}</button>
+        </div>
+      </div>
+    </article>
+    {{- end }}
+    {{- end }}
+    {{- with where . "slides" nil }}
+    <ul class="voices-posts">
+      {{- range . }}
+      <li><a href="{{ .url }}" target="_blank">{{ partial "icon.html" "linkedin" }}<span><strong lang="en">{{ .title }}</strong><span>{{ .by }}</span></span></a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- end }}
+    {{- with .posts_note }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
 {{- end }}
 
 {{- partial "event-resources.html" . }}
