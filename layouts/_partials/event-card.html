@@ -1,0 +1,18 @@
+{{- /* One event as a card, for the overview (layouts/events.html). Pass the page. */}}
+{{- $plates := site.Params.brand_plates }}
+      {{- $c := .Params.card }}
+      <li class="format-card{{ if not $plates }} format-card-text{{ end }}">
+        {{- if $plates }}
+        {{- partial "plate.html" (dict "slug" $c.plate "alt" $c.plate_alt "sizes" "(max-width: 780px) 72px, 340px") }}
+        {{- end }}
+        <div class="format-body event-card-body">
+          {{- partial "when.html" . }}
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="event-card-when">{{ $c.when }}</p>
+          <p>{{ $c.where }}</p>
+          {{- with $c.status }}
+          <p class="event-card-status">{{ . }}</p>
+          {{- end }}
+          <p class="tool-link"><a href="{{ .RelPermalink }}">{{ i18n "event_details" }}</a></p>
+        </div>
+      </li>

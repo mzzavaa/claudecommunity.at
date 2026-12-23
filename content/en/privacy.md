@@ -2,7 +2,7 @@
 title: "Privacy"
 translationKey: "privacy"
 description: "Privacy policy of claudecommunity.at: visitor statistics without cookies by Plausible, hosted on GitHub Pages."
-updated: "Last updated: December 21, 2026"
+updated: "Last updated: December 23, 2026"
 ---
 
 ## Who is responsible
@@ -69,6 +69,12 @@ Retention: votes are deleted when the voting round is over, at the latest six mo
 
 **TODO (Linda):** Accept Cloudflare's data processing addendum (DPA) in the Cloudflare dashboard and check the transfer basis it names before voting goes live.
 {{% /voting %}}
+
+## Pictures of events {#pictures}
+
+At our events we take pictures, and a selection is published on the page of the event. Guests are told on the evening and can say that they do not want to be in a picture. Name tags of guests are made unreadable. The pictures are by Dmytro Hlotenko, and visitors may use them if they mention him.
+
+Legal basis: Art. 6(1)(f) GDPR, legitimate interest in showing what the community does. If you are in a picture and do not want to be, email [letstalk@lindamohamed.com](mailto:letstalk@lindamohamed.com) and it is removed from this website.
 
 ## Contacting me by email
 

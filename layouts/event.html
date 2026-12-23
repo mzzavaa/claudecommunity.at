@@ -22,8 +22,11 @@
     <h1 id="event-title">{{ .Title }}</h1>
     <p class="lead">{{ $p.lead }}</p>
     <p class="button-row">
+      {{- with $p.pictures }}
+      <a class="button button-primary" href="#pictures">{{ .heading }}</a>
+      {{- end }}
       {{- with $p.agenda }}
-      <a class="button button-primary" href="#agenda">{{ .heading }}</a>
+      <a class="button {{ if $p.pictures }}button-secondary{{ else }}button-primary{{ end }}" href="#agenda">{{ .heading }}</a>
       {{- end }}
       {{- with $p.slides }}
       <a class="button button-secondary" href="#slides">{{ .heading }}</a>
@@ -53,6 +56,68 @@
     </ul>
   </div>
 </section>
+
+{{- /* Looking back: a past event says thank you (front matter `recap`) ------- */}}
+{{- with $p.recap }}
+<section id="thank-you" class="section" aria-labelledby="recap-title">
+  <div class="container recap">
+    <div class="prose">
+      <p class="kicker">{{ .kicker }}</p>
+      <h2 id="recap-title" class="event-question">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+      <ul class="recap-stats">
+        {{- range .stats }}
+        <li><strong>{{ .value }}</strong><span>{{ .label }}</span></li>
+        {{- end }}
+      </ul>
+    </div>
+    <ul class="recap-thanks">
+      {{- range .thanks }}
+      <li>
+        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
+        <div><h3>{{ .title }}</h3><p>{{ .text | markdownify }}</p></div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Pictures: data/events/<event>-pictures.json, files by
+     scripts/event-pictures.py. The highlights are visible, the others open
+     with a click. Every picture is a link to the large file, so the gallery
+     works without JavaScript; assets/js/gallery.js opens them in place. ---- */}}
+{{- with $p.pictures }}
+{{- $pics := index hugo.Data.events (printf "%s-pictures" $key) }}
+{{- $by := $pics.photographer }}
+{{- $lang := $.Language.Lang }}
+<section id="pictures" class="section section-tint" aria-labelledby="pictures-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="pictures-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <div class="picture-use">
+      <span class="icon-badge">{{ partial "icon.html" "camera" }}</span>
+      <div>
+        <h3>{{ .use_heading }}</h3>
+        <p>{{ .use | markdownify }}</p>
+        <p class="picture-copyright">{{ .copyright }}</p>
+      </div>
+    </div>
+    <ul class="gallery" data-gallery data-credit="© {{ $by.name }}" data-credit-url="{{ $by.url }}" data-t-prev="{{ i18n "slides_prev" }}" data-t-next="{{ i18n "slides_next" }}" data-t-close="{{ i18n "picture_close" }}" data-t-open="{{ i18n "picture_open" }}">
+      {{- range $pics.pictures }}
+      {{- $ratio := div (float .w) (float .h) }}
+      <li{{ if not .top }} class="gallery-more"{{ end }} style="--r: {{ printf "%.3f" $ratio }}">
+        <a href="{{ printf "%s/pictures/%s.jpg" $base .n | relURL }}" target="_blank"><img src="{{ printf "%s/pictures/%s.webp" $base .n | relURL }}" width="{{ .w }}" height="{{ .h }}" loading="lazy" decoding="async" alt="{{ index . $lang }}"></a>
+      </li>
+      {{- end }}
+    </ul>
+    <p class="button-row gallery-button" hidden><button class="button button-primary" type="button" data-gallery-more>{{ .more }}</button></p>
+    <p class="note prose">{{ .remove | markdownify }}</p>
+  </div>
+</section>
+{{- end }}
 
 {{- /* Details follow: an event that is announced but not planned out yet ----- */}}
 {{- with $p.soon }}
@@ -353,6 +418,11 @@
 
 {{- with resources.Get "js/event.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- if $p.pictures }}
+{{- with resources.Get "js/gallery.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
 {{- end }}
 {{- with resources.Get "js/when.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>

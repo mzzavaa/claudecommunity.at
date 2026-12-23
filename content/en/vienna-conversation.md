@@ -3,7 +3,7 @@ title: "Vienna Claude Conversation"
 linkTitle: "December 22: Conversation"
 translationKey: "vienna-conversation"
 layout: "event"
-description: "The first Claude Community event in Vienna, December 22, 2026: agenda, slides, handouts and prompt cards of the Conversation at EBCONT in Millennium Tower."
+description: "The first Claude Community event in Vienna, December 22, 2026: pictures, slides and handouts of the Conversation at EBCONT in Millennium Tower."
 event: "vienna-conversation"
 card:
   date: "2026-12-22"
@@ -13,32 +13,62 @@ card:
   plate_alt: "Claude Community Vienna Conversation plate."
   when: "Conversation · Tuesday, December 22, 2026"
   where: "EBCONT, Millennium Tower, Vienna"
-  status: "Agenda, slides and handouts are on the page."
+  status: "Thank you for coming. Pictures, slides and handouts are on the page."
+  past: true
 kicker: "Tuesday, December 22, 2026 · Vienna"
-lead: "The first Claude Community event in Vienna is a Conversation. No talks, no stage: the people building with Claude in this city, in one room."
+lead: "The first Claude Community event in Vienna was a Conversation. No talks, no stage: the people building with Claude in this city, in one room."
+
+recap:
+  kicker: "Looking back"
+  heading: "Thank you for coming"
+  text: "The first evening of the Claude Community in Vienna is behind us. Thank you to everyone who came, joined a group and shared how they work with Claude."
+  stats:
+    - value: "42"
+      label: "people checked in"
+    - value: "about 10"
+      label: "more walked in without a registration"
+  thanks:
+    - icon: "camera"
+      title: "Dmytro Hlotenko"
+      text: "A special thank you to [Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/), who took all the pictures of the evening."
+    - icon: "people"
+      title: "Shakira Mohamed"
+      text: "Thank you to Shakira Mohamed, who volunteered on the evening."
+    - icon: "building"
+      title: "EBCONT"
+      text: "Thank you to EBCONT for hosting us in Millennium Tower, and to Markus Stangl and Robert Haslinger, who were there for us on the evening."
+
+pictures:
+  heading: "Pictures"
+  text: "The evening in 91 pictures. Click one to see it large."
+  use_heading: "You can use these pictures"
+  use: "Post them, share them, put them in your slides. Please mention the photographer every time: **Dmytro Hlotenko** (Dima), and link to [his LinkedIn profile](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)."
+  copyright: "All pictures © 2026 Dmytro Hlotenko."
+  remove: "You are in a picture and do not want to be? [Write to us](mailto:letstalk@lindamohamed.com?subject=Picture%20of%20the%20Conversation) and we take it down. Name tags of guests are blurred."
+  more: "Show all 91 pictures"
 
 facts:
   - icon: "calendar"
     label: "When"
-    text: "Tuesday, December 22, 2026. Doors open at 17:00, welcome at 18:00, open end from 21:00."
+    text: "Tuesday, December 22, 2026. Doors opened at 17:00, the program started at 18:00."
   - icon: "pin"
     label: "Where"
-    text: "EBCONT, Millennium Tower, 36th floor, Vienna. Please register at the reception on the 1st floor. Registered guests find the address on Luma."
+    text: "EBCONT, Millennium Tower, 36th floor, Vienna."
   - icon: "people"
     label: "Hosts"
     text: "Linda Mohamed and Daniel Baumgartner. Both are volunteers, not Anthropic employees."
-  - icon: "ticket"
-    label: "Registration"
-    text: "Free, like every Claude Community event. The event is full, with a waitlist on [Luma](https://luma.com/claude-vp88)."
+  - icon: "calendar"
+    label: "Next event"
+    text: "The first meetup is on January 21, 2027. [See the program](/vienna-meetup-january/)."
 
 question:
   kicker: "The question of the evening"
   heading: "What should the Claude Community in Vienna be for?"
-  text: "We want to hear two things: how you use Claude today, and what you need from this community next year."
+  text: "We asked two things: how people use Claude today, and what they need from this community next year."
 
 agenda:
   heading: "Agenda"
-  text: "The groups change every round, so you meet different people each time. Click a part to see how long it is and what happens in it."
+  text: "How the evening was planned, for anyone who wants to run one like it. The groups changed every round. Click a part to see how it works."
   date: "2026-12-22"
   offset: "+01:00"
   end: "22:00"
@@ -224,7 +254,7 @@ agenda:
             title: "Field notes"
             text: "Keep them, and bring them on January 21."
   notes:
-    - "The agenda is the one published on [Luma](https://luma.com/claude-vp88). On the evening, this page marks the part that is running."
+    - "This is the agenda as it was published on [Luma](https://luma.com/claude-vp88) before the evening."
 
 pacman:
   title: "Stand like Pac-Man"
@@ -251,17 +281,6 @@ hosts:
       photo: "images/organizer/daniel-baumgartner"
       photo_alt: "Portrait of Daniel Baumgartner"
       who: "daniel"
-  note: "Three volunteers help with the name tags, two of the groups and the pictures."
-
-good_to_know:
-  heading: "Good to know"
-  items:
-    - icon: "check"
-      text: "Nothing to prepare."
-    - icon: "image"
-      text: "We take pictures. If you do not want to be in one, tell us at the door."
-    - icon: "ticket"
-      text: "If you cannot come, please cancel your registration so someone else gets your place."
 
 slides:
   heading: "Slides"
@@ -269,11 +288,10 @@ slides:
   open_label: "Open the whole deck in a new tab"
   notes:
     - "Some slides of the deck are not published here."
-    - "For the room screen while doors are open: the [pre-show](/vienna-conversation-preshow/) rotates the slides and follows the agenda by the clock."
 
 resources:
   heading: "Handouts"
-  text: "What lies on your seat and hangs on the wall. The field notes are free to copy for your own community."
+  text: "What lay on the tables and hung on the wall. The field notes are free to copy for your own community."
   open_label: "Open"
   notes:
     - "The exit pass, the last page of the field notes and the second page of the practice canvas are not published here."
@@ -306,18 +324,16 @@ resources:
       text: "\"Looking for\" and \"Offering\", with the four steps of the wall."
 
 prompts:
-  heading: "Prompt cards for the evening"
-  text: "Let your own Claude take you through the evening: one starter message, then one short card per part. Claude answers from what it knows about you, so there is nothing to fill in."
+  heading: "Prompt cards"
+  text: "The cards that let your own Claude take you through the evening: one starter message, then one short card per part."
   label: "Prompt cards"
 
 after:
-  heading: "After the evening"
-  text: "The three best tips of every group are published on this page after the evening. No names, unless you add yours."
+  heading: "Still to come"
+  text: "We will publish the three best tips of every group on this page. No names."
 
 next:
   heading: "What happens next"
   text: "On January 21 we hold the first meetup, with two talks on Claude Code at enterprise scale. February is a hands-on workshop. Everything after that comes out of this evening."
   label: "Events on Luma"
-
-thanks: "Thank you to EBCONT for hosting us in Millennium Tower, 36th floor."
 ---

@@ -2,7 +2,7 @@
 title: "Datenschutz"
 translationKey: "privacy"
 description: "Datenschutzerklärung von claudecommunity.at: Besuchsstatistik ohne Cookies mit Plausible, Hosting über GitHub Pages."
-updated: "Stand: 21. Dezember 2026"
+updated: "Stand: 23. Dezember 2026"
 ---
 
 ## Verantwortliche
@@ -69,6 +69,12 @@ Speicherdauer: Die Stimmen werden gelöscht, wenn die Abstimmungsrunde vorbei is
 
 **TODO (Linda):** Im Cloudflare-Dashboard den Auftragsverarbeitungsvertrag (Data Processing Addendum) annehmen und die darin genannte Übermittlungsgrundlage prüfen, bevor die Abstimmung startet.
 {{% /voting %}}
+
+## Fotos von Events {#fotos}
+
+Bei unseren Events machen wir Fotos, eine Auswahl davon wird auf der Seite des Events veröffentlicht. Gäste werden am Abend darauf hingewiesen und können sagen, dass sie auf keinem Foto sein möchten. Namensschilder von Gästen werden unkenntlich gemacht. Die Fotos stammen von Dmytro Hlotenko und dürfen verwendet werden, wenn er dabei genannt wird.
+
+Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse daran, die Arbeit der Community zu zeigen. Wenn Sie auf einem Foto sind und das nicht möchten, schreiben Sie an [letstalk@lindamohamed.com](mailto:letstalk@lindamohamed.com), dann wird es von dieser Website entfernt.
 
 ## Kontaktaufnahme per E-Mail
 

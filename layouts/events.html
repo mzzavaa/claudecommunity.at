@@ -3,7 +3,7 @@
      in date order (front matter card.date). The card texts come from the
      front matter of each event page, so there is one place per event. */}}
 {{- $p := .Params }}
-{{- $plates := site.Params.brand_plates }}
+{{- $all := slice }}
 <section class="page-hero" aria-labelledby="page-title">
   <div class="container">
     {{- with $p.kicker }}
@@ -24,25 +24,9 @@
       <p>{{ . | markdownify }}</p>
       {{- end }}
     </div>
+    {{- $all = sort (where site.RegularPages "Layout" "event") "Params.card.date" }}
     <ul class="format-grid">
-      {{- range sort (where site.RegularPages "Layout" "event") "Params.card.date" }}
-      {{- $c := .Params.card }}
-      <li class="format-card{{ if not $plates }} format-card-text{{ end }}">
-        {{- if $plates }}
-        {{- partial "plate.html" (dict "slug" $c.plate "alt" $c.plate_alt "sizes" "(max-width: 780px) 72px, 340px") }}
-        {{- end }}
-        <div class="format-body event-card-body">
-          {{- partial "when.html" . }}
-          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-          <p class="event-card-when">{{ $c.when }}</p>
-          <p>{{ $c.where }}</p>
-          {{- with $c.status }}
-          <p class="event-card-status">{{ . }}</p>
-          {{- end }}
-          <p class="tool-link"><a href="{{ .RelPermalink }}">{{ i18n "event_details" }}</a></p>
-        </div>
-      </li>
-      {{- end }}
+      {{- range $all }}{{ if not .Params.card.past }}{{ partial "event-card.html" . }}{{ end }}{{ end }}
     </ul>
     <p class="note prose when-legend" hidden>{{ i18n "when_legend" }}</p>
     {{- range $p.list.notes }}
@@ -50,6 +34,20 @@
     {{- end }}
   </div>
 </section>
+{{- $past := where $all "Params.card.past" true }}
+{{- with $past }}
+<section id="past" class="section" aria-labelledby="past-title">
+  <div class="container">
+    <div class="prose section-head">
+      <h2 id="past-title">{{ $p.past.heading }}</h2>
+      <p>{{ $p.past.text }}</p>
+    </div>
+    <ul class="format-grid">
+      {{- range sort . "Params.card.date" "desc" }}{{ partial "event-card.html" . }}{{ end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
 {{- with resources.Get "js/when.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
 {{- end }}
