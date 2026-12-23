@@ -4,15 +4,19 @@
      Call: partial "austria-map.html" (dict "selected" "vienna" "filter" false).
      "filter": true is for the events timeline: assets/js/events.js then shows
      the events of the chosen city and its note instead of opening the page.
-     Outline: Natural Earth, public domain. */}}
+     The nine states (Bundesländer) are drawn too: tinted where a city is, darker
+     for the state of the selected city. Borders: Natural Earth, public domain. */}}
 {{- $m := hugo.Data.cities }}{{ $sel := .selected | default "" }}{{ $filter := .filter }}
 {{- $pages := dict }}
 {{- range where site.RegularPages "Layout" "city" }}{{ $pages = merge $pages (dict .Params.city .RelPermalink) }}{{ end }}
 <div class="amap{{ if $filter }} amap-filter{{ end }}" data-city-map{{ if $filter }} data-filter{{ end }}>
   <svg class="amap-svg" viewBox="0 0 {{ $m.w }} {{ $m.h }}" role="img" aria-label="{{ i18n "map_alt" }}">
-    <path class="amap-land" d="{{ $m.outline }}"/>
+    {{- $selLand := "" }}{{ range where $m.cities "slug" $sel }}{{ $selLand = .land }}{{ end }}
+    {{- range $m.states }}
+    <path class="amap-land is-{{ .state }}{{ if eq .id $selLand }} is-on{{ end }}" data-land="{{ .id }}" d="{{ .d }}"><title>{{ .name }}</title></path>
+    {{- end }}
     {{- range $m.cities }}
-    <a class="amap-dot is-{{ .state }}{{ if eq .slug $sel }} is-selected{{ end }}" href="{{ index $pages .slug }}" data-city="{{ .slug }}" aria-label="{{ i18n (printf "city_%s" .slug) }}">
+    <a class="amap-dot is-{{ .state }}{{ if eq .slug $sel }} is-selected{{ end }}" href="{{ index $pages .slug }}" data-city="{{ .slug }}" data-land="{{ .land }}" aria-label="{{ i18n (printf "city_%s" .slug) }}">
       <circle class="amap-hit" cx="{{ .x }}" cy="{{ .y }}" r="16"/>
       <circle class="amap-pt" cx="{{ .x }}" cy="{{ .y }}" r="{{ if eq .state "active" }}7{{ else }}5{{ end }}"/>
       <text x="{{ add .x .lx }}" y="{{ add .y .ly }}" text-anchor="{{ .anchor }}">{{ i18n (printf "city_%s" .slug) }}</text>

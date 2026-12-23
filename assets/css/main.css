@@ -2038,3 +2038,11 @@ div.amap-note p:last-child { margin-bottom: 0; }
 .city-all { margin: 24px 0 0; font-weight: 600; }
 @media (max-width: 760px) { .city-hero-inner { grid-template-columns: 1fr; } }
 .amap-dot, .amap-dot text { text-decoration: none; }
+
+/* The nine states on the map: plain where nothing is planned yet, tinted where
+   a city is, stronger for the state of the selected city. */
+.amap-land { fill: var(--hover-tint); stroke: var(--surface); stroke-width: 1.5; transition: fill 0.15s ease; }
+.amap-land.is-planned { fill: color-mix(in srgb, var(--muted) 26%, transparent); }
+.amap-land.is-active { fill: color-mix(in srgb, var(--terracotta) 30%, transparent); }
+.amap-land.is-on { fill: color-mix(in srgb, var(--muted) 50%, transparent); }
+.amap-land.is-active.is-on { fill: color-mix(in srgb, var(--terracotta) 62%, transparent); }
