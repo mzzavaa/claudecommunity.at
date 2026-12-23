@@ -1,17 +1,17 @@
 ---
 title: "Claude Meetup Vienna, hosted at Raiffeisen Bank International"
-linkTitle: "Event #3"
+linkTitle: "Vienna #2"
 translationKey: "meetup-1"
-aliases: ["/1st-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/", "/vienna-meetup-january/"]
+aliases: ["/1st-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/", "/vienna-meetup-january/", "/event-3-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/"]
 layout: "event"
 description: "The first Claude Community meetup in Vienna, Thursday, January 21, 2027, from 17:00, hosted at the Raiffeisen Bank International office: two talks on Claude Code at enterprise scale. The first talk: From Personal Speed to Team Productivity: Software Craftsmanship for AI Tooling in the Enterprise."
-kicker: "Event #3 · Meetup · Thursday, January 21, 2027 · Vienna"
+kicker: "Vienna #2 · Meetup · Thursday, January 21, 2027"
 lead: "The first meetup of the Claude Community in Vienna: two talks on Claude Code at enterprise scale, and time to talk."
 card:
   ambassador: "linda"
   city: "vienna"
   format: "meetup"
-  number: 3
+  number: 2
   host: "Raiffeisen Bank International"
   date: "2027-01-21"
   start: "2027-01-21T17:00:00+01:00"

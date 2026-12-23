@@ -10,7 +10,7 @@ lead: "Alle offiziellen Events der Claude Community in Österreich. Alle sind ko
 list:
   heading: "Alle Events"
   none: "Hier gibt es noch kein Event."
-  cities: "Jedes offizielle Event der Claude Community in Österreich zählt, in jeder Stadt und in jedem Format. Für eine Stadt allein teilen Sie einen Link wie [claudecommunity.at/de/termine/?city=vienna](/de/termine/?city=vienna). [Alle Städte weltweit](https://luma.com/claudecommunity)"
+  cities: "Jede Stadt zählt ihre eigenen Events: Wien #1, Bregenz #1. Für eine Stadt allein teilen Sie einen Link wie [claudecommunity.at/de/termine/?city=vienna](/de/termine/?city=vienna). [Alle Städte weltweit](https://luma.com/claudecommunity)"
 formats:
   heading: "So machen wir Events in Österreich"
 ---

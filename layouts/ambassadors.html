@@ -37,7 +37,7 @@
           {{- range (sort (where site.RegularPages "Layout" "event") "Params.card.date") }}
           {{- $c := .Params.card }}
           {{- if eq $c.ambassador $a.who }}
-          <li><span class="tag">{{ i18n "event_number" }} #{{ $c.number }}</span><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>{{ .Title }}</a><span>{{ $c.when }}</span></li>
+          <li><span class="tag">{{ i18n (printf "city_%s" $c.city) }} #{{ $c.number }}</span><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>{{ .Title }}</a><span>{{ $c.when }}</span></li>
           {{- end }}
           {{- end }}
         </ul>

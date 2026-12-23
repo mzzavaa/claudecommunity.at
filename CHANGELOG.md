@@ -1,5 +1,14 @@
 # claudecommunity.at
 
+## v7.0  ·  December 23, 2026
+Numbers per city. Source: Linda, December 23, 2026.
+- Events are numbered per city instead of across Austria: Bregenz #1,
+  Vienna #1 (Conversation), Vienna #2 (Meetup), Vienna #3 (Workshop). The
+  website counts the total by itself: "4 events in 2 cities".
+- New addresses with the city number, for example
+  /vienna-1-claude-conversation-hosted-at-ebcont/. Every older address
+  redirects, including /event-2-... from the LinkedIn post.
+
 ## v6.5  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Projects: the page of a project is no longer sent to the person before it
