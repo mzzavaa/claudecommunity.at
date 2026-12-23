@@ -169,7 +169,7 @@ outcome:
   wishes:
     heading: "What else you wished for"
     items:
-      - { icon: "speech", text: "A Discord community" }
+      - { icon: "speech", text: "A Discord community.", done: true }
       - { icon: "bulb", text: "How do you get expertise?" }
       - { icon: "book", text: "Deep dives" }
       - { icon: "flag", text: "Focused events" }

@@ -29,6 +29,9 @@ disableKinds = ["taxonomy", "term", "rss"]
   # confirms she may use the kit (README.md, "Still a placeholder").
   brand_plates = true
 
+  # The Discord of the Claude Community Austria. One place to change the invite.
+  discord_url = "https://discord.gg/kTy6CArWD"
+
   # Call for speakers (talks, lightning talks, live demos). Workshops go by email.
   sessionize_url = "https://sessionize.com/claude-community-vienna/"
 

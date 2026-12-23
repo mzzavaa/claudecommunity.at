@@ -6,6 +6,9 @@
     <div class="support-head">
       <h2 id="support-title">{{ i18n "support_title" }}</h2>
       <p>{{ i18n "support_text" }}</p>
+      {{- with site.GetPage (i18n "discord_path") }}
+      <p class="button-row"><a class="button button-primary" href="{{ .RelPermalink }}">{{ i18n "support_discord" }}</a></p>
+      {{- end }}
     </div>
     <div class="support-grid">
       <ul class="support-ways">

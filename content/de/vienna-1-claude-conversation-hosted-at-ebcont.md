@@ -173,7 +173,7 @@ outcome:
   wishes:
     heading: "Was Sie sich noch gewünscht haben"
     items:
-      - { icon: "speech", text: "Eine Community auf Discord" }
+      - { icon: "speech", text: "Eine Community auf Discord.", done: true }
       - { icon: "bulb", text: "Wie bekommt man Expertise?" }
       - { icon: "book", text: "Themen im Detail" }
       - { icon: "flag", text: "Events mit klarem Fokus" }
