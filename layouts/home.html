@@ -66,13 +66,14 @@
 <section class="home-strip" aria-label="{{ .events_label }}">
   <div class="container home-strip-inner">
     <div>
-      <h2>{{ .events_label }}</h2>
+      {{- $ev := where site.RegularPages "Layout" "event" }}{{ $cities := slice }}{{ range $ev }}{{ $cities = $cities | append .Params.card.city }}{{ end }}
+      <h2>{{ .events_label }} · {{ i18n "events_total" (dict "n" (len $ev) "c" (len (uniq $cities))) }}</h2>
       <ul class="strip-events">
-        {{- range sort (where site.RegularPages "Layout" "event") "Params.card.number" }}
+        {{- range sort (where site.RegularPages "Layout" "event") "Params.card.date" }}
         {{- $c := .Params.card }}{{ $st := partial "event-state.html" . }}
         <li{{ if eq $st "past" }} class="is-past"{{ end }}><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>
           <span class="strip-num">#{{ $c.number }}</span>
-          <span><strong>{{ index site.Params.format_names $c.format }} {{ i18n (printf "city_%s" $c.city) }}</strong><span>{{ with $c.start }}{{ time.Format (i18n "date_short") . }}{{ else }}{{ $c.when }}{{ end }}{{ if eq $st "past" }} · {{ i18n "state_past" }}{{ end }}</span></span>
+          <span><strong>{{ i18n (printf "city_%s" $c.city) }} · {{ index site.Params.format_names $c.format }}</strong><span>{{ with $c.start }}{{ time.Format (i18n "date_short") . }}{{ else }}{{ $c.when }}{{ end }}{{ if eq $st "past" }} · {{ i18n "state_past" }}{{ end }}</span></span>
         </a></li>
         {{- end }}
       </ul>

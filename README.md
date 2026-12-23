@@ -198,7 +198,7 @@ An event has one content file per language with `layout: "event"` (see `content/
 ### Formats and events
 
 - **A format** (`layout: "format"`, `/vienna-conversation/`, `/vienna-meetup/`, `/vienna-workshop/`, `/vienna-impact-lab/`, `/vienna-build-day/`) says how we run it in Austria and how to host it. It stays general and never names one date in its address. It lists every event whose `card.format` matches, by itself.
-- **An event** has its own page, forever. The address holds the number (one count for every official Claude Community event in Austria, ours or not; Event #1 is Bregenz, November 24, 2026, whose card links to Luma), the format, the city and the host: `/event-2-claude-conversation-vienna-hosted-at-ebcont/`. Start from `archetypes/event.md`. If an address changes, for example once the host is known, add the old one to `aliases`.
+- **An event** has its own page, forever. The address holds the number (one count for every official Claude Community event in Austria, ours or not; Event #1 is Bregenz, November 24, 2026, whose card links to Luma), the format, the city and the host: `/vienna-1-claude-conversation-hosted-at-ebcont/`. Start from `archetypes/event.md`. If an address changes, for example once the host is known, add the old one to `aliases`.
 
 ### After an event: the recap
 

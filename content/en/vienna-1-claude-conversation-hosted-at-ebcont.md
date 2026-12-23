@@ -1,8 +1,8 @@
 ---
 title: "Claude Conversation Vienna, hosted at EBCONT"
-linkTitle: "Event #2"
+linkTitle: "Vienna #1"
 translationKey: "conversation-1"
-aliases: ["/1st-claude-conversation-vienna-hosted-at-ebcont/", "/vienna-conversation-preshow/"]
+aliases: ["/1st-claude-conversation-vienna-hosted-at-ebcont/", "/vienna-conversation-preshow/", "/event-2-claude-conversation-vienna-hosted-at-ebcont/"]
 layout: "event"
 description: "The first Claude Community event in Vienna, December 22, 2026: pictures, voices and slides of the Conversation at EBCONT in Millennium Tower."
 event: "vienna-conversation"
@@ -10,7 +10,7 @@ card:
   ambassador: "linda"
   city: "vienna"
   format: "conversation"
-  number: 2
+  number: 1
   host: "EBCONT"
   photo: "events/vienna-conversation/pictures/524"
   photo_alt: "Many guests raise their hands."
@@ -24,7 +24,7 @@ card:
   where: "EBCONT, Millennium Tower, Vienna"
   status: "42 people checked in. Pictures, voices and slides are online."
   past: true
-kicker: "Event #2 · Conversation · Tuesday, December 22, 2026 · Vienna"
+kicker: "Vienna #1 · Conversation · Tuesday, December 22, 2026"
 lead: "The first Claude Community event in Vienna was a Conversation. No talks, no stage: the people building with Claude in this city, in one room."
 
 hero_pictures: ["524", "610", "454"]
@@ -67,7 +67,7 @@ facts:
     text: "Linda Mohamed and Daniel Baumgartner"
   - icon: "calendar"
     label: "Next event"
-    text: "[Meetup on January 21, 2027](/event-3-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/)"
+    text: "[Meetup on January 21, 2027](/vienna-2-claude-meetup-hosted-at-raiffeisen-bank-international/)"
 
 voices:
   heading: "What the community said"

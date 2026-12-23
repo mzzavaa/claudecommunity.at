@@ -1,17 +1,17 @@
 ---
 title: "Claude Workshop Vienna"
-linkTitle: "Event #4"
+linkTitle: "Vienna #3"
 translationKey: "workshop-1"
-aliases: ["/1st-claude-workshop-vienna/", "/vienna-workshop-february/"]
+aliases: ["/1st-claude-workshop-vienna/", "/vienna-workshop-february/", "/event-4-claude-workshop-vienna/"]
 layout: "event"
 description: "A hands-on Claude Community workshop in Vienna in February 2027. Date, location and registration follow."
-kicker: "Event #4 · Workshop · February 2027 · Vienna"
+kicker: "Vienna #3 · Workshop · February 2027"
 lead: "A hands-on workshop in Vienna. Details coming soon."
 card:
   ambassador: "linda"
   city: "vienna"
   format: "workshop"
-  number: 4
+  number: 3
   date: "2027-02"
   month: "2027-02"
   plate: "vienna-workshop"
