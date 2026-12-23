@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v4.4  ·  December 23, 2026
+Open mic. Source: Linda, December 23, 2026.
+- Conversation page: the results of the talk vote without the number of votes,
+  the topics for the whole room instead of per group, the recap after every
+  round and the open mic as steps and in the agenda.
+- Recap of the first Conversation: the open mic.
+
 ## v4.3  ·  December 23, 2026
 Events by city. Source: Linda, December 23, 2026.
 - Events page: filter by city. The address keeps the choice, so

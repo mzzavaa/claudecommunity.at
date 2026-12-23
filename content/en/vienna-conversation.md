@@ -32,23 +32,27 @@ how:
       text: "Ours was: What should the Claude Community in Vienna be for?"
     - icon: "people"
       title: "Small groups"
-      text: "Four groups, one moderator each. First by what you do, then by how you use Claude."
+      text: "Four groups, one moderator each, and new groups every round."
     - icon: "pen"
       title: "Alone, then together"
       text: "Two minutes of writing, then pairs, then the group."
     - icon: "cup"
       title: "Long breaks"
       text: "Twenty minutes after every round. That is where people connect."
+    - icon: "pen"
+      title: "Recap"
+      text: "The moderator sums up every round for the whole room. Someone from the group can do it too: at our first event we did not want to put anyone on the spot."
     - icon: "mic"
-      title: "Every group presents"
-      text: "Four minutes each: best tips, wishes, open questions."
+      title: "Open mic"
+      text: "What are you working on, where do you need support, what is your question? The room answers."
 
 outcome:
   heading: "What came out of the first one"
   text: "From the evening on December 22, 2026, and from the registrations. No names."
   blocks:
     - heading: "Talks you would come for"
-      text: "15 submitted talks, 10 votes on Slido, as many choices as you like. These got the most votes."
+      text: "From the submitted talks, the ones the room picked most often."
+      plain: true
       max: 10
       bars:
         - { label: "Running a company alone with a team of Claude agents", value: 9 }
@@ -67,47 +71,18 @@ outcome:
         - { label: "Beyond code", value: 10 }
         - { label: "What is new", value: 10 }
         - { label: "Getting started, or something general", value: 7 }
-  groups:
-    heading: "Group by group"
-    text: "What each group talked about: the topics from the registrations, which matched the evening, and what the moderators heard."
+  topics:
+    heading: "What we talked about"
+    text: "The groups changed every round, so this belongs to the whole room and not to one group. It comes from our notes, the recaps and the registrations."
     items:
-      - icon: "tools"
-        title: "Engineers"
-        text: "The biggest mix of interests."
-        topics:
-          - "Subagents and several agents working in parallel"
-          - "Token use, cost and context limits"
-          - "Hooks, MCP servers and code review in larger codebases"
-          - "Testing prompts, skills and rules"
-          - "Computer use and voice"
-          - "What agent frameworks look like next"
-      - icon: "building"
-        title: "Founders and business"
-        text: "From a first prototype to running a company with it."
-        topics:
-          - "Agents and automation for daily work"
-          - "Prototyping quickly"
-          - "Keeping long agent sessions reliable"
-          - "Writing, and new features"
-          - "Handling hallucinations"
-          - "Cost"
-      - icon: "book"
-        title: "Study and research"
-        text: "Claude for research and for studying."
-        topics:
-          - "Research and life sciences"
-          - "How to support different ways of studying"
-          - "Teaching with Claude"
-          - "Where to begin"
-      - icon: "screen"
-        title: "Students who build"
-        text: "They code with it and ship things."
-        topics:
-          - "Agent teams and automation"
-          - "Skills, CLAUDE.md and context"
-          - "Coding and connecting other tools"
-          - "Design"
-          - "Limits and price"
+      - "Working with several agents"
+      - "Daily workflow and context"
+      - "Skills, hooks and MCP"
+      - "Cost and limits"
+      - "Research and studying"
+      - "Different ways of learning"
+      - "Prototypes and automation"
+      - "Getting started"
   wishes:
     heading: "What else you wished for"
     items:
@@ -242,19 +217,18 @@ agenda:
     - time: "20:00"
       icon: "mic"
       kind: "stage"
-      label: "Every group presents"
+      label: "Open mic"
       detail:
-        lead: "Four groups, four minutes each."
+        lead: "Anyone can speak. Planned as group presentations, held as an open mic."
         questions:
-          label: "What each group brings"
+          label: "Three ways to start"
           items:
-            - icon: "star"
-              text: "Their three best tips"
-            - icon: "calendar"
-              text: "The formats and topics they want"
+            - icon: "tools"
+              text: "What are you working on?"
+            - icon: "share"
+              text: "Where do you need support?"
             - icon: "question"
-              text: "The question nobody could answer"
-        notes: "Field notes, page 10"
+              text: "Which question do you have?"
     - time: "20:20"
       icon: "cup"
       label: "Networking break"

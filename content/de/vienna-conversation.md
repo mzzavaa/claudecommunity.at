@@ -32,23 +32,27 @@ how:
       text: "Unsere war: Wofür soll die Claude Community in Wien da sein?"
     - icon: "people"
       title: "Kleine Gruppen"
-      text: "Vier Gruppen mit je einer Moderation. Zuerst nach dem, was Sie tun, dann danach, wie Sie Claude nutzen."
+      text: "Vier Gruppen mit je einer Moderation, und in jeder Runde neue Gruppen."
     - icon: "pen"
       title: "Allein, dann gemeinsam"
       text: "Zwei Minuten schreiben, dann zu zweit, dann in der Gruppe."
     - icon: "cup"
       title: "Lange Pausen"
       text: "Zwanzig Minuten nach jeder Runde. Dort lernt man sich kennen."
+    - icon: "pen"
+      title: "Zusammenfassung"
+      text: "Die Moderation fasst jede Runde für den ganzen Raum zusammen. Das kann auch jemand aus der Gruppe machen: Beim ersten Event wollten wir niemanden damit überfordern."
     - icon: "mic"
-      title: "Jede Gruppe präsentiert"
-      text: "Je vier Minuten: beste Tipps, Wünsche, offene Fragen."
+      title: "Open Mic"
+      text: "Woran arbeiten Sie, wo brauchen Sie Unterstützung, was ist Ihre Frage? Der Raum antwortet."
 
 outcome:
   heading: "Was beim ersten Mal herausgekommen ist"
   text: "Vom Abend am 22. Dezember 2026 und aus den Anmeldungen. Ohne Namen."
   blocks:
     - heading: "Vorträge, für die Sie kommen würden"
-      text: "15 eingereichte Vorträge, 10 Stimmen auf Slido, Mehrfachauswahl. Diese bekamen die meisten Stimmen. Titel auf Englisch."
+      text: "Aus den eingereichten Vorträgen jene, die der Raum am häufigsten gewählt hat. Titel auf Englisch."
+      plain: true
       max: 10
       bars:
         - { label: "Running a company alone with a team of Claude agents", value: 9 }
@@ -67,47 +71,18 @@ outcome:
         - { label: "Mehr als Code", value: 10 }
         - { label: "Was ist neu", value: 10 }
         - { label: "Einstieg oder Allgemeines", value: 7 }
-  groups:
-    heading: "Gruppe für Gruppe"
-    text: "Worüber jede Gruppe gesprochen hat: die Themen aus den Anmeldungen, die zum Abend gepasst haben, und was die Moderation gehört hat."
+  topics:
+    heading: "Worüber wir gesprochen haben"
+    text: "Die Gruppen haben in jeder Runde gewechselt, deshalb gehört das dem ganzen Raum und nicht einer Gruppe. Es kommt aus unseren Notizen, den Zusammenfassungen und den Anmeldungen."
     items:
-      - icon: "tools"
-        title: "Engineers"
-        text: "Die größte Mischung an Interessen."
-        topics:
-          - "Subagenten und mehrere Agenten parallel"
-          - "Tokenverbrauch, Kosten und Grenzen des Kontexts"
-          - "Hooks, MCP-Server und Code-Reviews in größeren Codebasen"
-          - "Prompts, Skills und Regeln testen"
-          - "Computer Use und Sprache"
-          - "Wie Agenten-Frameworks als Nächstes aussehen"
-      - icon: "building"
-        title: "Gründung und Business"
-        text: "Vom ersten Prototyp bis zur Firma, die damit arbeitet."
-        topics:
-          - "Agenten und Automatisierung im Alltag"
-          - "Schnell Prototypen bauen"
-          - "Lange Agenten-Sessions zuverlässig halten"
-          - "Texte schreiben und neue Funktionen"
-          - "Umgang mit Halluzinationen"
-          - "Kosten"
-      - icon: "book"
-        title: "Studium und Forschung"
-        text: "Claude für die Forschung und für das Studium."
-        topics:
-          - "Forschung und Life Sciences"
-          - "Wie man verschiedene Lerntypen unterstützt"
-          - "Unterrichten mit Claude"
-          - "Wo man anfängt"
-      - icon: "screen"
-        title: "Studierende, die bauen"
-        text: "Sie programmieren damit und veröffentlichen."
-        topics:
-          - "Agententeams und Automatisierung"
-          - "Skills, CLAUDE.md und Kontext"
-          - "Programmieren und andere Tools anbinden"
-          - "Design"
-          - "Limits und Preis"
+      - "Mit mehreren Agenten arbeiten"
+      - "Täglicher Workflow und Kontext"
+      - "Skills, Hooks und MCP"
+      - "Kosten und Limits"
+      - "Forschung und Studium"
+      - "Verschiedene Lerntypen"
+      - "Prototypen und Automatisierung"
+      - "Der Einstieg"
   wishes:
     heading: "Was Sie sich noch gewünscht haben"
     items:
@@ -242,19 +217,18 @@ agenda:
     - time: "20:00"
       icon: "mic"
       kind: "stage"
-      label: "Jede Gruppe präsentiert"
+      label: "Open Mic"
       detail:
-        lead: "Vier Gruppen, je vier Minuten."
+        lead: "Alle können sprechen. Geplant als Präsentationen der Gruppen, umgesetzt als Open Mic."
         questions:
-          label: "Was jede Gruppe mitbringt"
+          label: "Drei Möglichkeiten zu beginnen"
           items:
-            - icon: "star"
-              text: "Ihre drei besten Tipps"
-            - icon: "calendar"
-              text: "Die Formate und Themen, die sie sich wünscht"
+            - icon: "tools"
+              text: "Woran arbeiten Sie?"
+            - icon: "share"
+              text: "Wo brauchen Sie Unterstützung?"
             - icon: "question"
-              text: "Die Frage, die niemand beantworten konnte"
-        notes: "Field Notes, Seite 10"
+              text: "Welche Frage haben Sie?"
     - time: "20:20"
       icon: "cup"
       label: "Networking-Pause"
