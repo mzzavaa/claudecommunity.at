@@ -2056,3 +2056,6 @@ div.amap-note p:last-child { margin-bottom: 0; }
 /* A thin line from every dot to its name. */
 .amap-lead { stroke: var(--muted); stroke-width: 1.3; stroke-linecap: round; }
 .amap-dot.is-active .amap-lead, .amap-dot.is-selected .amap-lead { stroke: var(--fg); }
+
+/* City page: only the selected city has its name on the map. */
+.city-hero .amap-dot:not(.is-selected) text, .city-hero .amap-dot:not(.is-selected) .amap-lead { display: none; }
