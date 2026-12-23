@@ -80,7 +80,7 @@
       {{- range .thanks }}
       <li>
         <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
-        <div><h3>{{ .title }}</h3><p>{{ .text | markdownify }}</p></div>
+        <div><h3>{{ .title | markdownify }}</h3><p>{{ .text | markdownify }}</p></div>
       </li>
       {{- end }}
     </ul>
