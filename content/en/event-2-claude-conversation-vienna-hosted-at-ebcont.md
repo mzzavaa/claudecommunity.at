@@ -28,22 +28,15 @@ kicker: "Event #2 · Conversation · Tuesday, December 22, 2026 · Vienna"
 lead: "The first Claude Community event in Vienna was a Conversation. No talks, no stage: the people building with Claude in this city, in one room."
 
 hero_pictures: ["524", "610", "454"]
-highlights:
-  - value: "42"
-    label: "people checked in"
-  - value: "about 10"
-    label: "more walked in without a registration"
-  - value: "4.8 / 5"
-    label: "guest rating on Luma"
-    href: "#voices"
-  - value: "91"
-    label: "pictures of the evening"
-    href: "#pictures"
-
 recap:
   kicker: "Looking back"
   heading: "Thank you for coming"
   text: "The first evening of the Claude Community in Vienna is behind us. Thank you to everyone who came, joined a group and shared how they work with Claude."
+  stats:
+    - value: "42"
+      label: "people checked in"
+    - value: "about 10"
+      label: "more walked in without a registration"
   highlight:
     heading: "Open mic"
     text: "In the last round anyone could take the microphone: what they are working on, where they need support, or a question. The room was eager to answer, and people who should know each other found each other. We had prepared anonymous questions and did not need them: everyone asked directly."
@@ -73,16 +66,16 @@ pictures:
 facts:
   - icon: "calendar"
     label: "When"
-    text: "Tuesday, December 22, 2026. Doors opened at 17:00, the program started at 18:00."
+    text: "December 22, 2026, from 17:00"
   - icon: "pin"
     label: "Where"
-    text: "EBCONT, Millennium Tower, 36th floor, Vienna."
+    text: "EBCONT, Millennium Tower, Vienna"
   - icon: "people"
     label: "Hosts"
-    text: "Linda Mohamed and Daniel Baumgartner. Both are volunteers, not Anthropic employees."
+    text: "Linda Mohamed and Daniel Baumgartner"
   - icon: "calendar"
     label: "Next event"
-    text: "The first meetup is on January 21, 2027. [See the program](/event-3-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/)."
+    text: "[Meetup on January 21, 2027](/event-3-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/)"
 
 voices:
   heading: "What the community said"

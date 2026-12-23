@@ -1806,3 +1806,9 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .event-hero-past .button-row { margin-top: 20px; }
 .event-hero-past .button-row .button { min-height: 44px; padding: 9px 20px; }
 .event-hero-past .event-facts-box { margin-top: 24px; }
+.event-hero-past { padding-bottom: 36px; }
+.event-hero-past .button-row { gap: 8px; }
+.event-hero-past .button-row .button { min-height: 36px; padding: 5px 14px; font-size: 0.9rem; border-width: 1.5px; }
+.event-hero-past .event-facts-box { padding: 14px 18px; gap: 12px 20px; }
+.event-hero-past .event-facts-box li { align-items: center; }
+.event-hero-past .event-facts-box li > .icon { margin-top: 0; }

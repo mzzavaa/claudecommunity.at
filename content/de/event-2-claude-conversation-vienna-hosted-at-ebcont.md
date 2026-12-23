@@ -28,22 +28,15 @@ kicker: "Event #2 · Conversation · Dienstag, 22. Dezember 2026 · Wien"
 lead: "Das erste Event der Claude Community in Wien war eine Conversation. Keine Vorträge, keine Bühne: die Menschen, die in dieser Stadt mit Claude arbeiten, in einem Raum."
 
 hero_pictures: ["524", "610", "454"]
-highlights:
-  - value: "42"
-    label: "Personen eingecheckt"
-  - value: "rund 10"
-    label: "kamen spontan ohne Anmeldung dazu"
-  - value: "4,8 / 5"
-    label: "Bewertung der Gäste auf Luma"
-    href: "#voices"
-  - value: "91"
-    label: "Fotos vom Abend"
-    href: "#pictures"
-
 recap:
   kicker: "Rückblick"
   heading: "Danke fürs Kommen"
   text: "Der erste Abend der Claude Community in Wien liegt hinter uns. Danke an alle, die gekommen sind, in den Gruppen mitgemacht und erzählt haben, wie sie mit Claude arbeiten."
+  stats:
+    - value: "42"
+      label: "Personen eingecheckt"
+    - value: "rund 10"
+      label: "kamen spontan ohne Anmeldung dazu"
   highlight:
     heading: "Open Mic"
     text: "In der letzten Runde konnten alle ans Mikrofon: woran sie arbeiten, wo sie Unterstützung brauchen, oder mit einer Frage. Der Raum hat gern geantwortet, und Menschen, die sich kennen sollten, haben sich gefunden. Wir hatten anonyme Fragen vorbereitet und brauchten sie nicht: Alle haben direkt gefragt."
@@ -73,16 +66,16 @@ pictures:
 facts:
   - icon: "calendar"
     label: "Wann"
-    text: "Dienstag, 22. Dezember 2026. Einlass war um 17:00, das Programm begann um 18:00."
+    text: "22. Dezember 2026, ab 17:00"
   - icon: "pin"
     label: "Wo"
-    text: "EBCONT, Millennium Tower, 36. Stock, Wien."
+    text: "EBCONT, Millennium Tower, Wien"
   - icon: "people"
     label: "Gastgeber"
-    text: "Linda Mohamed und Daniel Baumgartner. Beide arbeiten ehrenamtlich und sind nicht bei Anthropic angestellt."
+    text: "Linda Mohamed und Daniel Baumgartner"
   - icon: "calendar"
     label: "Nächstes Event"
-    text: "Das erste Meetup findet am 21. Jänner 2027 statt. [Zum Programm](/de/event-3-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/)."
+    text: "[Meetup am 21. Jänner 2027](/de/event-3-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/)"
 
 voices:
   heading: "Was die Community gesagt hat"
