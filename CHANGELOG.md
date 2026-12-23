@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.14  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Map: a thin line joins every dot and its name, and the names of Pinkafeld,
+  Hartberg and Graz stand further apart.
+
 ## v8.13  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - The map shows the city names on the phone too.
