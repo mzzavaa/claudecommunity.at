@@ -86,7 +86,7 @@ community:
     title: "A new format?"
     text: "You have an idea for another kind of event."
     mail_label: "Email us"
-    call_label: "Book a call with Linda"
+    call_label: "Book a call"
     subject: "An idea for a new event format"
 
 organizer:

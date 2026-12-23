@@ -202,12 +202,15 @@
         </li>
         {{- end }}
         {{- with $p.community.idea }}
-        <li class="format-idea">
-          {{ partial "icon.html" "bulb" }}
-          <strong>{{ .title }}</strong>
-          <span>{{ .text }}</span>
-          <a href="{{ partial "mailto.html" (dict "subject" .subject) | safeURL }}">{{ partial "icon.html" "mail" }}{{ .mail_label }}</a>
-          <a href="{{ site.Params.booking_15min }}" target="_blank">{{ partial "icon.html" "phone-call" }}{{ .call_label }}</a>
+        <li>
+          <div class="format-tile format-tile-idea">
+            <div class="format-idea-top">
+              {{ partial "icon.html" "bulb" }}
+              <a href="{{ partial "mailto.html" (dict "subject" .subject) | safeURL }}">{{ partial "icon.html" "mail" }}{{ .mail_label }}</a>
+              <a href="{{ site.Params.booking_15min }}" target="_blank">{{ partial "icon.html" "phone-call" }}{{ .call_label }}</a>
+            </div>
+            <span>{{ .title }}</span>
+          </div>
         </li>
         {{- end }}
       </ul>

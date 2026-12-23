@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.21  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Start page: "A new format?" is a tile of the same size and frame as the five
+  format tiles, without the dashed border.
+
 ## v8.20  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Page headers: lower, smaller title, no orange line. About, Speak, Projects,
