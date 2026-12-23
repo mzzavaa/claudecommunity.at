@@ -99,3 +99,4 @@ form_no_script = "Das Formular braucht JavaScript. Sie können uns auch schreibe
 project_open = "Projekt öffnen"
 project_code = "Code ansehen"
 project_note = "Von der Community gemacht, nicht von uns oder von Anthropic. Wir haben es vor dem Verlinken angesehen, ohne Gewähr. Geprüft:"
+ambassadors_path = "/ambassadors"

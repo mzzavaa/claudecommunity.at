@@ -1639,3 +1639,17 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .project-list { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
 .project-list li { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); }
 @media (max-width: 860px) { .form-grid { grid-template-columns: 1fr; } .form-box { padding: 20px; } }
+
+/* Ambassadors in Austria */
+.ambassadors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+.ambassador { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.ambassador-head { display: flex; align-items: center; gap: 20px; margin-bottom: 16px; }
+.ambassador-head h2 { margin: 0; font-size: 1.5rem; }
+.ambassador-head p { margin: 4px 0 0; color: var(--muted); }
+.ambassador-photo { width: 120px; height: 120px; border-radius: 50%; flex: none; object-fit: cover; }
+.ambassador-initials { display: grid; place-items: center; background: var(--terracotta); color: var(--ink); font-family: var(--font-serif); font-size: 2.2rem; }
+.ambassador h3 { margin: 24px 0 12px; }
+.ambassador-events { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ambassador-events li { display: grid; gap: 4px; justify-items: start; }
+.ambassador-more { margin-top: 56px; }
+@media (max-width: 480px) { .ambassador { padding: 20px; } .ambassador-photo { width: 88px; height: 88px; } }

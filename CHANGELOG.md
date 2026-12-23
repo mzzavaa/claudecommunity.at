@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v5.1  ·  December 23, 2026
+Ambassadors in Austria. Source: Linda, December 23, 2026, and what Malcolm
+Werchota published himself (LinkedIn, podcast, Luma).
+- New page /ambassadors/: Malcolm Werchota (Bregenz) and Linda Mohamed (Vienna)
+  in the same format, each with their events (card.ambassador).
+- About: the first event in Austria was in Bregenz.
+
 ## v5.0  ·  December 23, 2026
 One count for Austria. Source: Linda, December 23, 2026.
 - Events are numbered across Austria, over all cities and formats: #1 Meetup

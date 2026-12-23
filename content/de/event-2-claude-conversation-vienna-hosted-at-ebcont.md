@@ -7,6 +7,7 @@ layout: "event"
 description: "Das erste Event der Claude Community in Wien, 22. Dezember 2026: Fotos, Stimmen und Folien der Conversation bei EBCONT im Millennium Tower."
 event: "vienna-conversation"
 card:
+  ambassador: "linda"
   city: "vienna"
   format: "conversation"
   number: 2

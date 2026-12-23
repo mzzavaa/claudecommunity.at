@@ -19,6 +19,9 @@
         {{- with site.GetPage (i18n "event_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
+        {{- with site.GetPage (i18n "ambassadors_path") }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
         {{- with site.GetPage (i18n "projects_path") }}
         <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
         {{- end }}
