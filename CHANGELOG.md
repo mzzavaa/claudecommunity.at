@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v6.5  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Projects: the page of a project is no longer sent to the person before it
+  goes online. They get the link by email once it is published.
+
 ## v6.4  ·  December 23, 2026
 Newsletter page. Source: Linda, December 23, 2026.
 - Newsletter: the top shows what you get (new events first, recaps, community

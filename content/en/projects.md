@@ -9,5 +9,5 @@ share: "Share a project or an event"
 list_heading: "Projects"
 none: "The first projects are still to come. Yours can be the first."
 how_heading: "How a project gets here"
-how: ["You share it with a short form and confirm your email.", "One of us reviews it, also for security.", "It gets its own short page, and you see it before it is published."]
+how: ["You share it with a short form and confirm your email.", "One of us reviews it, also for security.", "It gets its own short page, and we email you the link once it is published."]
 ---
