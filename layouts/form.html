@@ -95,7 +95,7 @@
       </ol>
       <p class="note">{{ $p.privacy | markdownify }}</p>
     </div>
-    <div class="form-box" data-form="{{ $p.form.id }}">
+    <div class="form-box" data-form="{{ $p.form.id }}"{{ if $p.form.auto }} data-auto{{ end }}>
       <button class="button button-primary form-open" type="button" hidden>{{ $p.form.open }}</button>
       <noscript><p>{{ i18n "form_no_script" }} <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p></noscript>
       <template>

@@ -1,8 +1,8 @@
 {{- define "main" }}
 {{- $p := .Params }}
 {{- $plates := site.Params.brand_plates }}
-<section class="page-hero" aria-labelledby="page-title">
-  <div class="container{{ if .Params.hero_picture }} hero-pic{{ end }}">
+<section class="page-hero about-hero" aria-labelledby="page-title">
+  <div class="container{{ if .Params.hero_picture }} hero-pic hero-pic-large{{ end }}">
     <div class="hero-pic-text">
     <h1 id="page-title">{{ .Title }}</h1>
     {{- with $p.lead }}
@@ -12,9 +12,38 @@
     {{- partial "hero-picture.html" . }}
   </div>
 </section>
+{{- /* Organizers ------------------------------------------------------------- */}}
+{{- with $p.organizers }}
+<section id="organizers" class="section section-tint" aria-labelledby="organizers-title">
+  <div class="container">
+    <h2 id="organizers-title">{{ $p.organizers_heading }}</h2>
+    {{- partial "organizers.html" (dict "people" . "subject" "Claude Community Austria" "short" false) }}
+  </div>
+</section>
+{{- end }}
+
+{{- /* Claude Community Austria: short, with the ways on ------------------ */}}
+{{- with $p.about }}
+<section id="austria" class="section" aria-labelledby="austria-title">
+  <div class="container">
+    <div class="prose">
+      <h2 id="austria-title">{{ .austria_heading }}</h2>
+      {{- range .austria_paragraphs }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+    <p class="button-row">
+      {{- with site.GetPage (i18n "events_path") }}<a class="button button-primary" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>{{ end }}
+      {{- with site.GetPage (i18n "ambassadors_path") }}<a class="button button-secondary" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      {{- with site.GetPage (i18n "discord_path") }}<a class="button button-secondary" href="{{ .RelPermalink }}">{{ i18n "support_discord" }}</a>{{ end }}
+    </p>
+  </div>
+</section>
+{{- end }}
+
 {{- /* What the Claude Community is ------------------------------------------ */}}
 {{- with $p.about }}
-<section id="about" class="section" aria-labelledby="about-title">
+<section id="about" class="section section-tint" aria-labelledby="about-title">
   <div class="container two-col">
     <div class="prose">
       <h2 id="about-title">{{ .heading }}</h2>
@@ -24,13 +53,11 @@
       {{- with .involved_heading }}
       <h3>{{ . }}</h3>
       {{- end }}
-      {{- range .involved }}
-      <p>{{ . | markdownify }}</p>
-      {{- end }}
-      <h3>{{ .austria_heading }}</h3>
-      {{- range .austria_paragraphs }}
-      <p>{{ . | markdownify }}</p>
-      {{- end }}
+      <ul class="involved-cards">
+        {{- range .involved }}
+        <li>{{ . | markdownify }}</li>
+        {{- end }}
+      </ul>
     </div>
     <aside class="side-card" aria-label="{{ .side_label }}">
       <h3>{{ .online_heading }}</h3>
@@ -46,16 +73,6 @@
         {{- end }}
       </ul>
     </aside>
-  </div>
-</section>
-{{- end }}
-
-{{- /* Organizers ------------------------------------------------------------- */}}
-{{- with $p.organizers }}
-<section id="organizers" class="section section-tint" aria-labelledby="organizers-title">
-  <div class="container">
-    <h2 id="organizers-title">{{ $p.organizers_heading }}</h2>
-    {{- partial "organizers.html" (dict "people" . "subject" "Claude Community Austria" "short" false) }}
   </div>
 </section>
 {{- end }}

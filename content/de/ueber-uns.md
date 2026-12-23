@@ -1,7 +1,8 @@
 ---
 title: "Über uns"
 translationKey: "about"
-hero_picture: "524"
+hero_picture: "502"
+hero_caption: "Linda Mohamed und Daniel Baumgartner bei der ersten Claude Conversation in Wien."
 layout: "about"
 description: "Was die Claude Community ist, wie Sie mitmachen, und wer Claude Community Austria in Wien organisiert."
 lead: "Claude Community Austria, die Community, zu der sie gehört, und wer sie organisiert."
@@ -19,8 +20,8 @@ about:
     - "**Ambassador werden.** Das [Ambassador-Programm](https://claude.com/community/ambassadors) (Englisch) richtet sich an Menschen, die die Claude Community in ihrer Stadt aufbauen und leiten möchten. Laut der Programmseite übernimmt Anthropic für Events die Finanzierung, fertige Inhalte, Merchandise und Werbung über die eigenen Kanäle. Dazu kommen monatliche API-Credits für Demos. Ein Entwickler-Titel ist nicht nötig, und mehrere Ambassadors aus derselben Stadt sind willkommen."
   austria_heading: "Claude Community Austria"
   austria_paragraphs:
-    - "Das erste Event der Claude Community in Österreich war das Meetup in Bregenz am 24. November 2026. Wien folgte am 22. Dezember 2026. [Alle Events in Österreich](/de/termine/)"
-    - "Diese Website wird von Wien aus betrieben. Sie ist community-geführt und wird von Linda Mohamed, einer [Claude Community Ambassador](https://claude.com/community/ambassadors), und Daniel Baumgartner, Co-Organisator, organisiert. [Alle Claude Ambassadors in Österreich](/de/ambassadors/)"
+    - "Das erste Event der Claude Community in Österreich war das Meetup in Bregenz am 24. November 2026. Wien folgte am 22. Dezember 2026."
+    - "Diese Website wird von Wien aus betrieben. Sie ist community-geführt und wird von Linda Mohamed, einer [Claude Community Ambassador](https://claude.com/community/ambassadors), und Daniel Baumgartner, Co-Organisator, organisiert."
   side_label: "Links und Quellen"
   online_heading: "Online dabei sein"
   online:
