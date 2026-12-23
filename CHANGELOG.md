@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.1  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Recap: the LinkedIn section is now "Meet Vienna's ambassador", with the
+  button "Connect on LinkedIn" to Linda's profile. The post stays linked.
+
 ## v8.0  ·  December 23, 2026
 Event pages in the new layout. Source: Linda, December 23, 2026.
 - Every event page opens like the recap: title, small buttons and one compact

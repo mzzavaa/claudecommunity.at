@@ -91,12 +91,13 @@ voices:
     - text: "Thank you for that nice evening and arrangements."
       from: "Gast, auf Luma"
       lang: "en"
-  posts_heading: "Auf LinkedIn"
+  posts_heading: "Wiens Claude Community Ambassador"
   posts:
     - title: "I reserved a table for 15. We are now at 70 registrations."
-      by: "Linda Mohamed"
+      by: "Linda Mohamed, Claude Community Ambassador"
       date: "22. Dezember 2026, am Tag des Events"
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7541145682385104896/"
+      profile: "https://www.linkedin.com/in/linda-mohamed/"
       text: |
         **I reserved a table for 15. We are now at 70 registrations.**
 

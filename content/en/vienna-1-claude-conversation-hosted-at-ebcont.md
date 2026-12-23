@@ -87,12 +87,13 @@ voices:
       from: "Guest, on Luma"
     - text: "Thank you for that nice evening and arrangements."
       from: "Guest, on Luma"
-  posts_heading: "On LinkedIn"
+  posts_heading: "Meet Vienna's ambassador"
   posts:
     - title: "I reserved a table for 15. We are now at 70 registrations."
-      by: "Linda Mohamed"
+      by: "Linda Mohamed, Claude Community Ambassador"
       date: "December 22, 2026, the day of the event"
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7541145682385104896/"
+      profile: "https://www.linkedin.com/in/linda-mohamed/"
       text: |
         **I reserved a table for 15. We are now at 70 registrations.**
 
