@@ -1812,3 +1812,13 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .event-hero-past .event-facts-box { padding: 14px 18px; gap: 12px 20px; }
 .event-hero-past .event-facts-box li { align-items: center; }
 .event-hero-past .event-facts-box li > .icon { margin-top: 0; }
+
+/* Thank you on a past event: one short line per person. */
+.thanks-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); }
+.thanks-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.thanks-list li:last-child { grid-column: 1 / -1; }
+.thanks-list .icon { width: 22px; height: 22px; color: var(--terracotta); margin-top: 3px; }
+.thanks-list p { margin: 0; max-width: 78ch; }
+.thanks-list strong { display: block; font-family: var(--font-serif); font-weight: 500; font-size: 1.15rem; }
+#thank-you .section-head { margin-bottom: 24px; }
+@media (max-width: 860px) { .thanks-list { grid-template-columns: 1fr; } }

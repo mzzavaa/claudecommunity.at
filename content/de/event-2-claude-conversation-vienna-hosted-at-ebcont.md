@@ -29,22 +29,21 @@ lead: "Das erste Event der Claude Community in Wien war eine Conversation. Keine
 
 hero_pictures: ["524", "610", "454"]
 recap:
-  kicker: "Rückblick"
-  heading: "Danke fürs Kommen"
-  text: "Der erste Abend der Claude Community in Wien liegt hinter uns. Danke an alle, die gekommen sind, in den Gruppen mitgemacht und erzählt haben, wie sie mit Claude arbeiten."
+  heading: "Danke"
+  text: "An alle, die gekommen sind, in den Gruppen mitgemacht und erzählt haben, wie sie mit Claude arbeiten. Und an die Menschen, die den Abend möglich gemacht haben:"
   thanks:
     - icon: "camera"
       title: "[Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)"
-      text: "Ein besonderer Dank an Dmytro, der alle Fotos des Abends gemacht hat."
+      text: "Alle Fotos des Abends."
     - icon: "tag"
       title: "[Shakira Mohamed](https://www.linkedin.com/in/shakira-mohamed-1ab108260/)"
-      text: "Danke für die Unterstützung beim Check-in und bei den Namensschildern, und für die Moderation der Gruppe der Studierenden in den Fragerunden."
+      text: "Check-in, Namensschilder und Moderation der Gruppe der Studierenden."
     - icon: "people"
       title: "[Daniel Baumgartner](https://www.linkedin.com/in/daniel-baumgartner-at-vie/)"
-      text: "Danke für die gemeinsame Organisation des Abends und für die Moderation einer der Gruppen."
+      text: "Mitorganisation des Abends und Moderation einer Gruppe."
     - icon: "building"
       title: "EBCONT"
-      text: "Danke an [Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) und [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) für die Möglichkeit, das Event bei EBCONT zu machen, an Rene für die Unterstützung beim Catering und dafür, dass er sich den ganzen Abend um alles rundherum gekümmert hat, und an [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) für die Moderation der Gruppe der Engineers in den Fragerunden. Und danke an alle anderen von EBCONT, die an dem Abend geholfen haben."
+      text: "[Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) und [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) für die Gastfreundschaft, Rene für das Catering, [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) für die Moderation der Gruppe der Engineers und alle anderen von EBCONT, die geholfen haben."
 
 pictures:
   heading: "Fotos"

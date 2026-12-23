@@ -109,36 +109,6 @@
   {{- end }}
 </section>
 
-{{- /* Looking back: a past event says thank you (front matter `recap`) ------- */}}
-{{- with $p.recap }}
-<section id="thank-you" class="section" aria-labelledby="recap-title">
-  <div class="container recap">
-    <div class="prose">
-      <p class="kicker">{{ .kicker }}</p>
-      <h2 id="recap-title" class="event-question">{{ .heading }}</h2>
-      <p class="lead">{{ .text }}</p>
-      <ul class="recap-stats">
-        {{- range .stats }}
-        <li><strong>{{ .value }}</strong><span>{{ .label }}</span></li>
-        {{- end }}
-      </ul>
-      {{- with .highlight }}
-      <h3 class="recap-highlight">{{ .heading }}</h3>
-      <p>{{ .text }}</p>
-      {{- end }}
-    </div>
-    <ul class="recap-thanks">
-      {{- range .thanks }}
-      <li>
-        <span class="icon-badge">{{ partial "icon.html" .icon }}</span>
-        <div><h3>{{ .title | markdownify }}</h3><p>{{ .text | markdownify }}</p></div>
-      </li>
-      {{- end }}
-    </ul>
-  </div>
-</section>
-{{- end }}
-
 {{- /* What the community said: quotes without names, and posts (front matter `voices`) */}}
 {{- with $p.voices }}
 <section id="voices" class="section" aria-labelledby="voices-title">
@@ -242,16 +212,22 @@
 </section>
 {{- end }}
 
-{{- /* What came out of it lives on the page of the format -------------------- */}}
-{{- with $p.format_link }}
-{{- $f := site.GetPage .page }}
-<section class="section" aria-labelledby="outcome-link-title">
+{{- /* Thank you: a past event names the people who made it (front matter `recap`). */}}
+{{- with $p.recap }}
+<section id="thank-you" class="section" aria-labelledby="recap-title">
   <div class="container">
-    <div class="prose">
-      <h2 id="outcome-link-title">{{ .heading }}</h2>
+    <div class="section-head prose">
+      <h2 id="recap-title">{{ .heading }}</h2>
       <p class="lead">{{ .text }}</p>
-      <p class="button-row"><a class="button button-primary" href="{{ $f.RelPermalink }}#outcome">{{ .heading }}</a><a class="button button-secondary" href="{{ $f.RelPermalink }}#resources">{{ i18n "handouts" }}</a></p>
     </div>
+    <ul class="thanks-list">
+      {{- range .thanks }}
+      <li>
+        {{ partial "icon.html" .icon }}
+        <p><strong>{{ .title | markdownify }}</strong>{{ .text | markdownify }}</p>
+      </li>
+      {{- end }}
+    </ul>
   </div>
 </section>
 {{- end }}
@@ -284,40 +260,7 @@
 
 {{- partial "event-agenda.html" . }}
 
-{{- /* The hosts -------------------------------------------------------------- */}}
-{{- with $p.hosts }}
-<section id="hosts" class="section" aria-labelledby="hosts-title">
-  <div class="container">
-    <div class="section-head prose">
-      <h2 id="hosts-title">{{ .heading }}</h2>
-      {{- with .text }}
-      <p class="lead">{{ . }}</p>
-      {{- end }}
-    </div>
-    <ul class="host-grid">
-      {{- range .people }}
-      <li class="host-card">
-        {{- partial "avatar.html" (dict "person" . "size" 112) }}
-        <h3>{{ .name }}</h3>
-        <p class="host-role">{{ .role }}</p>
-        <p>{{ .text }}</p>
-        {{- partial "person-links.html" (dict "who" .who "subject" $p.title) }}
-      </li>
-      {{- end }}
-    </ul>
-    {{- with .note }}
-    <p class="note prose">{{ . }}</p>
-    {{- end }}
-  </div>
-</section>
-{{- else }}
-<section id="contact" class="section" aria-labelledby="reach-title">
-  <div class="container">
-    <h2 id="reach-title">{{ i18n "reach_title" }}</h2>
-    {{- partial "reach-out.html" (dict "subject" $p.title) }}
-  </div>
-</section>
-{{- end }}
+{{- if not $past }}{{ partial "inline/event-hosts.html" . }}{{ end }}
 
 {{- /* Good to know --------------------------------------------------------- */}}
 {{- with $p.good_to_know }}
@@ -380,9 +323,25 @@
 </section>
 {{- end }}
 
+{{- /* What came out of it lives on the page of the format -------------------- */}}
+{{- with $p.format_link }}
+{{- $f := site.GetPage .page }}
+<section class="section" aria-labelledby="outcome-link-title">
+  <div class="container">
+    <div class="prose">
+      <h2 id="outcome-link-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+      <p class="button-row"><a class="button button-primary" href="{{ $f.RelPermalink }}#outcome">{{ .heading }}</a><a class="button button-secondary" href="{{ $f.RelPermalink }}#resources">{{ i18n "handouts" }}</a></p>
+    </div>
+  </div>
+</section>
+{{- end }}
+
 {{- partial "event-resources.html" . }}
 
 {{- partial "event-prompts.html" . }}
+
+{{- if $past }}{{ partial "inline/event-hosts.html" . }}{{ end }}
 
 {{- /* After the evening, and what comes next -------------------------------- */}}
 <section class="section section-ink" aria-labelledby="next-title">
@@ -418,5 +377,43 @@
 {{- end }}
 {{- with resources.Get "js/when.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}
+
+{{- define "_partials/inline/event-hosts.html" }}
+{{- $p := .Params }}
+{{- /* The hosts -------------------------------------------------------------- */}}
+{{- with $p.hosts }}
+<section id="hosts" class="section" aria-labelledby="hosts-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="hosts-title">{{ .heading }}</h2>
+      {{- with .text }}
+      <p class="lead">{{ . }}</p>
+      {{- end }}
+    </div>
+    <ul class="host-grid">
+      {{- range .people }}
+      <li class="host-card">
+        {{- partial "avatar.html" (dict "person" . "size" 112) }}
+        <h3>{{ .name }}</h3>
+        <p class="host-role">{{ .role }}</p>
+        <p>{{ .text }}</p>
+        {{- partial "person-links.html" (dict "who" .who "subject" $p.title) }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- with .note }}
+    <p class="note prose">{{ . }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- else }}
+<section id="contact" class="section" aria-labelledby="reach-title">
+  <div class="container">
+    <h2 id="reach-title">{{ i18n "reach_title" }}</h2>
+    {{- partial "reach-out.html" (dict "subject" $p.title) }}
+  </div>
+</section>
 {{- end }}
 {{- end }}

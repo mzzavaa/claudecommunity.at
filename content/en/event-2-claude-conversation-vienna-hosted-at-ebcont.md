@@ -29,22 +29,21 @@ lead: "The first Claude Community event in Vienna was a Conversation. No talks, 
 
 hero_pictures: ["524", "610", "454"]
 recap:
-  kicker: "Looking back"
-  heading: "Thank you for coming"
-  text: "The first evening of the Claude Community in Vienna is behind us. Thank you to everyone who came, joined a group and shared how they work with Claude."
+  heading: "Thank you"
+  text: "To everyone who came, joined a group and shared how they work with Claude. And to the people who made the evening happen:"
   thanks:
     - icon: "camera"
       title: "[Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)"
-      text: "A special thank you to Dmytro, who took all the pictures of the evening."
+      text: "All pictures of the evening."
     - icon: "tag"
       title: "[Shakira Mohamed](https://www.linkedin.com/in/shakira-mohamed-1ab108260/)"
-      text: "Thank you for your support with the check-in and the name tags, and for moderating the group of the students in the question rounds."
+      text: "Check-in, name tags and moderating the group of the students."
     - icon: "people"
       title: "[Daniel Baumgartner](https://www.linkedin.com/in/daniel-baumgartner-at-vie/)"
-      text: "Thank you for co-organizing the evening, and for moderating one of the groups."
+      text: "Co-organizing the evening and moderating a group."
     - icon: "building"
       title: "EBCONT"
-      text: "Thank you to [Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) and [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) for the opportunity to hold the event at EBCONT, to Rene for supporting us with the catering and looking after everything around it all evening, and to [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) for moderating the group of the engineers in the question rounds. And thank you to everyone else from EBCONT who helped during the evening."
+      text: "[Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) and [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) for hosting us, Rene for the catering, [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) for moderating the group of the engineers, and everyone else from EBCONT who helped."
 
 pictures:
   heading: "Pictures"
