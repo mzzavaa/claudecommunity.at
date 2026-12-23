@@ -78,26 +78,23 @@ facts:
 
 voices:
   heading: "What the community said"
-  text: "Quotes from the feedback on Luma and from LinkedIn, without names."
+  text: "From the feedback on Luma, without names, and from LinkedIn."
   rating:
     value: "4.8 / 5"
     label: "Guest rating on Luma"
   quotes:
-    - text: "Loved the semi structured format."
+    - text: "Loved the semi-structured format."
       from: "Guest, on Luma"
+    - text: "The best local tech scenes [...] start with one well-run room."
+      from: "Paul Breburda, on LinkedIn"
     - text: "So many passionate people, coming together in one room."
       from: "Guest, on Luma, translated from German"
     - text: "Really cool event."
       from: "Guest, on Luma"
     - text: "Thank you for that nice evening and arrangements."
       from: "Guest, on Luma"
-    - text: "First Claude Community event in Vienna, and we managed to smile in exactly zero photos."
-      from: "Guest, on LinkedIn"
   posts_heading: "On LinkedIn"
   posts:
-    - title: "The best local tech scenes [...] start with one well-run room."
-      by: "Paul Breburda, December 23, 2026"
-      url: "https://www.linkedin.com/posts/paul-breburda_claude-viennatech-ai-ugcPost-7541448879800590336-IwM8/"
     - title: "I reserved a table for 15. We are now at 70 registrations."
       by: "Linda Mohamed, December 22, 2026"
       url: "https://www.linkedin.com/feed/update/urn:li:activity:7541145682385104896/"

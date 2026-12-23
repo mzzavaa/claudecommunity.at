@@ -11,6 +11,8 @@ card:
   ambassador: "malcolm"
   url: "https://luma.com/claude-4x9f"
   city: "bregenz"
+  image: "images/events/event-1-bregenz"
+  image_alt: "Grafik Claude Community Bregenz: Claude Code Meetup, zwei Hände beim High five."
   format: "meetup"
   number: 1
   date: "2026-11-24"

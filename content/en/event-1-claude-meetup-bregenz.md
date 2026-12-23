@@ -11,6 +11,8 @@ card:
   ambassador: "malcolm"
   url: "https://luma.com/claude-4x9f"
   city: "bregenz"
+  image: "images/events/event-1-bregenz"
+  image_alt: "Claude Community Bregenz plate: Claude Code Meetup, two hands in a high five."
   format: "meetup"
   number: 1
   date: "2026-11-24"

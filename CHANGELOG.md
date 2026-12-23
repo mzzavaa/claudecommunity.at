@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v5.5  ·  December 23, 2026
+Gallery as a feed. Source: Linda, December 23, 2026.
+- Recap: the pictures are a feed with three sizes. Quotes in a new look, one
+  quote removed, one LinkedIn post linked.
+- Events timeline: Event #1 shows the plate of the Bregenz meetup.
+
 ## v5.4  ·  December 23, 2026
 A more compact timeline. Source: Linda, December 23, 2026.
 - Events timeline: no divider lines, less space, a smaller card for the next

@@ -59,6 +59,8 @@
         <div class="tl-thumb">
           {{- if $c.photo }}
           <img src="{{ printf "%s.webp" $c.photo | relURL }}" width="600" height="400" alt="{{ $c.photo_alt }}" title="{{ i18n "picture_by" }} {{ $c.photo_by }}" loading="lazy" decoding="async">
+          {{- else if $c.image }}
+          <img src="{{ printf "%s.webp" $c.image | relURL }}" width="480" height="480" alt="{{ $c.image_alt }}" loading="lazy" decoding="async">
           {{- else if not $c.plate }}
           <span aria-hidden="true">{{ i18n (printf "city_%s" $c.city) }}</span>
           {{- else if site.Params.brand_plates }}
