@@ -16,6 +16,13 @@ mail:
 hero:
   image_alt: "Claude-Community-Grafik für Wien: ein handgezeichneter Globus unter dem gebogenen Schriftzug Claude Community, darunter Vienna."
 
+strip:
+  events_label: "Events in Österreich"
+  cities_label: "Im Gespräch sind wir bereits in"
+  cities: ["Graz", "Linz", "Pinkafeld", "Hartberg"]
+  cta_label: "Ihre Stadt fehlt? Schreiben Sie uns"
+  cta_subject: "Ein Claude-Community-Event in meiner Stadt"
+
 take_part:
   heading: "Drei Wege, mitzumachen"
   attend:

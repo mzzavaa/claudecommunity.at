@@ -1,5 +1,11 @@
 # claudecommunity.at
 
+## v6.2  ·  December 23, 2026
+Source: Linda, December 23, 2026.
+- Start page: a small strip under the hero lists all four events in Austria,
+  past and planned, names the cities we are in contact with (Graz, Linz,
+  Pinkafeld, Hartberg) and links to an email to suggest a city.
+
 ## v6.1  ·  December 23, 2026
 Source: Linda, December 23, 2026.
 - Recap page: the pictures come first, six of them, the rest behind "Show all
