@@ -1,41 +1,81 @@
-{{- /* All events of a list as a board: three lanes next to each other (coming up,
-     planned, past, newest first) with compact cards. Empty lanes are hidden.
-     Call: partial "event-list.html" (dict "pages" $pages "formats" true "none"
-     "..."). "formats": true adds the two menus for city and format, which keep
-     their choice in the address, so /events/?city=vienna can be shared. Without
-     JavaScript every event is visible and the menus are hidden. */}}
-{{- $next := slice }}{{ $planned := slice }}{{ $past := slice }}{{ $cities := slice }}{{ $formats := slice }}
-{{- range sort .pages "Params.card.date" }}
+{{- /* All events of a list as one timeline in date order: date, number, picture,
+     title, place and state in a row. The next event is shown large.
+     Call: partial "event-list.html" (dict "pages" $pages "formats" true "title"
+     "Events in Austria" "none" "..."). "formats": true adds the heading, the
+     menus for city and format and the tabs for the state; they keep their choice
+     in the address, so /events/?city=vienna can be shared. Without JavaScript
+     every event is visible and menus and tabs are hidden.
+     assets/js/events.js moves "past" and the large row as time passes. */}}
+{{- $rows := sort .pages "Params.card.date" }}
+{{- $s := newScratch }}{{ $s.Set "feat" "" }}
+{{- $cities := slice }}{{ $formats := slice }}
+{{- range slice "published" "scheduled" "planned" "past" }}{{ $s.Set . 0 }}{{ end }}
+{{- range $rows }}
+{{- $st := partial "event-state.html" . }}{{ $s.Add $st 1 }}
 {{- $cities = $cities | append .Params.card.city }}{{ $formats = $formats | append .Params.card.format }}
-{{- $st := partial "event-state.html" . }}
-{{- if eq $st "past" }}{{ $past = slice . | append $past }}{{ else if eq $st "planned" }}{{ $planned = $planned | append . }}{{ else }}{{ $next = $next | append . }}{{ end }}
+{{- if and (not ($s.Get "feat")) (in (slice "published" "scheduled") $st) }}{{ $s.Set "feat" .File.UniqueID }}{{ end }}
 {{- end }}
 <div class="event-list" data-event-list>
   {{- if .formats }}
-  <div class="event-filters" hidden>
-    <label class="event-filter"><span>{{ i18n "filter_city" }}</span>
-      <select data-filter="city">
+  <div class="tl-head">
+    <h1 id="page-title">{{ .title }}</h1>
+    <div class="tl-menus" hidden>
+      <select data-filter="city" aria-label="{{ i18n "filter_city" }}">
         <option value="">{{ i18n "filter_all_cities" }}</option>
         {{- range $cities | uniq | sort }}
         <option value="{{ . }}">{{ i18n (printf "city_%s" .) }}</option>
         {{- end }}
-      </select></label>
-    <label class="event-filter"><span>{{ i18n "filter_format" }}</span>
-      <select data-filter="format">
+      </select>
+      <select data-filter="format" aria-label="{{ i18n "filter_format" }}">
         <option value="">{{ i18n "filter_all_formats" }}</option>
         {{- range slice "meetup" "workshop" "conversation" "impact-lab" "build-day" }}{{ if in $formats . }}
         <option value="{{ . }}">{{ index site.Params.format_names . }}</option>
         {{- end }}{{ end }}
-      </select></label>
-  </div>
-  {{- end }}
-  <div class="event-board">
-    {{- range slice (slice "next" "events_next" $next) (slice "planned" "state_planned" $planned) (slice "past" "events_past" $past) }}
-    <div class="event-lane" data-group="{{ index . 0 }}"{{ if not (index . 2) }} hidden{{ end }}>
-      <h3 class="event-group">{{ i18n (index . 1) }} <span class="lane-count">{{ len (index . 2) }}</span></h3>
-      <ul class="event-tiles">{{ range (index . 2) }}{{ partial "event-card.html" . }}{{ end }}</ul>
+      </select>
     </div>
+  </div>
+  <div class="tl-tabs" role="group" aria-label="{{ i18n "filter_state" }}" hidden>
+    <button type="button" data-state="" aria-pressed="true">{{ i18n "events_all_tab" }} <span>{{ len $rows }}</span></button>
+    {{- range slice "published" "scheduled" "planned" "past" }}
+    <button type="button" data-state="{{ . }}" aria-pressed="false">{{ i18n (printf "state_%s" .) }} <span>{{ $s.Get . }}</span></button>
     {{- end }}
   </div>
+  {{- end }}
+  <ol class="tl">
+    {{- range $rows }}
+    {{- $c := .Params.card }}{{ $st := partial "event-state.html" . }}
+    <li class="tl-row{{ if eq .File.UniqueID ($s.Get "feat") }} is-featured{{ end }}" data-state="{{ $st }}" data-format="{{ $c.format }}" data-city="{{ $c.city }}"{{ with $c.end }} data-end="{{ . }}"{{ end }}>
+      <p class="tl-date">
+        {{- if $c.start }}
+        <span class="tl-date-short">{{ time.Format (i18n "date_short") $c.start }}</span>
+        <span class="tl-date-long"><strong>{{ time.Format (i18n "date_day_month") $c.start }}</strong><span>{{ time.Format "2006" $c.start }}</span><small>{{ time.Format "Mon · 15:04" $c.start }}</small></span>
+        {{- else }}
+        <span class="tl-date-short">{{ $c.when }}</span>
+        <span class="tl-date-long"><strong>{{ $c.when }}</strong></span>
+        {{- end }}
+      </p>
+      <div class="tl-dot"><span class="tl-num">{{ printf "%02d" (int $c.number) }}</span></div>
+      <div class="tl-main">
+        <div class="tl-thumb">
+          {{- if $c.photo }}
+          <img src="{{ printf "%s.webp" $c.photo | relURL }}" width="600" height="400" alt="{{ $c.photo_alt }}" title="{{ i18n "picture_by" }} {{ $c.photo_by }}" loading="lazy" decoding="async">
+          {{- else if not $c.plate }}
+          <span aria-hidden="true">{{ i18n (printf "city_%s" $c.city) }}</span>
+          {{- else if site.Params.brand_plates }}
+          {{- partial "plate.html" (dict "slug" $c.plate "alt" $c.plate_alt "sizes" "(min-width: 901px) 240px, 160px") }}
+          {{- end }}
+        </div>
+        <div class="tl-body">
+          <div class="tl-label"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span>{{ partial "when.html" . }}</div>
+          <h3><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>{{ index (split .Title ", ") 0 }}</a></h3>
+          <p class="tl-host">{{ $c.host | default $c.where }}</p>
+          <p class="tl-status">{{ $c.status }}</p>
+        </div>
+        <p class="tl-meta">{{ $c.where }}{{ if $c.photo }} · {{ i18n "picture_by" }} {{ $c.photo_by }}{{ end }}</p>
+        <p class="tl-right"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span> · {{ i18n "event_details" }} →</p>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
   <p class="event-none" role="status"{{ if .pages }} hidden{{ end }}>{{ .none }}</p>
 </div>

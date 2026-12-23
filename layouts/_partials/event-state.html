@@ -1,6 +1,9 @@
-{{- /* planned, upcoming or past, at build time. Pass the page. */ -}}
+{{- /* The state of an event at build time. Pass the page.
+     past: it is over. planned: only the month is known. published: it has a date
+     and registration is open (register.url). scheduled: it has a date. */ -}}
 {{- $c := .Params.card -}}
-{{- $s := "upcoming" -}}
+{{- $s := "scheduled" -}}
+{{- with .Params.register }}{{ if .url }}{{ $s = "published" }}{{ end }}{{ end -}}
 {{- if $c.month }}{{ $s = "planned" }}{{ end -}}
 {{- if $c.past }}{{ $s = "past" }}{{ else }}{{ with $c.end }}{{ if lt (time.AsTime .) now }}{{ $s = "past" }}{{ end }}{{ end }}{{ end -}}
 {{- return $s -}}
