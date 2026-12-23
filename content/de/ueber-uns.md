@@ -1,6 +1,7 @@
 ---
 title: "Über uns"
 translationKey: "about"
+hero_picture: "524"
 layout: "about"
 description: "Was die Claude Community ist, wie Sie mitmachen, und wer Claude Community Austria in Wien organisiert."
 lead: "Claude Community Austria, die Community, zu der sie gehört, und wer sie organisiert."

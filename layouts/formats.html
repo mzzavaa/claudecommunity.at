@@ -2,11 +2,14 @@
 {{- $p := .Params }}
 {{- $plates := site.Params.brand_plates }}
 <section class="page-hero" aria-labelledby="page-title">
-  <div class="container">
+  <div class="container{{ if .Params.hero_picture }} hero-pic{{ end }}">
+    <div class="hero-pic-text">
     <h1 id="page-title">{{ .Title }}</h1>
     {{- with $p.lead }}
     <p class="lead">{{ . }}</p>
     {{- end }}
+    </div>
+    {{- partial "hero-picture.html" . }}
   </div>
 </section>
 {{- /* Formats ---------------------------------------------------------------- */}}

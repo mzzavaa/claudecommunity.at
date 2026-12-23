@@ -1,6 +1,7 @@
 ---
 title: "Share a project"
 translationKey: "share"
+hero_picture: "610"
 layout: "form"
 description: "Share something you built with Claude with the community in Austria."
 kicker: "Community projects"

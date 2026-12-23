@@ -2,6 +2,7 @@
 title: "Claude Ambassadors in Österreich"
 linkTitle: "Ambassadors in Österreich"
 translationKey: "ambassadors"
+hero_picture: "562"
 layout: "ambassadors"
 description: "Die Claude Community Ambassadors in Österreich: Linda Mohamed in Wien und Malcolm Werchota in Bregenz, und die Events, die sie veranstalten."
 kicker: "Claude Community Austria"

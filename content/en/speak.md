@@ -1,6 +1,7 @@
 ---
 title: "Speak at a meetup"
 translationKey: "speak"
+hero_picture: "436"
 layout: "speak"
 description: "Give a talk, a lightning talk, a live demo or a workshop at a Claude Community meetup in Vienna. Submissions go through Sessionize, in English or German."
 lead: "Do you build with Claude? Share what you learned."

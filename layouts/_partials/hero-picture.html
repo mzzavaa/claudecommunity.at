@@ -1,0 +1,10 @@
+{{- /* A picture on the right of a page header (front matter `hero_picture`: the
+     number of a picture of the first Conversation). The photographer is named
+     under it. Shown whole on wide screens; on the phone a strip that only cuts
+     ceiling and floor. */}}
+{{- with .Params.hero_picture }}
+<figure class="hero-pic-figure">
+  <img src="{{ printf "events/vienna-conversation/pictures/%s.webp" . | relURL }}" width="600" height="400" alt="{{ i18n "hero_picture_alt" }}" decoding="async">
+  <figcaption>{{ i18n "picture_by_one" }} Dmytro Hlotenko</figcaption>
+</figure>
+{{- end }}

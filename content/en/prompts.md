@@ -2,6 +2,7 @@
 title: "Prompt cards"
 linkTitle: "Prompt cards"
 translationKey: "prompts"
+hero_picture: "581"
 layout: "prompts"
 description: "Your own Claude as a companion for the Vienna Claude Conversation: one starter message, then one short card per part of the evening. Claude answers from what it knows about you."
 kicker: "Vienna Claude Conversation · December 22, 2026"

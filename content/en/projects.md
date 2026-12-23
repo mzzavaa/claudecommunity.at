@@ -1,6 +1,7 @@
 ---
 title: "Community projects"
 translationKey: "projects"
+hero_picture: "596"
 layout: "projects"
 description: "What people in the Claude Community Austria build with Claude. Every project is reviewed by a person before it gets a page."
 kicker: "Claude Community Austria"

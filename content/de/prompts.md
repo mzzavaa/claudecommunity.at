@@ -2,6 +2,7 @@
 title: "Prompt-Karten"
 linkTitle: "Prompt-Karten"
 translationKey: "prompts"
+hero_picture: "581"
 layout: "prompts"
 description: "Ihr eigenes Claude als Begleitung durch die Claude Conversation Wien: eine Startnachricht, dann eine kurze Karte pro Teil des Abends. Claude antwortet aus dem, was es über Sie weiß."
 kicker: "Claude Conversation Wien · 22. Dezember 2026"

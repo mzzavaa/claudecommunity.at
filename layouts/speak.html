@@ -3,13 +3,16 @@
 {{- $p := .Params }}
 {{- $vote := site.Params.vote_api }}
 <section class="page-hero" aria-labelledby="page-title">
-  <div class="container">
+  <div class="container{{ if .Params.hero_picture }} hero-pic{{ end }}">
+    <div class="hero-pic-text">
     <div class="prose">
     <h1 id="page-title">{{ .Title }}</h1>
     <p class="lead">{{ $p.lead }}</p>
     <p>{{ $p.intro }}</p>
     <p class="button-row"><a class="button button-primary" href="{{ site.Params.sessionize_url }}" target="_blank">{{ $p.submit_label }}</a></p>
     </div>
+    </div>
+    {{- partial "hero-picture.html" . }}
   </div>
 </section>
 

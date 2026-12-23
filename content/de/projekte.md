@@ -1,6 +1,7 @@
 ---
 title: "Projekte der Community"
 translationKey: "projects"
+hero_picture: "596"
 layout: "projects"
 description: "Was Menschen in der Claude Community Austria mit Claude bauen. Jedes Projekt wird von einem Menschen geprüft, bevor es eine Seite bekommt."
 kicker: "Claude Community Austria"

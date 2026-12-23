@@ -13,12 +13,15 @@
 {{- $event := site.GetPage (i18n "event_path") }}
 
 <section class="page-hero" aria-labelledby="page-title">
-  <div class="container">
+  <div class="container{{ if .Params.hero_picture }} hero-pic{{ end }}">
+    <div class="hero-pic-text">
     {{- with $p.kicker }}
     <p class="kicker">{{ . }}</p>
     {{- end }}
     <h1 id="page-title">{{ .Title }}</h1>
     <p class="lead">{{ $p.lead }}</p>
+    </div>
+    {{- partial "hero-picture.html" . }}
   </div>
 </section>
 

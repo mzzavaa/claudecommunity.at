@@ -1,6 +1,7 @@
 ---
 title: "Formate"
 translationKey: "formats"
+hero_picture: "539"
 layout: "formats"
 description: "Die fünf Formate der Claude Community: Meetup, Workshop, Conversation, Impact Lab und Build Day, beschrieben nach Eventseiten anderer Städte."
 lead: "Die fünf wiederkehrenden Formate im weltweiten Kalender, so wie andere Städte sie umsetzen."

@@ -1,6 +1,7 @@
 ---
 title: "Projekt teilen"
 translationKey: "share"
+hero_picture: "610"
 layout: "form"
 description: "Teilen Sie mit der Community in Österreich, was Sie mit Claude gebaut haben."
 kicker: "Projekte der Community"
