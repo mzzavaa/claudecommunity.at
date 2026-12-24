@@ -2215,3 +2215,4 @@ picture:has(> .avatar) { flex: none; display: block; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .is-next .tl-right, :root:not([data-theme="light"]) .is-next .tl-meta { color: var(--terracotta); } }
 /* Past events: the plate is gray, not only lighter. */
 .tl-row[data-state="past"] .tl-thumb { filter: grayscale(1); opacity: 0.8; }
+.hero-note { margin: 10px 0 0; }
