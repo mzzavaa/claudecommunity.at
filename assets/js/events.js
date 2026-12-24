@@ -15,10 +15,10 @@
         r.dataset.state = 'past';
         if (pastLabel) [].forEach.call(r.querySelectorAll('[data-state-label]'), function (l) { l.textContent = pastLabel.textContent.trim(); });
       }
-      r.classList.remove('is-featured');
+      r.classList.remove('is-featured', 'is-next');
     });
     var next = rows.filter(function (r) { return r.dataset.state === 'published' || r.dataset.state === 'scheduled'; })[0];
-    if (next && !list.hasAttribute('data-plain')) next.classList.add('is-featured');
+    if (next) next.classList.add(list.hasAttribute('data-plain') ? 'is-next' : 'is-featured');
     tl.classList.add('tl-js');
     // The map above the timeline: a click on a city shows its events and its
     // note. Where there is a city menu, both show the same choice.
