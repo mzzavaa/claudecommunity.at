@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.43  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Speak page: the other picture of Linda at the microphone, and large beside
+  the title like on About and Projects.
+
 ## v8.42  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Projects page: the picture at the top is three guests laughing in a
