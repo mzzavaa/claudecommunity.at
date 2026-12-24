@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v8.37  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- The January event is called "Claude Code Meetup". Its address has the new
+  name; the old address forwards.
+- January: both speakers are set. The progress circle says so, and that only
+  publishing on Luma is missing. The second talk reads "The speaker is set."
+
 ## v8.36  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Projects page: a large picture beside the title, one sentence on why it

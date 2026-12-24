@@ -67,7 +67,7 @@ facts:
     text: "Linda Mohamed and Daniel Baumgartner"
   - icon: "calendar"
     label: "Next event"
-    text: "[Meetup on January 21, 2027](/vienna-2-claude-meetup-hosted-at-raiffeisen-bank-international/)"
+    text: "[Meetup on January 21, 2027](/vienna-2-claude-code-meetup-hosted-at-raiffeisen-bank-international/)"
 
 voices:
   heading: "What the community said"
