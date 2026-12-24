@@ -1,5 +1,13 @@
 # claudecommunity.at
 
+## v8.34  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Map, on every page: a planned city has a hollow dashed dot, a lighter name
+  and a dashed button. Hovering or focusing a city shows a small box with its
+  state and the plan.
+- City filter: a label "Filter the events by city", a filled "All of Austria"
+  button to start from, and buttons that lift on hover.
+
 ## v8.33  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Ambassadors: the group picture in the header is gone.

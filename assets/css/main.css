@@ -2237,3 +2237,36 @@ picture:has(> .avatar) { flex: none; display: block; }
   .site-nav ul:not(.lang-switch) .nav-sub a { display: flex; padding: 7px 0 7px 14px; font-size: 0.95rem; color: var(--muted); }
   .site-nav .nav-sub li:first-child { display: none; }
 }
+
+/* Map: a planned city is clearly not fixed yet: a hollow dashed dot, a lighter
+   name and a dashed city button. Hover or focus shows the details. */
+.amap-stage { position: relative; }
+.amap-dot.is-planned .amap-pt { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2.5 2.5; }
+.amap-dot.is-planned text { opacity: 0.6; font-style: italic; }
+.amap-dot.is-planned .amap-lead { opacity: 0.45; stroke-dasharray: 2 3; }
+.amap-land.is-planned { fill: color-mix(in srgb, var(--muted) 13%, transparent); }
+.amap-dot.is-planned.is-selected .amap-pt { fill: var(--muted); stroke: var(--fg); stroke-dasharray: 3 3; }
+.amap-dot.is-planned.is-selected text { opacity: 1; }
+.is-planned > .amap-key { background: transparent; border: 1.5px dashed var(--muted); box-sizing: border-box; }
+.amap-tip { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 16px)); width: max-content; max-width: 230px; padding: 10px 12px; border-radius: 10px; background: var(--fg); color: var(--bg); font-size: 0.85rem; line-height: 1.35; box-shadow: 0 8px 24px rgba(20, 20, 19, 0.25); pointer-events: none; }
+.amap-tip[hidden] { display: none; }
+.amap-tip-left { transform: translate(-14px, calc(-100% - 16px)); }
+.amap-tip-right { transform: translate(calc(-100% + 14px), calc(-100% - 16px)); }
+.amap-tip strong { font-size: 0.95rem; }
+.amap-tip-state { margin-left: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+.amap-tip.is-active .amap-tip-state { color: var(--terracotta); opacity: 1; }
+.amap-tip-text { display: block; margin-top: 3px; }
+
+/* The city buttons read as buttons: a label that says what they do, a filled
+   "All of Austria" to start from, a lift on hover. */
+.amap-filter-label { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: 700; font-size: 0.95rem; }
+.amap-filter-label .icon { width: 18px; height: 18px; color: var(--terracotta); }
+.amap-cities a { border-width: 1.5px; border-color: var(--muted); cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease; box-shadow: 0 1px 0 rgba(20, 20, 19, 0.12); }
+.amap-cities a:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(20, 20, 19, 0.16); border-color: var(--fg); background: var(--hover-tint); }
+.amap-cities a.is-selected:hover { background: var(--btn-bg); }
+.amap-cities a.is-planned { border-style: dashed; color: var(--muted); }
+.amap-cities a.is-planned.is-selected { color: var(--btn-fg); border-style: solid; }
+.amap-cities a.is-selected .amap-key { border-color: currentColor; }
+.amap-tip-below { transform: translate(-50%, 18px); }
+.amap-tip-below.amap-tip-right { transform: translate(calc(-100% + 14px), 18px); }
+.amap-tip-below.amap-tip-left { transform: translate(-14px, 18px); }

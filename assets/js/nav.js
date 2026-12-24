@@ -22,3 +22,17 @@
     }
   });
 })();
+
+// The map of Austria: hovering or focusing a dot or a city name shows what is
+// known about that city (layouts/_partials/austria-map.html).
+(function () {
+  [].forEach.call(document.querySelectorAll('[data-city-map]'), function (map) {
+    var show = function (slug) {
+      [].forEach.call(map.querySelectorAll('[data-city-tip]'), function (t) { t.hidden = t.dataset.cityTip !== slug; });
+    };
+    var over = function (e) { var a = e.target.closest('[data-city]'); if (a && a.dataset.city) show(a.dataset.city); };
+    var out = function (e) { if (e.target.closest('[data-city]')) show(''); };
+    map.addEventListener('mouseover', over); map.addEventListener('focusin', over);
+    map.addEventListener('mouseout', out); map.addEventListener('focusout', out);
+  });
+})();
