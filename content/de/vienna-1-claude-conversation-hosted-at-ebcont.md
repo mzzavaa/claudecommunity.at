@@ -27,7 +27,7 @@ card:
 kicker: "Wien #1 · Conversation · Dienstag, 22. Dezember 2026"
 lead: "Das erste Event der Claude Community in Wien war eine Conversation. Keine Vorträge, keine Bühne: die Menschen, die in dieser Stadt mit Claude arbeiten, in einem Raum."
 
-hero_pictures: ["524", "610", "454"]
+hero_pictures: ["646", "610", "502"]
 recap:
   heading: "Danke"
   text: "An alle, die gekommen sind, in den Gruppen mitgemacht und erzählt haben, wie sie mit Claude arbeiten. Und an die Menschen, die den Abend möglich gemacht haben:"
@@ -49,7 +49,8 @@ recap:
       text: "[Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) und [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) für die Gastfreundschaft, Rene auch für die Unterstützung beim Catering und dafür, dass er sich den ganzen Abend um alles rundherum gekümmert hat, [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) für die Moderation der Gruppe der Engineers und alle anderen von EBCONT, die geholfen haben."
 
 pictures:
-  feature: ["434", "539", "610", "436", "543", "562", "596", "524", "581"]
+  flow: true
+  feature: ["524", "622", "644", "436", "543", "562", "596", "434", "581"]
   heading: "Fotos"
   text: "Fotos des Abends. Klicken Sie auf eines, um es groß zu sehen."
   use_heading: "Sie dürfen diese Fotos verwenden"
@@ -59,18 +60,18 @@ pictures:
   more: "Alle Fotos zeigen"
 
 support:
-  - icon: "camera"
-    label: "Fotos von"
-    name: "Dmytro Hlotenko"
-    url: "https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/"
-    text: "Nutzen und ihn nennen."
-  - icon: "speech"
-    label: "Discord von"
-    name: "Shakira Mohamed"
-    url: "https://www.linkedin.com/in/shakira-mohamed-1ab108260/"
-    text: "Gewünscht."
-    page: "discord_path"
-    page_label: "Beitreten"
+  heading: "Danke an unsere Freiwilligen"
+  items:
+    - icon: "camera"
+      name: "Dmytro Hlotenko"
+      url: "https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/"
+      text: "für alle Fotos"
+    - icon: "speech"
+      name: "Shakira Mohamed"
+      url: "https://www.linkedin.com/in/shakira-mohamed-1ab108260/"
+      text: "für unseren Discord."
+      page: "discord_path"
+      page_label: "Beitreten"
 
 facts:
   - icon: "calendar"
@@ -156,7 +157,7 @@ voices:
 
 outcome:
   heading: "Was dabei herausgekommen ist"
-  text: "42 Personen haben eingecheckt, rund 10 weitere kamen spontan ohne Anmeldung dazu. Die letzte Runde war ein Open Mic: Wer wollte, erzählte, woran er oder sie arbeitet, wo Unterstützung fehlt, oder stellte eine Frage, und der Raum antwortete. Der Rest stammt vom Abend und aus den Anmeldungen. Ohne Namen."
+  text: "42 Personen haben eingecheckt, rund 10 weitere kamen spontan dazu. Das hat uns der Raum gesagt, ohne Namen."
   blocks:
     - heading: "Vorträge, für die Sie kommen würden"
       text: "Aus den eingereichten Vorträgen jene, die der Raum am häufigsten gewählt hat. Titel auf Englisch."
@@ -180,8 +181,7 @@ outcome:
         - { label: "Was ist neu", value: 10 }
         - { label: "Einstieg oder Allgemeines", value: 7 }
   topics:
-    heading: "Worüber wir gesprochen haben"
-    text: "Die Gruppen haben in jeder Runde gewechselt, deshalb gehört das dem ganzen Raum und nicht einer Gruppe. Es kommt aus unseren Notizen, den Zusammenfassungen und den Anmeldungen."
+    heading: "Außerdem haben wir gesprochen über"
     items:
       - "Mit mehreren Agenten arbeiten"
       - "Täglicher Workflow und Kontext"
@@ -193,6 +193,7 @@ outcome:
       - "Der Einstieg"
   wishes:
     heading: "Was Sie sich noch gewünscht haben"
+    sub: "Aus den Gruppen und dem Open Mic."
     items:
       - { icon: "speech", text: "Eine Community auf Discord.", done: true }
       - { icon: "bulb", text: "Wie bekommt man Expertise?" }
@@ -220,6 +221,8 @@ slides:
 
 next:
   heading: "Wie es weitergeht"
-  text: "Am 21. Jänner findet das erste Meetup statt, mit zwei Vorträgen über Claude Code im Unternehmensmaßstab. Im Februar folgt ein Hands-on-Workshop. Alles danach entsteht aus diesem Abend."
-  label: "Events auf Luma"
+  events: ["/vienna-2-claude-code-meetup-hosted-at-raiffeisen-bank-international", "/vienna-3-claude-workshop"]
+  label: "Zum Event"
+  open_talk: "Zweiter Vortrag"
+  then: "Danach:"
 ---

@@ -1,5 +1,6 @@
-{{- /* What came out of an event: bars, topics and wishes (front matter `outcome`).
-     Pass the outcome dict. */}}
+{{- /* What came out of an event (front matter `outcome`), compact: the
+     blocks and the wishes as short lists in columns, what we talked about as
+     one line. Pass the outcome dict. */}}
 {{- with . }}
 <section id="outcome" class="section" aria-labelledby="outcome-title">
   <div class="container">
@@ -7,37 +8,41 @@
       <h2 id="outcome-title">{{ .heading }}</h2>
       <p class="lead">{{ .text }}</p>
     </div>
-    <div class="outcome-grid">
+    <div class="outcome-cols">
       {{- range .blocks }}
       {{- $max := .max }}{{ $plain := .plain }}
       <div class="outcome">
         <h3>{{ .heading }}</h3>
-        <p>{{ .text }}</p>
-        <ol class="bars">
+        <p class="outcome-sub">{{ .text }}</p>
+        {{- if $plain }}
+        <ol class="rank">
           {{- range .bars }}
-          <li><span class="bar-label">{{ .label }}</span><span class="bar-row"><span class="bar" style="width: {{ div (mul (float .value) 88) $max }}%"></span>{{ if not $plain }}<strong>{{ .value }}</strong>{{ end }}</span></li>
+          <li>{{ .label }}</li>
           {{- end }}
         </ol>
+        {{- else }}
+        <ul class="tally">
+          {{- range .bars }}
+          <li><span>{{ .label }}</span><strong>{{ .value }}</strong><i style="width: {{ div (mul (float .value) 100) $max }}%"></i></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+      {{- end }}
+      {{- with .wishes }}
+      <div class="outcome">
+        <h3>{{ .heading }}</h3>
+        {{- with .sub }}<p class="outcome-sub">{{ . }}</p>{{ end }}
+        <ul class="wish-list">
+          {{- range .items }}
+          <li>{{ partial "icon.html" .icon }}<span>{{ .text }}{{ with .done }}{{ with site.GetPage (i18n "discord_path") }} <a href="{{ .RelPermalink }}">{{ i18n "wish_done" }}</a>{{ end }}{{ end }}</span></li>
+          {{- end }}
+        </ul>
       </div>
       {{- end }}
     </div>
     {{- with .topics }}
-    <h3 class="wishes-title">{{ .heading }}</h3>
-    <p class="prose">{{ .text }}</p>
-    <ul class="wishes">
-      {{- range .items }}
-      <li><span>{{ . }}</span></li>
-      {{- end }}
-    </ul>
-    {{- end }}
-    {{- with .wishes }}
-    <h3 class="wishes-title">{{ .heading }}</h3>
-    <ul class="wishes">
-      {{- range .items }}
-      <li{{ if .done }} class="wish-done"{{ end }}>{{ partial "icon.html" .icon }}<span>{{ .text }}{{ with .done }}{{ with site.GetPage (i18n "discord_path") }} <a href="{{ .RelPermalink }}">{{ i18n "wish_done" }}</a>{{ end }}{{ end }}</span></li>
-      {{- end }}
-    </ul>
-    <p class="wishes-note">{{ .note }}</p>
+    <p class="outcome-also"><strong>{{ .heading }}:</strong> {{ delimit .items ", " }}.</p>
     {{- end }}
   </div>
 </section>

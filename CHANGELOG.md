@@ -1,5 +1,17 @@
 # claudecommunity.at
 
+## v8.40  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Recap of the first Conversation: three pictures of people laughing at the
+  top, and no picture is shown twice. The gallery goes on right under them,
+  without a headline.
+- The thank you to the volunteers is one soft box under the facts instead of
+  two terracotta blocks.
+- "What came out of it" is three columns of short lists and comes before the
+  slides. The slides are at the very end.
+- "What happens next" is the January meetup across the full width: plate,
+  date, host, Florian Motlik with his talk, and the workshop in one line.
+
 ## v8.39  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Start page: "Three ways to take part" and "Stay in touch" are gone. They
