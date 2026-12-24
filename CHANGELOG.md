@@ -1,5 +1,19 @@
 # claudecommunity.at
 
+## v8.41  ·  December 24, 2026
+Source: Linda, December 24, 2026. Research: Anthropic's pages, checked the same day.
+- The Claude model family: Opus 5.6 and Sonnet 5.6 (December 21) are the
+  current models, with knowledge cutoffs, fast mode and batch prices, what
+  changed with them, the Claude Code default per plan, Sonnet 4.5 retired and
+  Opus 4.5 next. Fable 5.1 is dated September 15 as in its announcement. A new
+  last section says how the page is checked and what is still open.
+- What Claude does on this site: how the work is done since December, which
+  model did how many changes, what was built in December, what Claude gets
+  wrong, and where the numbers come from.
+- Record: the commits of v8.37 to v8.40 name Claude Opus 5.6, but Claude
+  Fable 5.2 wrote them. From this version on the commit names the model that
+  is running.
+
 ## v8.40  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Recap of the first Conversation: three pictures of people laughing at the
