@@ -1662,7 +1662,7 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .research h3, .research p { margin: 0 0 10px; }
 .research ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .wishes { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-.wishes li { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; }
+.wishes li { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; }
 .wishes .icon { width: 20px; height: 20px; }
 .wishes-note { margin: 20px 0 0; }
 .host-cta { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 56px; align-items: start; }
@@ -1814,7 +1814,7 @@ h2 + .organizer-row { border-top: 0; padding-top: 12px; }
 .event-hero-past .event-facts-box li > .icon { margin-top: 0; }
 
 /* Thank you on a past event: one short line per person. */
-.thanks-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); }
+.thanks-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); }
 .thanks-list li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .thanks-list li:last-child { grid-column: 1 / -1; }
 .thanks-list .icon { width: 22px; height: 22px; color: var(--terracotta); margin-top: 3px; }

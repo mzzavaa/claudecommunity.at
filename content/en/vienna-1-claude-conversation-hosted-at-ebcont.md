@@ -32,18 +32,21 @@ recap:
   heading: "Thank you"
   text: "To everyone who came, joined a group and shared how they work with Claude. And to the people who made the evening happen:"
   thanks:
+    - icon: "megaphone"
+      title: "[Linda Mohamed](https://www.linkedin.com/in/linda-mohamed/)"
+      text: "Claude Community Ambassador. Initiating and organizing the evening."
+    - icon: "people"
+      title: "[Daniel Baumgartner](https://www.linkedin.com/in/daniel-baumgartner-at-vie/)"
+      text: "Co-organizing the evening and moderating a group."
     - icon: "camera"
       title: "[Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)"
       text: "All pictures of the evening."
     - icon: "tag"
       title: "[Shakira Mohamed](https://www.linkedin.com/in/shakira-mohamed-1ab108260/)"
       text: "Check-in, name tags and moderating the group of the students."
-    - icon: "people"
-      title: "[Daniel Baumgartner](https://www.linkedin.com/in/daniel-baumgartner-at-vie/)"
-      text: "Co-organizing the evening and moderating a group."
     - icon: "building"
       title: "EBCONT"
-      text: "[Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) and [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) for hosting us, Rene for the catering, [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) for moderating the group of the engineers, and everyone else from EBCONT who helped."
+      text: "[Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) and [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) for hosting us, Rene also for supporting us with the catering and looking after everything around it all evening, [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) for moderating the group of the engineers, and everyone else from EBCONT who helped."
 
 pictures:
   feature: ["434", "539", "610", "436", "543", "562", "596", "524", "581"]
@@ -175,6 +178,9 @@ outcome:
       - { icon: "flag", text: "Focused events" }
       - { icon: "people", text: "Small groups" }
       - { icon: "share", text: "Connect with others" }
+      - { icon: "star", text: "Events around new models" }
+      - { icon: "tools", text: "Hands-on with new models and new features" }
+      - { icon: "pair", text: "Solving real-world problems in groups, business and tech people in one room, in focused tracks" }
     note: "There were more wishes. We will work them into the upcoming events."
 
 format_link:
