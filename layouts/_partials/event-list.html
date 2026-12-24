@@ -9,7 +9,7 @@
 {{- $rows := sort .pages "Params.card.date" }}
 {{- $s := newScratch }}{{ $s.Set "feat" "" }}
 {{- $cities := slice }}{{ $formats := slice }}
-{{- range slice "published" "scheduled" "planned" "past" }}{{ $s.Set . 0 }}{{ end }}
+{{- range slice "published" "scheduled" "planned" "idea" "past" }}{{ $s.Set . 0 }}{{ end }}
 {{- range $rows }}
 {{- $st := partial "event-state.html" . }}{{ $s.Add $st 1 }}
 {{- $cities = $cities | append .Params.card.city }}{{ $formats = $formats | append .Params.card.format }}
@@ -36,7 +36,7 @@
   </div>
   <div class="tl-tabs" role="group" aria-label="{{ i18n "filter_state" }}" hidden>
     <button type="button" data-state="" aria-pressed="true">{{ i18n "events_all_tab" }} <span>{{ len $rows }}</span></button>
-    {{- range slice "published" "scheduled" "planned" "past" }}
+    {{- range slice "published" "scheduled" "planned" "idea" "past" }}
     <button type="button" data-state="{{ . }}" aria-pressed="false"{{ if not ($s.Get .) }} hidden{{ end }}>{{ i18n (printf "state_%s" .) }} <span>{{ $s.Get . }}</span></button>
     {{- end }}
   </div>
@@ -56,7 +56,7 @@
         {{- end }}
       </p>
       {{- $pos := 0 }}{{ range $i, $e := sort (where site.RegularPages "Layout" "event") "Params.card.date" }}{{ if eq $e.File.UniqueID $page.File.UniqueID }}{{ $pos = add $i 1 }}{{ end }}{{ end }}
-      <div class="tl-dot"><span class="tl-num">{{ if $.local }}{{ $c.number }}{{ else }}{{ $pos }}{{ end }}</span></div>
+      <div class="tl-dot"><span class="tl-num">{{ if $c.idea }}{{ else if $.local }}{{ $c.number }}{{ else }}{{ $pos }}{{ end }}</span></div>
       <div class="tl-main">
         <div class="tl-thumb">
           {{- if $c.image }}
@@ -69,7 +69,7 @@
         </div>
         <div class="tl-body">
           <div class="tl-label"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span>{{ partial "when.html" . }}</div>
-          <h3><a href="{{ $c.url | default .RelPermalink }}"{{ if $c.url }} target="_blank"{{ end }}>{{ strings.TrimSpace (replace (index (split .Title ", ") 0) (i18n (printf "city_%s" $c.city)) "") }}</a></h3>
+          <h3><a href="{{ $c.url | default .RelPermalink }}"{{ if and $c.url (hasPrefix $c.url "http") }} target="_blank"{{ end }}>{{ with $c.title }}{{ . }}{{ else }}{{ strings.TrimSpace (replace (index (split $page.Title ", ") 0) (i18n (printf "city_%s" $c.city)) "") }}{{ end }}</a></h3>
           {{ with $c.host }}<p class="tl-host">{{ i18n "hosted_at" }} {{ . }}</p>{{ end }}
           {{- with $c.thumbs }}
           <ul class="tl-pics">
@@ -81,11 +81,12 @@
           {{- end }}
           <p class="tl-status">{{ $c.status }}</p>
         </div>
-        <p class="tl-meta">{{ i18n (printf "city_%s" $c.city) }} #{{ $c.number }}</p>
+        <p class="tl-meta">{{ partial "progress.html" $st }}{{ i18n (printf "city_%s" $c.city) }}{{ with $c.number }} #{{ . }}{{ end }}</p>
         <p class="tl-right"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span> →</p>
       </div>
     </li>
     {{- end }}
   </ol>
+  <template data-prog-past>{{ partial "progress.html" "past" }}</template>
   <p class="event-none" role="status"{{ if .pages }} hidden{{ end }}>{{ .none }}</p>
 </div>

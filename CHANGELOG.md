@@ -1,5 +1,14 @@
 # claudecommunity.at
 
+## v8.35  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Events timeline: Linz (House of Claude, March 2027) and Graz (Build Day, May
+  2027) are planned rows, Hartberg and Pinkafeld are rows marked "Idea". Each
+  has its plate, made with the kit generator.
+- A circle of four quarters in every row shows how far the event is: idea, in
+  planning, date and host fixed, registration open. Hover or focus shows where
+  it stands, what is next and how to help.
+
 ## v8.34  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Map, on every page: a planned city has a hollow dashed dot, a lighter name

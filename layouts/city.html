@@ -43,7 +43,7 @@
 
 <section class="section section-tint" aria-labelledby="city-events-title">
   <div class="container">
-    {{- if $events }}
+    {{- if and $events (eq $city.state "active") }}
     <h2 id="city-events-title" class="section-head">{{ i18n "city_events" (dict "City" $name) }}</h2>
     {{- partial "event-list.html" (dict "pages" $events "formats" false "plain" true "local" true "none" "") }}
     {{- else }}

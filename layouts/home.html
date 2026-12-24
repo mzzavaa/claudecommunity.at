@@ -23,14 +23,14 @@
         {{- range sort (where site.RegularPages "Layout" "event") "Params.card.date" }}
         {{- $c := .Params.card }}
         {{- $end := $c.end | default (printf "%sT23:59:59+01:00" $c.date) }}
-        {{- if or $c.month (gt (time.AsTime $end) now) }}
+        {{- if and (not $c.idea) (or $c.month (gt (time.AsTime $end) now)) }}
         <article class="next-event"{{ with $c.end }} data-event-end="{{ . }}"{{ end }}{{ if $shown }} hidden{{ end }}>
           {{- partial "when.html" . }}
-          <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <h2><a href="{{ $c.url | default .RelPermalink }}">{{ .Title }}</a></h2>
           <p class="next-event-line">{{ partial "icon.html" "calendar" }}<span>{{ $c.when }}{{ with $c.start }}, {{ (time.AsTime .).Format "15:04" }}{{ end }}</span></p>
           <p class="next-event-line">{{ partial "icon.html" "pin" }}<span>{{ $c.where }}</span></p>
           <p class="button-row">
-            <a class="button button-accent" href="{{ .RelPermalink }}">{{ i18n "event_details" }}</a>
+            <a class="button button-accent" href="{{ $c.url | default .RelPermalink }}">{{ i18n "event_details" }}</a>
             {{- with site.GetPage (i18n "events_path") }}
             <a class="button button-outline-light" href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a>
             {{- end }}

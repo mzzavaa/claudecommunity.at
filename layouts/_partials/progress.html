@@ -1,0 +1,16 @@
+{{- /* How far an event is, as a circle of four quarters (outline only):
+     1 idea, 2 in planning, 3 date and host fixed, 4 registration open.
+     Hover or focus shows where it stands, what is next and how to help.
+     Call: partial "progress.html" "planned". Texts: i18n prog_*. */}}
+{{- $st := . }}{{ $n := index (dict "idea" 1 "planned" 2 "scheduled" 3 "published" 4 "past" 4) $st }}
+<span class="tl-prog is-{{ $st }}" data-step="{{ $n }}" tabindex="0">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="q q1" d="M13.72 3.17A9 9 0 0 1 20.83 10.28"/><path class="q q2" d="M20.83 13.72A9 9 0 0 1 13.72 20.83"/><path class="q q3" d="M10.28 20.83A9 9 0 0 1 3.17 13.72"/><path class="q q4" d="M3.17 10.28A9 9 0 0 1 10.28 3.17"/></svg>
+  <span class="tl-prog-tip" role="tooltip">
+    <strong>{{ if eq $st "past" }}{{ i18n "prog_past_title" }}{{ else }}{{ i18n "prog_step" (dict "N" $n) }} · {{ i18n (printf "prog_%s_title" $st) }}{{ end }}</strong>
+    <span>{{ i18n (printf "prog_%s_now" $st) }}</span>
+    {{- if ne $st "past" }}
+    <span><b>{{ i18n "prog_next" }}</b> {{ i18n (printf "prog_%s_next" $st) }}</span>
+    <span><b>{{ i18n "prog_help" }}</b> {{ i18n (printf "prog_%s_help" $st) }}</span>
+    {{- end }}
+  </span>
+</span>
