@@ -1,5 +1,6 @@
 {{- /* How far an event is, as a circle of four quarters (outline only):
      1 idea, 2 format and month, 3 date and host, 4 registration open.
+     An event that is over gets a full circle with a check mark.
      Hover or focus shows the four steps as a short checklist, the next one
      marked, and one short line on how to help. No sentences.
      Call: partial "progress.html" "planned", or with a dict (state, over) where
@@ -7,7 +8,11 @@
      hint: another last line). Texts: i18n prog_*. */}}
 {{- $st := . }}{{ $o := dict }}{{ if reflect.IsMap . }}{{ $st = .state }}{{ with .over }}{{ $o = . }}{{ end }}{{ end }}{{ $n := index (dict "idea" 1 "planned" 2 "scheduled" 3 "published" 4 "past" 4) $st }}
 <span class="tl-prog is-{{ $st }}" data-step="{{ $n }}" tabindex="0">
+  {{- if eq $st "past" }}
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="done-disc" cx="12" cy="12" r="10"/><path class="done-check" d="m7.6 12.4 3 3 5.8-6.2"/></svg>
+  {{- else }}
   <svg viewBox="0 0 24 24" aria-hidden="true"><path class="q q1" d="M13.72 3.17A9 9 0 0 1 20.83 10.28"/><path class="q q2" d="M20.83 13.72A9 9 0 0 1 13.72 20.83"/><path class="q q3" d="M10.28 20.83A9 9 0 0 1 3.17 13.72"/><path class="q q4" d="M3.17 10.28A9 9 0 0 1 10.28 3.17"/></svg>
+  {{- end }}
   <span class="tl-prog-tip" role="tooltip">
     {{- range $i := seq 4 }}
     {{- $label := index $o (printf "s%d" $i) | default (i18n (printf "prog_s%d" $i)) }}

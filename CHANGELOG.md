@@ -1,5 +1,12 @@
 # claudecommunity.at
 
+## v8.42  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Projects page: the picture at the top is three guests laughing in a
+  conversation.
+- An event that is over has a full circle with a check mark instead of four
+  quarters.
+
 ## v8.41  ·  December 24, 2026
 Source: Linda, December 24, 2026. Research: Anthropic's pages, checked the same day.
 - The Claude model family: Opus 5.6 and Sonnet 5.6 (December 21) are the
