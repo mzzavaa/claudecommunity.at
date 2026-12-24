@@ -69,21 +69,20 @@
       {{- end }}
     </ul>
     {{- end }}
-    {{- /* What volunteers gave the community (front matter `support`): one
-         color for all of it, wherever it shows up. */}}
+    {{- /* A thank you to the volunteers (front matter `support`): one soft
+         box under the facts, same columns as the facts. */}}
     {{- with $p.support }}
-    <ul class="gave">
-      {{- range . }}
-      <li>
-        {{ partial "icon.html" .icon }}
-        <div>
-          <h2>{{ .label }}</h2>
-          <p><a class="gave-name" href="{{ .url }}" target="_blank">{{ .name }}</a></p>
-          <p>{{ .text }}{{ $l := .page_label }}{{ with .page }}{{ with site.GetPage (i18n .) }} <a href="{{ .RelPermalink }}">{{ $l }}</a>{{ end }}{{ end }}</p>
-        </div>
-      </li>
-      {{- end }}
-    </ul>
+    <div class="vol">
+      <p class="vol-head">{{ partial "icon.html" "heart" }}<span>{{ .heading }}</span></p>
+      <ul class="vol-list">
+        {{- range .items }}
+        <li>
+          {{ partial "icon.html" .icon }}
+          <p><a class="vol-name" href="{{ .url }}" target="_blank">{{ .name }}</a><br>{{ .text }}{{ $l := .page_label }}{{ with .page }}{{ with site.GetPage (i18n .) }} <a href="{{ .RelPermalink }}">{{ $l }}</a>{{ end }}{{ end }}</p>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
     {{- end }}
     </div>
     {{- if and $past $p.hero_pictures }}
@@ -124,12 +123,17 @@
 {{- $pics := index hugo.Data.events (printf "%s-pictures" $key) }}
 {{- $by := $pics.photographer }}
 {{- $lang := $.Language.Lang }}
-<section id="pictures" class="section section-tint" aria-labelledby="pictures-title">
+{{- /* `flow: true` continues the pictures of the hero: no headline, the same
+     gap as between the pictures above. The hero pictures are not shown twice. */}}
+{{- $heroPics := $p.hero_pictures | default slice }}
+<section id="pictures" class="section section-tint{{ if .flow }} pictures-flow{{ end }}" aria-label="{{ .heading }}">
   <div class="container">
+    {{- if not .flow }}
     <div class="section-head prose">
       <h2 id="pictures-title">{{ .heading }}</h2>
       <p class="lead">{{ .text }}</p>
     </div>
+    {{- end }}
     {{- if not $p.support }}
     <div class="picture-use">
       <span class="icon-badge">{{ partial "icon.html" "camera" }}</span>
@@ -161,7 +165,7 @@
       {{- end }}
       {{- $t := newScratch }}{{ $t.Set "i" 0 }}
       {{- range $pics.pictures }}
-      {{- if not (in $feature .n) }}
+      {{- if not (or (in $feature .n) (in $heroPics .n)) }}
       {{- $size := "g-s" }}
       {{- if .top }}{{ $size = cond (eq (mod ($t.Get "i") 6) 0) "g-l" "g-m" }}{{ $t.Add "i" 1 }}{{ end }}
       {{- $thumb := printf "%s/pictures/%s.webp" $base .n | relURL }}{{ $full := printf "%s/pictures/%s.jpg" $base .n | relURL }}
@@ -299,62 +303,56 @@
 </section>
 {{- end }}
 
-{{- /* Slides --------------------------------------------------------------- */}}
-{{- with $p.slides }}
-{{- $hold := $data.hold | default slice }}
-{{- $shown := 0 }}
-{{- range $i, $alt := $data.slides }}{{ if not (in $hold (add $i 1)) }}{{ $shown = add $shown 1 }}{{ end }}{{ end }}
-<section id="slides" class="section section-tint" aria-labelledby="slides-title">
+{{- /* What came out of it (front matter `outcome`). */}}
+{{- partial "outcome.html" $p.outcome }}
+
+{{- /* What happens next. With `next.events` (page paths): the next event in
+     full width with its plate, date, host and talks, and one line for the
+     event after it. Without: the older two cards further down. */}}
+{{- with $p.next }}
+{{- if .events }}
+{{- $nx := . }}
+<section id="next" class="section section-tint next-up" aria-labelledby="next-title">
   <div class="container">
-    <div class="section-head prose">
-      <h2 id="slides-title">{{ .heading }}</h2>
-      <p class="lead">{{ .text }}</p>
-    </div>
-    <div class="slides" data-slides>
-      <ol class="slides-track" tabindex="0" aria-label="{{ .heading }}">
-        {{- $n := 0 }}
-        {{- range $i, $alt := $data.slides }}
-        {{- $num := add $i 1 }}
-        {{- if not (in $hold $num) }}
-        {{- $n = add $n 1 }}
-        <li id="slide-{{ $num }}">
-          <img src="{{ printf "%s/slides/%02d.webp" $base $num | relURL }}" width="1600" height="900" lang="en"
-            alt="{{ i18n "slide" }} {{ $num }}: {{ $alt }}"{{ if gt $n 1 }} loading="lazy"{{ end }} decoding="async">
+    <h2 id="next-title" class="section-head">{{ .heading }}</h2>
+    {{- range $i, $path := .events }}
+    {{- with site.GetPage $path }}
+    {{- $c := .Params.card }}
+    {{- $name := index (split .Params.kicker " · ") 1 }}
+    {{- if eq $i 0 }}
+    <article class="next-card">
+      <a class="next-plate" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "plate.html" (dict "slug" $c.plate "alt" "" "sizes" "180px") }}</a>
+      <div class="next-main">
+        <p class="kicker">{{ i18n (printf "city_%s" $c.city) }} #{{ $c.number }} · {{ $c.when }}</p>
+        <h3><a href="{{ .RelPermalink }}">{{ $name }}</a></h3>
+        {{- with $c.host }}<p class="next-host">{{ i18n "hosted_at" }} {{ . }}</p>{{ end }}
+        <p class="button-row"><a class="button button-primary" href="{{ .RelPermalink }}">{{ $nx.label }}</a></p>
+      </div>
+      {{- with .Params.talks }}
+      <ul class="next-talks">
+        {{- range .items }}
+        <li>
+          {{- with .speaker }}
+          {{- partial "avatar.html" (dict "person" (dict "name" .name "photo" .photo) "size" 56) }}
+          {{- else }}
+          <span class="avatar avatar-initials next-open" style="width:56px;height:56px" aria-hidden="true">?</span>
+          {{- end }}
+          <p>{{ with .speaker }}<strong>{{ .name }}</strong>{{ else }}<strong>{{ $nx.open_talk }}</strong>{{ end }}<span>{{ if .speaker }}{{ .title }}{{ else }}{{ .text }}{{ end }}</span></p>
         </li>
         {{- end }}
-        {{- end }}
-      </ol>
-      <div class="slides-bar" hidden>
-        <button class="button button-secondary slides-prev" type="button">{{ i18n "slides_prev" }}</button>
-        <span class="slides-count" aria-live="polite"><span data-slides-current>1</span> / {{ $shown }}</span>
-        <button class="button button-secondary slides-next" type="button">{{ i18n "slides_next" }}</button>
-        <button class="button button-secondary slides-full" type="button" hidden>{{ i18n "slides_full" }}</button>
-      </div>
-    </div>
-    {{- with .open_label }}
-    <p class="tool-link slides-open"><a href="{{ printf "%s/%s" $base $data.deck | relURL }}" target="_blank">{{ . }}</a></p>
+      </ul>
+      {{- end }}
+    </article>
+    {{- else }}
+    <p class="next-then"><a href="{{ .RelPermalink }}"><span class="next-then-plate">{{ partial "plate.html" (dict "slug" $c.plate "alt" "" "sizes" "44px") }}</span><span><strong>{{ $nx.then }}</strong> {{ $name }}, {{ $c.when }}</span>{{ partial "icon.html" "chevron" }}</a></p>
     {{- end }}
-    {{- range .notes }}
-    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
     {{- end }}
   </div>
 </section>
+{{- end }}
 {{- end }}
 
-{{- /* What came out of it (front matter `outcome`), then the way to the format page. */}}
-{{- partial "outcome.html" $p.outcome }}
-{{- with $p.format_link }}
-{{- $f := site.GetPage .page }}
-<section class="section section-tight" aria-labelledby="format-link-title">
-  <div class="container">
-    <div class="prose">
-      <h2 id="format-link-title">{{ .heading }}</h2>
-      <p class="lead">{{ .text }}</p>
-      <p class="button-row"><a class="button button-primary" href="{{ $f.RelPermalink }}">{{ .label }}</a><a class="button button-secondary" href="{{ $f.RelPermalink }}#resources">{{ i18n "handouts" }}</a></p>
-    </div>
-  </div>
-</section>
-{{- end }}
 
 {{- /* The post about the evening, with its slides (front matter `voices.posts`). */}}
 {{- with $p.voices }}
@@ -411,6 +409,7 @@
 {{- if $past }}{{ partial "inline/event-hosts.html" . }}{{ end }}
 
 {{- /* After the evening, and what comes next -------------------------------- */}}
+{{- if not (and $p.next $p.next.events) }}
 <section class="section section-ink" aria-labelledby="next-title">
   <div class="container">
     <div class="card-grid">
@@ -433,6 +432,63 @@
     {{- end }}
   </div>
 </section>
+{{- end }}
+
+{{- /* The way to the format page, and the slides at the very end. */}}
+{{- with $p.format_link }}
+{{- $f := site.GetPage .page }}
+<section class="section section-tight" aria-labelledby="format-link-title">
+  <div class="container">
+    <div class="prose">
+      <h2 id="format-link-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+      <p class="button-row"><a class="button button-primary" href="{{ $f.RelPermalink }}">{{ .label }}</a><a class="button button-secondary" href="{{ $f.RelPermalink }}#resources">{{ i18n "handouts" }}</a></p>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+{{- /* Slides --------------------------------------------------------------- */}}
+{{- with $p.slides }}
+{{- $hold := $data.hold | default slice }}
+{{- $shown := 0 }}
+{{- range $i, $alt := $data.slides }}{{ if not (in $hold (add $i 1)) }}{{ $shown = add $shown 1 }}{{ end }}{{ end }}
+<section id="slides" class="section section-tint" aria-labelledby="slides-title">
+  <div class="container">
+    <div class="section-head prose">
+      <h2 id="slides-title">{{ .heading }}</h2>
+      <p class="lead">{{ .text }}</p>
+    </div>
+    <div class="slides" data-slides>
+      <ol class="slides-track" tabindex="0" aria-label="{{ .heading }}">
+        {{- $n := 0 }}
+        {{- range $i, $alt := $data.slides }}
+        {{- $num := add $i 1 }}
+        {{- if not (in $hold $num) }}
+        {{- $n = add $n 1 }}
+        <li id="slide-{{ $num }}">
+          <img src="{{ printf "%s/slides/%02d.webp" $base $num | relURL }}" width="1600" height="900" lang="en"
+            alt="{{ i18n "slide" }} {{ $num }}: {{ $alt }}"{{ if gt $n 1 }} loading="lazy"{{ end }} decoding="async">
+        </li>
+        {{- end }}
+        {{- end }}
+      </ol>
+      <div class="slides-bar" hidden>
+        <button class="button button-secondary slides-prev" type="button">{{ i18n "slides_prev" }}</button>
+        <span class="slides-count" aria-live="polite"><span data-slides-current>1</span> / {{ $shown }}</span>
+        <button class="button button-secondary slides-next" type="button">{{ i18n "slides_next" }}</button>
+        <button class="button button-secondary slides-full" type="button" hidden>{{ i18n "slides_full" }}</button>
+      </div>
+    </div>
+    {{- with .open_label }}
+    <p class="tool-link slides-open"><a href="{{ printf "%s/%s" $base $data.deck | relURL }}" target="_blank">{{ . }}</a></p>
+    {{- end }}
+    {{- range .notes }}
+    <p class="note prose">{{ . | markdownify }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
 
 {{- with resources.Get "js/event.js" | minify | fingerprint }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>

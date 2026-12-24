@@ -27,7 +27,7 @@ card:
 kicker: "Vienna #1 · Conversation · Tuesday, December 22, 2026"
 lead: "The first Claude Community event in Vienna was a Conversation. No talks, no stage: the people building with Claude in this city, in one room."
 
-hero_pictures: ["524", "610", "454"]
+hero_pictures: ["646", "610", "502"]
 recap:
   heading: "Thank you"
   text: "To everyone who came, joined a group and shared how they work with Claude. And to the people who made the evening happen:"
@@ -49,7 +49,8 @@ recap:
       text: "[Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) and [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) for hosting us, Rene also for supporting us with the catering and looking after everything around it all evening, [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) for moderating the group of the engineers, and everyone else from EBCONT who helped."
 
 pictures:
-  feature: ["434", "539", "610", "436", "543", "562", "596", "524", "581"]
+  flow: true
+  feature: ["524", "622", "644", "436", "543", "562", "596", "434", "581"]
   heading: "Pictures"
   text: "Pictures of the evening. Click one to see it large."
   use_heading: "You can use these pictures"
@@ -59,18 +60,18 @@ pictures:
   more: "Show all pictures"
 
 support:
-  - icon: "camera"
-    label: "Pictures by"
-    name: "Dmytro Hlotenko"
-    url: "https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/"
-    text: "Use them, mention him."
-  - icon: "speech"
-    label: "Discord by"
-    name: "Shakira Mohamed"
-    url: "https://www.linkedin.com/in/shakira-mohamed-1ab108260/"
-    text: "You asked for it."
-    page: "discord_path"
-    page_label: "Join"
+  heading: "Thank you to our volunteers"
+  items:
+    - icon: "camera"
+      name: "Dmytro Hlotenko"
+      url: "https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/"
+      text: "for all the pictures"
+    - icon: "speech"
+      name: "Shakira Mohamed"
+      url: "https://www.linkedin.com/in/shakira-mohamed-1ab108260/"
+      text: "for our Discord."
+      page: "discord_path"
+      page_label: "Join"
 
 facts:
   - icon: "calendar"
@@ -152,7 +153,7 @@ voices:
 
 outcome:
   heading: "What came out of it"
-  text: "42 people checked in and about 10 more walked in without a registration. The last round was an open mic: anyone could say what they are working on, where they need support, or ask a question, and the room answered. The rest is from the evening and from the registrations. No names."
+  text: "42 people checked in and about 10 more walked in. This is what the room told us, without names."
   blocks:
     - heading: "Talks you would come for"
       text: "From the submitted talks, the ones the room picked most often."
@@ -176,8 +177,7 @@ outcome:
         - { label: "What is new", value: 10 }
         - { label: "Getting started, or something general", value: 7 }
   topics:
-    heading: "What we talked about"
-    text: "The groups changed every round, so this belongs to the whole room and not to one group. It comes from our notes, the recaps and the registrations."
+    heading: "We also talked about"
     items:
       - "Working with several agents"
       - "Daily workflow and context"
@@ -189,6 +189,7 @@ outcome:
       - "Getting started"
   wishes:
     heading: "What else you wished for"
+    sub: "From the groups and the open mic."
     items:
       - { icon: "speech", text: "A Discord community.", done: true }
       - { icon: "bulb", text: "How do you get expertise?" }
@@ -216,6 +217,8 @@ slides:
 
 next:
   heading: "What happens next"
-  text: "On January 21 we hold the first meetup, with two talks on Claude Code at enterprise scale. February is a hands-on workshop. Everything after that comes out of this evening."
-  label: "Events on Luma"
+  events: ["/vienna-2-claude-code-meetup-hosted-at-raiffeisen-bank-international", "/vienna-3-claude-workshop"]
+  label: "See the event"
+  open_talk: "Second talk"
+  then: "After that:"
 ---
