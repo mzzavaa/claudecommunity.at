@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.29  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Events timeline: the event name has no city in it, because the city stands
+  beside it with its number ("Claude Meetup", "Vienna #2").
+
 ## v8.28  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Events timeline: on the start page the next event has the dark dot and its
