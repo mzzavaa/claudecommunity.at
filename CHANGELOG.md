@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.27  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Start page hero: the left side is wider (title, next event, cities), the
+  plate keeps its size in a narrower column.
+
 ## v8.26  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Start page is the page for Austria: the Austria plate in the hero, the six
