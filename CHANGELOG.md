@@ -1,5 +1,9 @@
 # claudecommunity.at
 
+## v8.33  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Ambassadors: the group picture in the header is gone.
+
 ## v8.32  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Header: "Events" opens a list of the six cities, each a link to its city
