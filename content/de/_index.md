@@ -69,6 +69,9 @@ flow:
       text: "Ein Abend mit Vorträgen, Fragen und Networking."
   evening_heading: "Der Abend"
   welcome: "Begrüßung"
+  open_end: "Open End"
+  legend_stage: "Auf der Bühne"
+  legend_free: "Zeit zum Reden"
   evening_link: "Der ganze Ablauf"
 
 community:

@@ -171,13 +171,16 @@
       {{- $n := len $segs }}
       <ol class="night-bar">
         {{- range $i, $it := $segs }}
-        <li class="night-seg night-{{ $it.kind }}{{ if eq (add $i 1) $n }} night-open{{ end }}" style="flex-grow: {{ $it.min }}">
+        {{- $last := eq (add $i 1) $n }}
+        <li class="night-seg night-{{ $it.kind }}{{ if $last }} night-open{{ end }}" style="flex-grow: {{ $it.min }}">
           <span class="night-time">{{ $it.start }}</span>
-          <span class="night-block">{{ partial "icon.html" $it.icon }}</span>
-          <span class="night-label">{{ $it.label }}</span>
+          <span class="night-icon">{{ partial "icon.html" $it.icon }}</span>
+          <span class="night-label">{{ if $last }}{{ index (split $it.label ", ") 0 }}{{ else }}{{ $it.label }}{{ end }}</span>
+          <span class="night-min">{{ if $last }}{{ $p.flow.open_end }}{{ else }}{{ $it.min }} min{{ end }}</span>
         </li>
         {{- end }}
       </ol>
+      <p class="night-legend"><span class="night-key night-key-stage"></span>{{ $p.flow.legend_stage }}<span class="night-key"></span>{{ $p.flow.legend_free }}</p>
       <p class="note"><a href="{{ $guide.RelPermalink }}#agenda">{{ $p.flow.evening_link }}</a></p>
     </div>
     {{- end }}

@@ -1,5 +1,15 @@
 # claudecommunity.at
 
+## v8.28  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Events timeline: on the start page the next event has the dark dot and its
+  state in terracotta, as on the events page. Past and planned events are
+  smaller and gray in every list.
+- Start page, the evening: each block carries its time, a picture, its name and
+  its length inside. A megaphone replaces the microphone, on every page.
+- Where two sections with the same background follow each other, there is a
+  thin line between them and less empty space. Checked on every page.
+
 ## v8.27  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Start page hero: the left side is wider (title, next event, cities), the

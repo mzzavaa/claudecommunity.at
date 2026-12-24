@@ -13,7 +13,7 @@
 {{- range $rows }}
 {{- $st := partial "event-state.html" . }}{{ $s.Add $st 1 }}
 {{- $cities = $cities | append .Params.card.city }}{{ $formats = $formats | append .Params.card.format }}
-{{- if and (not $.plain) (not ($s.Get "feat")) (in (slice "published" "scheduled") $st) }}{{ $s.Set "feat" .File.UniqueID }}{{ end }}
+{{- if and (not ($s.Get "feat")) (in (slice "published" "scheduled") $st) }}{{ $s.Set "feat" .File.UniqueID }}{{ end }}
 {{- end }}
 <div class="event-list" data-event-list{{ if .plain }} data-plain{{ end }}>
   {{- if .formats }}
@@ -45,7 +45,7 @@
   <ol class="tl">
     {{- range $rows }}
     {{- $c := .Params.card }}{{ $st := partial "event-state.html" . }}{{ $page := . }}
-    <li class="tl-row{{ if eq .File.UniqueID ($s.Get "feat") }} is-featured{{ end }}" data-state="{{ $st }}" data-format="{{ $c.format }}" data-city="{{ $c.city }}"{{ with $c.end }} data-end="{{ . }}"{{ end }}>
+    <li class="tl-row{{ if eq .File.UniqueID ($s.Get "feat") }}{{ if $.plain }} is-next{{ else }} is-featured{{ end }}{{ end }}" data-state="{{ $st }}" data-format="{{ $c.format }}" data-city="{{ $c.city }}"{{ with $c.end }} data-end="{{ . }}"{{ end }}>
       <p class="tl-date">
         {{- if $c.start }}
         <span class="tl-date-short">{{ time.Format (i18n "date_short") $c.start }}</span>
