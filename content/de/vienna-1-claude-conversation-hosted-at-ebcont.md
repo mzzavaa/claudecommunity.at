@@ -32,18 +32,21 @@ recap:
   heading: "Danke"
   text: "An alle, die gekommen sind, in den Gruppen mitgemacht und erzählt haben, wie sie mit Claude arbeiten. Und an die Menschen, die den Abend möglich gemacht haben:"
   thanks:
+    - icon: "megaphone"
+      title: "[Linda Mohamed](https://www.linkedin.com/in/linda-mohamed/)"
+      text: "Claude Community Ambassador. Hat den Abend initiiert und organisiert."
+    - icon: "people"
+      title: "[Daniel Baumgartner](https://www.linkedin.com/in/daniel-baumgartner-at-vie/)"
+      text: "Mitorganisation des Abends und Moderation einer Gruppe."
     - icon: "camera"
       title: "[Dmytro Hlotenko](https://www.linkedin.com/in/dmytro-hlotenko-7aa348151/)"
       text: "Alle Fotos des Abends."
     - icon: "tag"
       title: "[Shakira Mohamed](https://www.linkedin.com/in/shakira-mohamed-1ab108260/)"
       text: "Check-in, Namensschilder und Moderation der Gruppe der Studierenden."
-    - icon: "people"
-      title: "[Daniel Baumgartner](https://www.linkedin.com/in/daniel-baumgartner-at-vie/)"
-      text: "Mitorganisation des Abends und Moderation einer Gruppe."
     - icon: "building"
       title: "EBCONT"
-      text: "[Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) und [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) für die Gastfreundschaft, Rene für das Catering, [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) für die Moderation der Gruppe der Engineers und alle anderen von EBCONT, die geholfen haben."
+      text: "[Markus Stangl](https://www.linkedin.com/in/markus-stangl-78a549b3/) und [Rene Czachs](https://www.linkedin.com/in/rene-czachs-782008190/) für die Gastfreundschaft, Rene auch für die Unterstützung beim Catering und dafür, dass er sich den ganzen Abend um alles rundherum gekümmert hat, [Robert Haslinger](https://www.linkedin.com/in/robert-haslinger/) für die Moderation der Gruppe der Engineers und alle anderen von EBCONT, die geholfen haben."
 
 pictures:
   feature: ["434", "539", "610", "436", "543", "562", "596", "524", "581"]
@@ -179,6 +182,9 @@ outcome:
       - { icon: "flag", text: "Events mit klarem Fokus" }
       - { icon: "people", text: "Kleine Gruppen" }
       - { icon: "share", text: "Andere kennenlernen" }
+      - { icon: "star", text: "Events rund um neue Modelle" }
+      - { icon: "tools", text: "Hands-on mit neuen Modellen und neuen Funktionen" }
+      - { icon: "pair", text: "Echte Probleme in Gruppen lösen, Business und Technik in einem Raum, in Tracks mit klarem Fokus" }
     note: "Es gab noch mehr Wünsche. Wir nehmen sie in die nächsten Events auf."
 
 format_link:

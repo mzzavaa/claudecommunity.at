@@ -1,5 +1,15 @@
 # claudecommunity.at
 
+## v8.38  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Recap of the first Conversation: the thank you says again what Rene Czachs
+  did (supporting with the catering, looking after everything around it all
+  evening), and names Linda Mohamed as the Claude Community Ambassador who
+  initiated the evening.
+- Three more wishes from the room: events around new models, hands-on with
+  new models and features, and solving real-world problems in groups with
+  business and tech people in focused tracks.
+
 ## v8.37  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - The January event is called "Claude Code Meetup". Its address has the new
