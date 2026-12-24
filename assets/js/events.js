@@ -13,6 +13,8 @@
     rows.forEach(function (r) {
       if (r.dataset.end && r.dataset.state !== 'past' && Date.parse(r.dataset.end) < Date.now()) {
         r.dataset.state = 'past';
+        var tp = list.querySelector('template[data-prog-past]'), pr = r.querySelector('.tl-prog');
+        if (tp && pr) pr.outerHTML = tp.innerHTML;
         if (pastLabel) [].forEach.call(r.querySelectorAll('[data-state-label]'), function (l) { l.textContent = pastLabel.textContent.trim(); });
       }
       r.classList.remove('is-featured', 'is-next');

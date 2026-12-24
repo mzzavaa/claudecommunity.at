@@ -2270,3 +2270,24 @@ picture:has(> .avatar) { flex: none; display: block; }
 .amap-tip-below { transform: translate(-50%, 18px); }
 .amap-tip-below.amap-tip-right { transform: translate(calc(-100% + 14px), 18px); }
 .amap-tip-below.amap-tip-left { transform: translate(-14px, 18px); }
+
+/* The progress circle in the timeline: four quarters, outline only. As many
+   quarters are colored as steps are done. Hover or focus shows the details. */
+.tl-prog { position: relative; z-index: 3; display: inline-block; width: 20px; height: 20px; margin-right: 9px; vertical-align: -4px; cursor: help; border-radius: 50%; }
+.tl-prog svg { display: block; width: 100%; height: 100%; }
+.tl-prog .q { fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; }
+.tl-prog[data-step="1"] .q1, .tl-prog[data-step="2"] .q1, .tl-prog[data-step="2"] .q2, .tl-prog[data-step="3"] .q1, .tl-prog[data-step="3"] .q2, .tl-prog[data-step="3"] .q3, .tl-prog[data-step="4"] .q { stroke: var(--terracotta); }
+.tl-prog.is-past .q { stroke: var(--muted); }
+.tl-prog:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.tl-prog-tip { position: absolute; left: -10px; bottom: calc(100% + 10px); display: none; width: max-content; max-width: 260px; padding: 10px 12px; border-radius: 10px; background: var(--fg); color: var(--bg); font-size: 0.82rem; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; box-shadow: 0 8px 24px rgba(20, 20, 19, 0.25); }
+.tl-prog-tip > * { display: block; }
+.tl-prog-tip strong { font-size: 0.86rem; margin-bottom: 3px; }
+.tl-prog-tip b { font-weight: 700; }
+.tl-prog:hover .tl-prog-tip, .tl-prog:focus .tl-prog-tip { display: block; }
+.tl-row[data-state="idea"] h3 { color: var(--muted); font-size: 1.05rem; font-style: italic; }
+.tl-row[data-state="idea"] .tl-thumb { width: 40px; height: 40px; opacity: 0.6; }
+.tl-row[data-state="idea"] .tl-date, .tl-row[data-state="idea"] .tl-meta, .tl-row[data-state="idea"] .tl-right { font-size: 0.88rem; color: var(--muted); }
+.tl-row[data-state="idea"] .tl-num { width: 26px; height: 26px; border-style: dotted; }
+.tl-row[data-state="idea"] .tl-dot::before { border-left-style: dotted; }
+.tl-prog { width: 22px; height: 22px; vertical-align: -5px; }
+.tl-prog .q { stroke-linecap: butt; stroke-width: 2.4; }
