@@ -2396,3 +2396,7 @@ picture:has(> .avatar) { flex: none; display: block; }
   .next-card { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 16px; }
   .next-talks { grid-column: 1 / -1; border-left: 0; padding: 14px 0 0; border-top: 1px solid var(--line); }
 }
+
+/* v8.42 An event that is over: a full circle with a check mark. */
+.tl-prog .done-disc { fill: var(--muted); }
+.tl-prog .done-check { fill: none; stroke: var(--bg); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
