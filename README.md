@@ -114,9 +114,9 @@ After a round: `make sessions ... CLOSED=1`, and delete the round's votes within
 
 ## The Claude pages
 
-`/claude-on-this-site/` (DE `/de/claude-auf-dieser-seite/`) says what Claude Code and Claude Cowork did on this site, what Linda does and what runs regularly. Update its "What Claude Code did" list and the date when a version adds something visible, and add a line under "What runs regularly" once an automation with Claude runs.
+`/claude-on-this-site/` (DE `/de/claude-auf-dieser-seite/`) says how the work is done, which model did it (counted from the `Co-Authored-By` line of every commit: use the model that is really running), what Linda does and what runs regularly. Update the list of the current month, the table and the date when a version adds something visible, and add a line under "What runs regularly" once an automation with Claude runs.
 
-`/claude-models/` (DE `/de/claude-modelle/`) describes the Claude model family from Anthropic's own pages only, with a source under every section. The research notes behind it are in `research/claude-family-2026-11-11.md` (not committed). Re-check it against the models overview, pricing and deprecations pages when Anthropic announces a model, and change the date in `updated`. Two parts fill up over time: community feedback after each meetup, and the slides.
+`/claude-models/` (DE `/de/claude-modelle/`) describes the Claude model family from Anthropic's own pages only, with a source under every section. Its last section, "How this page is checked", lists which pages were checked on which day and what is still open: keep it true with every update. Last full check: December 24, 2026 (Opus 5.6 and Sonnet 5.6). Re-check it against the models overview, pricing and deprecations pages when Anthropic announces a model, and change the date in `updated`. Two parts fill up over time: community feedback after each meetup, and the slides.
 
 Both pages are linked in the footer.
 
