@@ -7,7 +7,7 @@
 <section class="hero hero-compact" aria-labelledby="kit-title">
   <div class="container hero-inner hero-inner-text">
     <div class="hero-text">
-      <p class="kicker">{{ $p.kicker }}</p>
+      {{ with $p.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
       <h1 id="kit-title">{{ .Title }}</h1>
       <p class="hero-lead">{{ $p.lead }}</p>
       <p class="button-row">

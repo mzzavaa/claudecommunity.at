@@ -6,7 +6,7 @@
 <section class="page-hero signup-hero" aria-labelledby="page-title">
   <div class="container signup-grid">
     <div>
-      <p class="kicker">{{ $p.kicker }}</p>
+      {{ with $p.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
       <h1 id="page-title">{{ $p.heading | default .Title }}</h1>
       <p class="lead">{{ $p.lead }}</p>
       <ul class="signup-benefits">

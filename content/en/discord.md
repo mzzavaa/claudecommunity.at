@@ -5,7 +5,6 @@ translationKey: "discord"
 layout: "join"
 link: "discord_url"
 description: "The Discord of the Claude Community Austria: the place to talk between events. Free, run by volunteers."
-kicker: "Claude Community Austria"
 heading: "Join us on Discord"
 lead: "The place to talk between events. You asked for it at the first evening in Vienna, so here it is."
 benefits: [{"icon": "speech", "title": "Ask and answer", "text": "Questions about Claude, from people in Austria who use it."}, {"icon": "bulb", "title": "Show what you build", "text": "Projects, experiments and things that did not work."}, {"icon": "people", "title": "Find people near you", "text": "Vienna, Bregenz, Graz, Linz and wherever you are."}]

@@ -9,7 +9,7 @@
 <section class="page-hero city-hero" aria-labelledby="page-title">
   <div class="container city-hero-inner">
     <div>
-      <p class="kicker">{{ $p.kicker }}</p>
+      {{ with $p.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
       <h1 id="page-title">{{ .Title }}</h1>
       <p class="city-state is-{{ $city.state }}"><span class="amap-key" aria-hidden="true"></span>{{ i18n (printf "map_%s" $city.state) }}</p>
       {{ with $p.lead }}<p class="lead">{{ . }}</p>{{ end }}

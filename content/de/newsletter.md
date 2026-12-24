@@ -3,7 +3,6 @@ title: "Newsletter"
 translationKey: "newsletter"
 layout: "form"
 description: "Neuigkeiten zur Claude Community in Österreich per E-Mail: geplante Events, was bei vergangenen passiert ist, und Projekte aus der Community."
-kicker: "Claude Community Austria"
 lead: "Eine E-Mail, wenn es etwas zu erzählen gibt. Mehr nicht. Der Newsletter ist auf Englisch."
 steps_heading: "So funktioniert es"
 steps: [{"title": "Anmelden", "text": "Name, E-Mail und die Stadt, die Sie interessiert."}, {"title": "Bestätigen", "text": "Klicken Sie auf den Link in der E-Mail, die Sie bekommen. Erst dann sind Sie auf der Liste."}, {"title": "Jederzeit abmelden", "text": "In jeder E-Mail ist ein Link zum Abmelden."}]

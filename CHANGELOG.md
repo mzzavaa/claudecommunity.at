@@ -1,5 +1,15 @@
 # claudecommunity.at
 
+## v8.36  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Projects page: a large picture beside the title, one sentence on why it
+  exists, the three steps as icons on one line, and a clear place for the
+  first project with its own button.
+- Fixed: since v8.28 a stray bracket in the stylesheet made the large picture
+  on the About page small again. It is large again.
+- The small line "Claude Community Austria" above page titles is gone. The
+  site name is already in the header.
+
 ## v8.35  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Events timeline: Linz (House of Claude, March 2027) and Graz (Build Day, May
