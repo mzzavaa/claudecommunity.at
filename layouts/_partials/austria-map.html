@@ -10,6 +10,7 @@
 {{- $pages := dict }}
 {{- range where site.RegularPages "Layout" "city" }}{{ $pages = merge $pages (dict .Params.city .RelPermalink) }}{{ end }}
 <div class="amap{{ if $filter }} amap-filter{{ end }}" data-city-map{{ if $filter }} data-filter{{ end }}>
+  <div class="amap-stage">
   <svg class="amap-svg" viewBox="0 0 {{ $m.w }} {{ $m.h }}" role="img" aria-label="{{ i18n "map_alt" }}">
     {{- $selLand := "" }}{{ range where $m.cities "slug" $sel }}{{ $selLand = .land }}{{ end }}
     {{- range $m.states }}
@@ -24,8 +25,22 @@
     </a>
     {{- end }}
   </svg>
+    {{- /* What shows when a dot or a city name is hovered or focused
+         (assets/js/nav.js): the state and, for a planned city, the plan. */}}
+    {{- range $m.cities }}
+    <div class="amap-tip is-{{ .state }}{{ if lt .x 150.0 }} amap-tip-left{{ else if gt .x 420.0 }} amap-tip-right{{ end }}{{ if lt .y 120.0 }} amap-tip-below{{ end }}" data-city-tip="{{ .slug }}" style="left: {{ mul (div .x $m.w) 100 | lang.FormatNumber 2 }}%; top: {{ mul (div .y $m.h) 100 | lang.FormatNumber 2 }}%" hidden>
+      <strong>{{ i18n (printf "city_%s" .slug) }}</strong><span class="amap-tip-state">{{ i18n (printf "map_%s" .state) }}</span>
+      {{- with .plan }}<span class="amap-tip-text">{{ index . site.Language.Lang }}</span>{{ end }}
+      {{- with .people }}{{ $n := slice }}{{ range . }}{{ $n = $n | append (index hugo.Data.people .).name }}{{ end }}<span class="amap-tip-text">{{ delimit $n ", " }}</span>{{ end }}
+    </div>
+    {{- end }}
+  </div>
   <div class="amap-side">
+    <p class="amap-filter-label">{{ if $filter }}{{ partial "icon.html" "filter" }}{{ i18n "map_filter" }}{{ else }}{{ i18n "nav_cities" }}{{ end }}</p>
     <ul class="amap-cities">
+      {{- if $filter }}
+      <li><a class="amap-all is-selected" href="{{ with site.GetPage (i18n "events_path") }}{{ .RelPermalink }}{{ end }}" data-city="">{{ i18n "map_all" }}</a></li>
+      {{- end }}
       {{- range $m.cities }}
       <li><a class="is-{{ .state }}{{ if eq .slug $sel }} is-selected{{ end }}" href="{{ index $pages .slug }}" data-city="{{ .slug }}"{{ if eq .slug $sel }} aria-current="page"{{ end }}><span class="amap-key" aria-hidden="true"></span>{{ i18n (printf "city_%s" .slug) }}</a></li>
       {{- end }}
