@@ -2169,3 +2169,15 @@ picture:has(> .avatar) { flex: none; display: block; }
 .hero-cities a:hover { background: rgba(20, 20, 19, 0.2); }
 .hero-cities .amap-key { background: transparent; border: 2px solid var(--ink); box-sizing: border-box; }
 .hero-cities .is-active .amap-key { background: var(--ink); }
+
+/* Start page hero: the text side takes the room, the plate keeps its size in
+   a column that is only as wide as the plate. */
+@media (min-width: 1101px) {
+  .hero-event .hero-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .hero-event .hero-plate { width: 360px; max-width: 360px; justify-self: end; }
+  .hero-event .next-event { max-width: 780px; }
+  .hero-event .hero-cities { max-width: 780px; }
+  .hero-event h1 { font-size: clamp(2.6rem, 3.8vw, 3.8rem); }
+}
+@media (min-width: 1440px) { .hero-event .hero-plate { width: 420px; max-width: 420px; } }
+@media (min-width: 1920px) { .hero-event .hero-plate { width: 460px; max-width: 460px; } }
