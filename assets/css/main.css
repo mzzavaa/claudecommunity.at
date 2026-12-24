@@ -2216,3 +2216,24 @@ picture:has(> .avatar) { flex: none; display: block; }
 /* Past events: the plate is gray, not only lighter. */
 .tl-row[data-state="past"] .tl-thumb { filter: grayscale(1); opacity: 0.8; }
 .hero-note { margin: 10px 0 0; }
+
+/* Header: "Events" opens a list of the cities. On wide screens on hover or
+   keyboard focus; in the phone menu the cities stand under Events. */
+.nav-has-sub { position: relative; }
+.nav-caret { width: 11px; height: 11px; margin-left: 5px; vertical-align: 0; }
+.site-nav .nav-sub { display: none; flex-direction: column; gap: 0; }
+.site-nav .nav-sub a { display: flex; align-items: center; gap: 9px; padding: 9px 14px; font-size: 0.95rem; white-space: nowrap; border-radius: 8px; }
+.site-nav .nav-sub a:hover { background: var(--hover-tint); text-decoration: none; }
+.site-nav .nav-sub a[aria-current="page"] { text-decoration: none; font-weight: 700; }
+@media (min-width: 1101px) {
+  .site-nav .nav-sub { position: absolute; top: 100%; left: -14px; z-index: 30; min-width: 190px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); box-shadow: 0 10px 30px rgba(20, 20, 19, 0.14); }
+  .nav-has-sub::after { content: ""; position: absolute; left: -14px; right: -14px; top: 100%; height: 10px; }
+  .nav-has-sub:hover .nav-sub, .nav-has-sub:focus-within .nav-sub { display: flex; margin-top: 8px; }
+}
+@media (max-width: 1100px) {
+  .nav-caret { display: none; }
+  .site-nav .nav-sub { display: grid; grid-template-columns: 1fr 1fr; width: 100%; padding: 0 0 10px; }
+  .site-nav ul:not(.lang-switch) .nav-sub li { border-bottom: 0; }
+  .site-nav ul:not(.lang-switch) .nav-sub a { display: flex; padding: 7px 0 7px 14px; font-size: 0.95rem; color: var(--muted); }
+  .site-nav .nav-sub li:first-child { display: none; }
+}

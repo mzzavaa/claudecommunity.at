@@ -19,8 +19,22 @@
         {{- $cur := . }}
         {{- range slice (slice "events_path" "nav_events") (slice "formats_path" "nav_formats") (slice "speak_path" "nav_speak") (slice "prep_guide_path" "nav_host") (slice "projects_path" "nav_projects") (slice "ambassadors_path" "nav_ambassadors") (slice "about_path" "nav_about") }}
         {{- $label := i18n (index . 1) }}
-        {{- with site.GetPage (i18n (index . 0)) }}
+        {{- $key := index . 0 }}
+        {{- with site.GetPage (i18n $key) }}
+        {{- if eq $key "events_path" }}
+        {{- /* Events opens a list of the cities: each goes to its city page. */}}
+        <li class="nav-has-sub"><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur.RelPermalink }} aria-current="page"{{ end }}>{{ $label }}<svg class="nav-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <ul class="nav-sub" aria-label="{{ i18n "nav_cities" }}">
+            <li><a href="{{ .RelPermalink }}">{{ i18n "events_all" }}</a></li>
+            {{- $cp := dict }}{{ range where site.RegularPages "Layout" "city" }}{{ $cp = merge $cp (dict .Params.city .RelPermalink) }}{{ end }}
+            {{- range hugo.Data.cities.cities }}
+            <li><a class="is-{{ .state }}" href="{{ index $cp .slug }}"{{ if eq (index $cp .slug) $cur.RelPermalink }} aria-current="page"{{ end }}><span class="amap-key" aria-hidden="true"></span>{{ i18n (printf "city_%s" .slug) }}</a></li>
+            {{- end }}
+          </ul>
+        </li>
+        {{- else }}
         <li><a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $cur.RelPermalink }} aria-current="page"{{ end }}>{{ $label }}</a></li>
+        {{- end }}
         {{- end }}
         {{- end }}
         {{- if not (in (slice "preshow" "vote") .Layout) }}

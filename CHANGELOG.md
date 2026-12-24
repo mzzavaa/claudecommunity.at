@@ -1,5 +1,10 @@
 # claudecommunity.at
 
+## v8.32  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Header: "Events" opens a list of the six cities, each a link to its city
+  page. In the phone menu the cities stand under Events.
+
 ## v8.31  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Ambassadors: Linda first, then Malcolm. The page says that Linda maintains it.
