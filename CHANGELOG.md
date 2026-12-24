@@ -1,5 +1,9 @@
 # claudecommunity.at
 
+## v8.31  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Ambassadors: Linda first, then Malcolm. The page says that Linda maintains it.
+
 ## v8.30  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Events timeline: the plate of a past event is gray.
