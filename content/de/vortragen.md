@@ -1,7 +1,7 @@
 ---
 title: "Bei einem Meetup vortragen"
 translationKey: "speak"
-hero_picture: "436"
+hero_picture: "437"
 layout: "speak"
 description: "Halten Sie einen Vortrag, einen Lightning Talk, eine Live-Demo oder einen Workshop bei einem Claude Community Meetup in Wien. Einreichungen über Sessionize, auf Englisch oder Deutsch."
 lead: "Sie bauen mit Claude? Teilen Sie, was Sie dabei gelernt haben."
