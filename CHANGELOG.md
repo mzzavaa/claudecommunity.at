@@ -1,5 +1,9 @@
 # claudecommunity.at
 
+## v8.30  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Events timeline: the plate of a past event is gray.
+
 ## v8.29  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Events timeline: the event name has no city in it, because the city stands

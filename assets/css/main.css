@@ -2213,3 +2213,5 @@ picture:has(> .avatar) { flex: none; display: block; }
 .is-next .tl-right, .is-next .tl-meta { color: #B0492D; font-weight: 600; }
 :root[data-theme="dark"] .is-next .tl-right, :root[data-theme="dark"] .is-next .tl-meta { color: var(--terracotta); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .is-next .tl-right, :root:not([data-theme="light"]) .is-next .tl-meta { color: var(--terracotta); } }
+/* Past events: the plate is gray, not only lighter. */
+.tl-row[data-state="past"] .tl-thumb { filter: grayscale(1); opacity: 0.8; }
