@@ -3,7 +3,6 @@ title: "Newsletter"
 translationKey: "newsletter"
 layout: "form"
 description: "News about the Claude Community in Austria by email: planned events, what happened at past ones, and projects from the community."
-kicker: "Claude Community Austria"
 lead: "One email when there is something to tell. No more than that."
 steps_heading: "How it works"
 steps: [{"title": "Sign up", "text": "Name, email and the city you are interested in."}, {"title": "Confirm", "text": "Click the link in the email we send you. Only then are you on the list."}, {"title": "Leave any time", "text": "Every email has a link to unsubscribe."}]

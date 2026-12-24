@@ -2,22 +2,40 @@
 {{- /* Community projects (layout: projects): every page with layout "project". A
      project gets its page only after a person reviewed it (README.md). */}}
 {{- $p := .Params }}
-<section class="page-hero" aria-labelledby="page-title">
-  <div class="container{{ if .Params.hero_picture }} hero-pic{{ end }}">
+{{- $share := site.GetPage (i18n "share_path") }}
+<section class="page-hero about-hero" aria-labelledby="page-title">
+  <div class="container{{ if .Params.hero_picture }} hero-pic hero-pic-large{{ end }}">
     <div class="hero-pic-text">
-    <p class="kicker">{{ $p.kicker }}</p>
+    {{ with $p.kicker }}<p class="kicker">{{ . }}</p>{{ end }}
     <h1 id="page-title">{{ .Title }}</h1>
     <p class="lead">{{ $p.lead }}</p>
-    {{- with site.GetPage (i18n "share_path") }}
+    {{- with $p.intro }}<p>{{ . }}</p>{{ end }}
+    {{- with $share }}
     <p class="button-row"><a class="button button-primary" href="{{ .RelPermalink }}" rel="nofollow">{{ $p.share }}</a></p>
     {{- end }}
     </div>
     {{- partial "hero-picture.html" . }}
   </div>
 </section>
-<section class="section" aria-labelledby="list-title">
+
+<section class="section" aria-labelledby="how-title">
   <div class="container">
-    <h2 id="list-title">{{ $p.list_heading }}</h2>
+    <h2 id="how-title" class="section-head">{{ $p.how_heading }}</h2>
+    <ol class="steps-line steps-3">
+      {{- range $p.how_steps }}
+      <li>
+        <span class="steps-icon">{{ partial "icon.html" .icon }}</span>
+        <strong>{{ .title }}</strong>
+        <span class="steps-text">{{ .text }}</span>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-tint" aria-labelledby="list-title">
+  <div class="container">
+    <h2 id="list-title" class="section-head">{{ $p.list_heading }}</h2>
     {{- $pages := where site.RegularPages "Layout" "project" }}
     {{- if $pages }}
     <ul class="project-list">
@@ -26,14 +44,14 @@
       {{- end }}
     </ul>
     {{- else }}
-    <p>{{ $p.none }}</p>
-    {{- end }}
-    <h2>{{ $p.how_heading }}</h2>
-    <ol class="form-steps">
-      {{- range $p.how }}
-      <li>{{ . }}</li>
+    <div class="project-empty">
+      {{ partial "icon.html" "bulb" }}
+      <p>{{ $p.none }}</p>
+      {{- with $share }}
+      <a class="button button-primary" href="{{ .RelPermalink }}" rel="nofollow">{{ $p.share }}</a>
       {{- end }}
-    </ol>
+    </div>
+    {{- end }}
   </div>
 </section>
 {{- end }}
