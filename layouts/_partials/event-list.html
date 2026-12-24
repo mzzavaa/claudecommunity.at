@@ -81,7 +81,7 @@
           {{- end }}
           <p class="tl-status">{{ $c.status }}</p>
         </div>
-        <p class="tl-meta">{{ partial "progress.html" $st }}{{ i18n (printf "city_%s" $c.city) }}{{ with $c.number }} #{{ . }}{{ end }}</p>
+        <p class="tl-meta">{{ partial "progress.html" (dict "state" $st "over" $c.progress) }}{{ i18n (printf "city_%s" $c.city) }}{{ with $c.number }} #{{ . }}{{ end }}</p>
         <p class="tl-right"><span data-state-label>{{ i18n (printf "state_%s" $st) }}</span> →</p>
       </div>
     </li>

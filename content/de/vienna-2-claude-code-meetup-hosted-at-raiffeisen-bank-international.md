@@ -1,13 +1,14 @@
 ---
-title: "Claude Meetup Wien, zu Gast bei Raiffeisen Bank International"
+title: "Claude Code Meetup Wien, zu Gast bei Raiffeisen Bank International"
 linkTitle: "Wien #2"
 translationKey: "meetup-1"
-aliases: ["/1st-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/", "/vienna-meetup-january/", "/event-3-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/"]
+aliases: ["/1st-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/", "/vienna-meetup-january/", "/event-3-claude-meetup-vienna-hosted-at-raiffeisen-bank-international/", "/vienna-2-claude-meetup-hosted-at-raiffeisen-bank-international/"]
 layout: "event"
 description: "Das erste Meetup der Claude Community in Wien, Donnerstag, 21. Jänner 2027 ab 17:00, zu Gast im Büro der Raiffeisen Bank International: zwei Vorträge zu Claude Code im Unternehmen. Der erste Vortrag: From Personal Speed to Team Productivity: Software Craftsmanship for AI Tooling in the Enterprise."
-kicker: "Wien #2 · Meetup · Donnerstag, 21. Jänner 2027"
+kicker: "Wien #2 · Claude Code Meetup · Donnerstag, 21. Jänner 2027"
 lead: "Das erste Meetup der Claude Community in Wien: zwei Vorträge zu Claude Code im Unternehmen, und Zeit zum Reden."
 card:
+  progress: { now: "Termin, Gastgeber und beide Vortragenden stehen fest.", next: "Das Event geht auf Luma online und die Anmeldung öffnet.", help: "Merken Sie sich den Termin vor und erzählen Sie es weiter." }
   ambassador: "linda"
   city: "vienna"
   format: "meetup"
@@ -51,7 +52,7 @@ talks:
         photo: "images/speakers/florian-motlik"
     - kicker: "Vortrag 2 · 19:10 · 40 Minuten mit Fragen"
       title: "Wird noch bekannt gegeben"
-      text: "Der zweite Vortrag steht noch nicht fest. Er folgt hier, sobald es so weit ist."
+      text: "Die Person steht fest. Der Vortrag wird hier bald angekündigt."
 
 agenda:
   heading: "Ablauf"
