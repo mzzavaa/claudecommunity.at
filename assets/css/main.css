@@ -2278,10 +2278,17 @@ picture:has(> .avatar) { flex: none; display: block; }
 .tl-prog[data-step="1"] .q1, .tl-prog[data-step="2"] .q1, .tl-prog[data-step="2"] .q2, .tl-prog[data-step="3"] .q1, .tl-prog[data-step="3"] .q2, .tl-prog[data-step="3"] .q3, .tl-prog[data-step="4"] .q { stroke: var(--terracotta); }
 .tl-prog.is-past .q { stroke: var(--muted); }
 .tl-prog:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-.tl-prog-tip { position: absolute; left: -10px; bottom: calc(100% + 10px); display: none; width: max-content; max-width: 260px; padding: 10px 12px; border-radius: 10px; background: var(--fg); color: var(--bg); font-size: 0.82rem; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; box-shadow: 0 8px 24px rgba(20, 20, 19, 0.25); }
+.tl-prog-tip { position: absolute; left: -10px; bottom: calc(100% + 10px); display: none; width: max-content; max-width: 240px; padding: 10px 14px 10px 12px; border-radius: 10px; background: var(--fg); color: var(--bg); font-size: 0.82rem; font-weight: 400; line-height: 1.4; text-align: left; white-space: normal; box-shadow: 0 8px 24px rgba(20, 20, 19, 0.25); }
 .tl-prog-tip > * { display: block; }
-.tl-prog-tip strong { font-size: 0.86rem; margin-bottom: 3px; }
-.tl-prog-tip b { font-weight: 700; }
+/* The hover is a checklist of the four steps, not text. */
+.pt-row { display: flex !important; align-items: center; gap: 8px; padding: 2px 0; white-space: nowrap; opacity: 0.55; }
+.pt-row i { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; }
+.pt-row.is-done { opacity: 1; }
+.pt-row.is-done i { border-color: var(--terracotta); background: var(--terracotta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 6.2 2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.pt-row.is-next { opacity: 1; font-weight: 700; }
+.pt-row.is-next i { border-color: var(--terracotta); border-style: dashed; }
+.pt-row em { font-style: normal; font-weight: 600; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--terracotta); margin-left: 2px; }
+.pt-hint { margin-top: 7px; padding-top: 7px; border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); white-space: nowrap; }
 .tl-prog:hover .tl-prog-tip, .tl-prog:focus .tl-prog-tip { display: block; }
 .tl-row[data-state="idea"] h3 { color: var(--muted); font-size: 1.05rem; font-style: italic; }
 .tl-row[data-state="idea"] .tl-thumb { width: 40px; height: 40px; opacity: 0.6; }
@@ -2303,3 +2310,39 @@ picture:has(> .avatar) { flex: none; display: block; }
 
 /* Projects page on the phone: the line runs through the icons. */
 @media (max-width: 760px) { .steps-3::before { left: 21px; right: auto; } }
+
+/* v8.39 Recap hero: the text starts at the top beside the pictures, and what
+   volunteers gave the community sits under the facts in one color: the
+   terracotta of the plates, with ink on it. */
+.event-hero-past .hero-split { align-items: start; }
+.gave { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gave li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 16px; border-radius: var(--radius); background: var(--terracotta); color: var(--ink); }
+.gave .icon { width: 22px; height: 22px; color: var(--ink); margin-top: 2px; }
+.gave h2 { margin: 0 0 0.15em; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); opacity: 0.8; }
+.gave p { margin: 0; font-size: 0.92rem; line-height: 1.45; }
+.gave a { color: var(--ink); text-decoration-color: var(--ink); }
+.gave .gave-name { font-weight: 700; }
+@media (max-width: 560px) { .gave { grid-template-columns: 1fr; } }
+.picture-rights { margin: 0 0 6px; font-weight: 600; }
+
+/* v8.39 Recap hero, fitted: the pictures are exactly as tall as the text
+   beside them, whatever the width. Every fact is two lines, the two volunteer
+   blocks have the same three lines, and their columns start where the columns
+   of the facts start (gap 44px = 12px between the blocks + 2 x 16px padding). */
+/* Both lines of a fact have the same weight: with two hosts, neither is the small one. */
+.event-hero-fit .event-facts-box { padding: 15px; gap: 14px 44px; }
+.event-hero-fit .event-facts-box li { align-items: start; }
+.event-hero-fit .event-facts-box li > .icon { margin-top: 2px; }
+.event-hero-fit .event-facts-box p, .gave p { overflow-wrap: anywhere; }
+@media (max-width: 960px) {
+  .event-hero-fit .hero-split { grid-template-columns: 1fr; gap: 26px; }
+  .event-hero-fit .hero-shots { order: -1; }
+}
+@media (min-width: 961px) {
+  .event-hero-fit .hero-split { align-items: stretch; }
+  .event-hero-fit .hero-shots { display: flex; flex-direction: column; }
+  .event-hero-fit .hero-shots-grid { flex: 1; grid-template-rows: minmax(0, 1.7fr) minmax(0, 1fr); min-height: 0; }
+  .event-hero-fit .hero-shots-grid a { position: relative; min-height: 0; }
+  .event-hero-fit .hero-shots-grid img, .event-hero-fit .hero-shots-grid a:first-child img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+  .event-hero-fit .hero-shots-credit-narrow { display: none; }
+}

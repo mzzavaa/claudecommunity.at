@@ -77,56 +77,6 @@
 </section>
 {{- end }}
 
-{{- /* Three ways to take part --------------------------------------------- */}}
-{{- with $p.take_part }}
-{{- $luma := site.Params.luma_url }}
-<section id="take-part" class="section" aria-labelledby="take-part-title">
-  <div class="container">
-    <h2 id="take-part-title" class="section-head">{{ .heading }}</h2>
-    <ul class="path-grid">
-      {{- with .attend }}
-      <li class="path-card">
-        <span class="icon-badge">{{ partial "icon.html" "ticket" }}</span>
-        <h3>{{ .title }}</h3>
-        <p>{{ if $luma }}{{ .text }}{{ else }}{{ .soon_text }}{{ end }}</p>
-        <p class="button-row">
-          {{- if $luma }}
-          <a class="button button-primary" href="{{ with site.GetPage (i18n "events_path") }}{{ .RelPermalink }}{{ end }}?city=vienna">{{ .register_label }}</a>
-          {{- else }}
-          <a class="button button-primary" href="#contact">{{ .notify_label }}</a>
-          {{- end }}
-        </p>
-        <p class="path-more">{{ .global_text }} <a href="{{ site.Params.luma_global_url }}" target="_blank">{{ .global_label }}</a></p>
-      </li>
-      {{- end }}
-      {{- with .speak }}
-      <li class="path-card">
-        <span class="icon-badge">{{ partial "icon.html" "mic" }}</span>
-        <h3>{{ .title }}</h3>
-        <p>{{ .text }}</p>
-        <p class="button-row"><a class="button button-primary" href="{{ site.Params.sessionize_url }}" target="_blank">{{ .button }}</a></p>
-        {{- with $speak }}
-        <p class="path-more"><a href="{{ .RelPermalink }}">{{ $p.take_part.speak.more }}</a></p>
-        {{- end }}
-      </li>
-      {{- end }}
-      {{- with .host }}
-      <li class="path-card">
-        <span class="icon-badge">{{ partial "icon.html" "building" }}</span>
-        <h3>{{ .title }}</h3>
-        <p>{{ .text }}</p>
-        <p class="button-row"><a class="button button-primary" href="{{ site.Params.booking_15min }}" target="_blank">{{ .button }}</a></p>
-        {{- with $guide }}
-        <p class="path-more"><a href="{{ .RelPermalink }}">{{ $p.take_part.host.more }}</a></p>
-        {{- end }}
-      </li>
-      {{- end }}
-    </ul>
-  </div>
-</section>
-{{- end }}
-{{- partial "stay.html" . }}
-
 {{- /* How a meetup comes together: five steps, then the evening as a bar ---- */}}
 {{- with $p.flow }}
 <section id="how" class="section section-tint" aria-labelledby="how-title">

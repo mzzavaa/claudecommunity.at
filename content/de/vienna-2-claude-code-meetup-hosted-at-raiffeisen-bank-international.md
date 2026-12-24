@@ -8,7 +8,7 @@ description: "Das erste Meetup der Claude Community in Wien, Donnerstag, 21. Jä
 kicker: "Wien #2 · Claude Code Meetup · Donnerstag, 21. Jänner 2027"
 lead: "Das erste Meetup der Claude Community in Wien: zwei Vorträge zu Claude Code im Unternehmen, und Zeit zum Reden."
 card:
-  progress: { now: "Termin, Gastgeber und beide Vortragenden stehen fest.", next: "Das Event geht auf Luma online und die Anmeldung öffnet.", help: "Merken Sie sich den Termin vor und erzählen Sie es weiter." }
+  progress: { s3: "Termin, Gastgeber, Vortragende", hint: "Termin vormerken: 21. Jänner." }
   ambassador: "linda"
   city: "vienna"
   format: "meetup"

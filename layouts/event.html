@@ -20,7 +20,7 @@
 {{- $pics0 := dict }}
 {{- if $p.hero_pictures }}{{ $pics0 = index hugo.Data.events (printf "%s-pictures" $key) }}{{ end }}
 {{- $plate := and (not $past) $p.card.plate site.Params.brand_plates }}
-<section class="page-hero event-hero event-hero-past" aria-labelledby="event-title">
+<section class="page-hero event-hero event-hero-past{{ if $p.support }} event-hero-fit{{ end }}" aria-labelledby="event-title">
   <div class="container{{ if or (and $past $p.hero_pictures) $plate }} hero-split{{ end }}">
     <div class="hero-text">
     {{- with $p.kicker }}
@@ -63,7 +63,23 @@
         {{ partial "icon.html" .icon }}
         <div>
           <h2>{{ .label }}</h2>
-          <p>{{ .text | markdownify }}</p>
+          <p>{{ .text | markdownify }}{{ with .sub }}<br><span class="fact-sub">{{ . }}</span>{{ end }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- /* What volunteers gave the community (front matter `support`): one
+         color for all of it, wherever it shows up. */}}
+    {{- with $p.support }}
+    <ul class="gave">
+      {{- range . }}
+      <li>
+        {{ partial "icon.html" .icon }}
+        <div>
+          <h2>{{ .label }}</h2>
+          <p><a class="gave-name" href="{{ .url }}" target="_blank">{{ .name }}</a></p>
+          <p>{{ .text }}{{ $l := .page_label }}{{ with .page }}{{ with site.GetPage (i18n .) }} <a href="{{ .RelPermalink }}">{{ $l }}</a>{{ end }}{{ end }}</p>
         </div>
       </li>
       {{- end }}
@@ -80,7 +96,9 @@
         {{- end }}
         {{- end }}
       </div>
-      <figcaption>{{ i18n "picture_by" }} <a href="{{ $pics0.photographer.url }}" target="_blank">{{ $pics0.photographer.name }}</a></figcaption>
+      {{- /* With the volunteer blocks the credit is in the "Pictures by"
+           block beside the pictures, so it is not said twice. */}}
+      <figcaption{{ if $p.support }} class="hero-shots-credit-narrow"{{ end }}>{{ i18n "picture_by" }} <a href="{{ $pics0.photographer.url }}" target="_blank">{{ $pics0.photographer.name }}</a></figcaption>
     </figure>
     {{- end }}
     {{- if $plate }}
@@ -112,6 +130,7 @@
       <h2 id="pictures-title">{{ .heading }}</h2>
       <p class="lead">{{ .text }}</p>
     </div>
+    {{- if not $p.support }}
     <div class="picture-use">
       <span class="icon-badge">{{ partial "icon.html" "camera" }}</span>
       <div>
@@ -120,6 +139,7 @@
         <p class="picture-copyright">{{ .copyright }}</p>
       </div>
     </div>
+    {{- end }}
     {{- /* A feed with three sizes: every sixth highlight is large, the other
          highlights are medium, the rest small. Upright pictures are tall. */}}
     <div class="gallery-wrap">
@@ -153,6 +173,9 @@
     </ul>
     </div>
     <p class="button-row gallery-button" hidden><button class="button button-primary" type="button" data-gallery-more>{{ .more }}</button></p>
+    {{- if $p.support }}
+    <p class="note prose picture-rights">{{ .copyright }} {{ .use | markdownify }}</p>
+    {{- end }}
     <p class="note prose">{{ .remove | markdownify }}</p>
   </div>
 </section>

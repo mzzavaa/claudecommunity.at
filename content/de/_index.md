@@ -21,27 +21,6 @@ strip:
   cta_label: "Ihre Stadt vorschlagen"
   cta_subject: "Ein Claude-Community-Event in meiner Stadt"
 
-take_part:
-  heading: "Drei Wege, mitzumachen"
-  attend:
-    title: "Teilnehmen"
-    text: "Alle Events in Österreich in einer Liste. Öffnen Sie eines, um das Programm zu sehen und sich anzumelden."
-    register_label: "Events in Österreich"
-    soon_text: "Der erste Termin steht noch nicht fest. Schreiben Sie eine kurze E-Mail, dann erhalten Sie eine Nachricht, sobald die Anmeldung offen ist."
-    notify_label: "Benachrichtigung anfordern"
-    global_text: "Events in anderen Städten:"
-    global_label: "der weltweite Kalender"
-  speak:
-    title: "Vortragen"
-    text: "Halten Sie einen Vortrag, einen Lightning Talk, eine Live-Demo oder einen Workshop, auf Englisch oder Deutsch. Wer zum ersten Mal vorträgt, ist willkommen."
-    button: "Auf Sessionize einreichen"
-    more: "So funktioniert das Vortragen"
-  host:
-    title: "Gastgeben"
-    text: "Wir suchen laufend Locations, in Wien und in jeder anderen Stadt. Richten Sie ein Meetup in Ihrem Büro oder Ihrer Eventfläche aus, und zeigen Sie in einem kurzen Slot, wie Ihr Unternehmen Claude einsetzt, ohne Verkaufspräsentation."
-    button: "Termin zum Gastgeben buchen"
-    more: "So wird ein Meetup vorbereitet"
-
 flow:
   heading: "So entsteht ein Meetup"
   text: "Fünf Schritte davor, ein Abend."
