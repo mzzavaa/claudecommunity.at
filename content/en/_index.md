@@ -21,28 +21,6 @@ strip:
   cta_label: "Suggest your city"
   cta_subject: "A Claude Community event in my city"
 
-# Three ways to take part. "attend" follows the Luma switch (params.luma_url).
-take_part:
-  heading: "Three ways to take part"
-  attend:
-    title: "Attend"
-    text: "Every event in Austria in one list. Open one to see the program and to register."
-    register_label: "Events in Austria"
-    soon_text: "The first date is not out yet. Send a short email and you get a note when registration opens."
-    notify_label: "Notify me"
-    global_text: "Events in other cities:"
-    global_label: "the global calendar"
-  speak:
-    title: "Speak"
-    text: "Give a talk, a lightning talk, a live demo or a workshop, in English or German. First-time speakers are welcome."
-    button: "Submit on Sessionize"
-    more: "How speaking works"
-  host:
-    title: "Host"
-    text: "We are always looking for locations, in Vienna and in every other city. Host a meetup at your office or event space, and show how your company uses Claude in a short slot, without a sales pitch."
-    button: "Book a call about hosting"
-    more: "How a meetup is prepared"
-
 # How a meetup comes together. The evening bar reads the agenda from the
 # prep guide, so the times live in one place.
 flow:

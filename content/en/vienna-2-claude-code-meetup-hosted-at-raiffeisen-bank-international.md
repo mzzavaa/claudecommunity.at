@@ -8,7 +8,7 @@ description: "The first Claude Community meetup in Vienna, Thursday, January 21,
 kicker: "Vienna #2 · Claude Code Meetup · Thursday, January 21, 2027"
 lead: "The first meetup of the Claude Community in Vienna: two talks on Claude Code at enterprise scale, and time to talk."
 card:
-  progress: { now: "Date, host and both speakers are set.", next: "The event goes live on Luma and registration opens.", help: "Save the date and tell people about it." }
+  progress: { s3: "Date, host, speakers", hint: "Save the date: January 21." }
   ambassador: "linda"
   city: "vienna"
   format: "meetup"

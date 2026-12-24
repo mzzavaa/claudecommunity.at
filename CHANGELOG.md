@@ -1,5 +1,20 @@
 # claudecommunity.at
 
+## v8.39  ·  December 24, 2026
+Source: Linda, December 24, 2026.
+- Start page: "Three ways to take part" and "Stay in touch" are gone. They
+  said the same as "Be part of it" at the end of every page, which now also
+  has the newsletter button.
+- Progress circle: the hover is a checklist of the four steps with the next
+  one marked and one short line, instead of three sentences.
+- Recap of the first Conversation: the text starts at the top beside the
+  pictures. Under the facts, in terracotta, what volunteers gave: the pictures
+  by Dmytro Hlotenko and the Discord by Shakira Mohamed. The large box about
+  using the pictures is a line under the gallery now.
+- The same top, fitted: the pictures are exactly as tall as the text beside
+  them at every width, every fact has two lines, both volunteer blocks have the
+  same three lines, and their columns line up with the facts.
+
 ## v8.38  ·  December 24, 2026
 Source: Linda, December 24, 2026.
 - Recap of the first Conversation: the thank you says again what Rene Czachs
